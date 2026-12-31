@@ -328,13 +328,13 @@
         .canvas-scaler-wrapper {
             position: relative;
             transform-origin: 0 0;
-            width: 2420px;
-            height: 1120px;
+            width: 2560px;
+            height: 1380px;
         }
 
         .canvas-container {
-            width: 2420px;
-            height: 1120px;
+            width: 2560px;
+            height: 1380px;
             position: relative;
             display: flex;
             align-items: center;
@@ -346,8 +346,8 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 2420px;
-            height: 1120px;
+            width: 2560px;
+            height: 1380px;
             pointer-events: none;
             z-index: 10;
             overflow: visible;
@@ -420,8 +420,8 @@
         .col-level-1 { width: 280px; }
         .col-level-2 { width: 320px; gap: 28px; }
         .col-level-3 { width: 390px; gap: 14px; }
-        .col-level-4 { width: 440px; gap: 14px; }
-        .col-level-5 { width: 420px; gap: 14px; }
+        .col-level-4 { width: 485px; gap: 13px; }
+        .col-level-5 { width: 455px; gap: 12px; }
 
         /* ================= LEVEL 1: ROOT BOX ================= */
         .root-box {
@@ -1082,17 +1082,32 @@
         .case-text { font-size: 0.59rem; line-height: 1.5; color: var(--text-body); }
         .case-text strong { color: var(--text-title); }
 
+        .detail-sub-block {
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px dashed var(--border-color);
+            font-size: 0.57rem;
+            line-height: 1.5;
+            color: var(--text-body);
+        }
+        .detail-sub-block strong { color: var(--text-title); }
+
+        .source-box.is-brief {
+            border-color: #d97706;
+            background: var(--amber-bg);
+        }
+
         @page {
-            size: 2420px 1180px;
+            size: 2560px 1440px;
             margin: 0;
         }
 
         @media print {
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-            html, body { width: 2420px !important; height: 1180px !important; overflow: hidden !important; background-image: none !important; }
+            html, body { width: 2560px !important; height: 1440px !important; overflow: hidden !important; background-image: none !important; }
             .top-float-bar, .auto-seq-banner, .modal-backdrop, .flow-particle { display: none !important; }
-            .diagram-canva-title { position: fixed !important; top: 10px !important; left: 50% !important; transform: translateX(-50%) !important; max-width: 2280px !important; }
-            .viewport, .canvas-outer-shell { width: 2420px !important; height: 1180px !important; overflow: hidden !important; }
+            .diagram-canva-title { position: fixed !important; top: 10px !important; left: 50% !important; transform: translateX(-50%) !important; max-width: 2420px !important; }
+            .viewport, .canvas-outer-shell { width: 2560px !important; height: 1440px !important; overflow: hidden !important; }
             .canvas-scaler-wrapper { transform: translate(0px, 60px) scale(1) !important; }
         }
     </style>
@@ -1116,7 +1131,7 @@
         <span class="top-bar-divider"></span>
         <button class="float-btn accent" onclick="openModal('modalAseanData', 'M02')" title="ក្រាបប្រៀបធៀប និងទិន្នន័យ SME ៧០ ជួរ">📊 ទិន្នន័យអាស៊ាន (៧០)</button>
         <button class="float-btn accent" onclick="openModal('modalCases')" title="ការសិក្សាករណីអាស៊ាន ២១ ករណី">🌏 ករណីសិក្សា (២១)</button>
-        <button class="float-btn accent" onclick="openModal('modalRefs')" title="ឯកសារយោងផ្លូវការ ២២ ប្រភព">📚 ឯកសារយោង (២២)</button>
+        <button class="float-btn accent" onclick="openModal('modalRefs')" title="ឯកសារយោងផ្លូវការរួម ៥៦ ប្រភព">📚 ឯកសារយោង (៥៦)</button>
         <span class="top-bar-divider"></span>
         <button class="float-btn" id="btnThemeToggle" onclick="toggleTheme()" title="ប្តូរពណ៌ផ្ទៃ (Light / Dark Mode)">🌙</button>
         <button class="float-btn" onclick="toggleFullScreen()" title="ពេញអេក្រង់ (Fullscreen)">⛶</button>
@@ -1285,13 +1300,13 @@
         </div>
     </div>
 
-    <!-- Modal 3: 22 Official References (Sheet 3) -->
+    <!-- Modal 3: 56 Unified Official References (W01-W07, P01-P15, WB01, AS01-AS20, X01-X13) -->
     <div class="modal-backdrop" id="modalRefs" onclick="closeAllModals()">
         <div class="modal-dialog" onclick="event.stopPropagation()">
             <div class="modal-head">
                 <div>
-                    <h2>📚 ឯកសារយោង និងប្រភពទិន្នន័យផ្លូវការទាំង ២២ (W01–W07, P01–P15)</h2>
-                    <p>គ្រប់តួលេខ និងវិធានការគោលនយោបាយមានតំណភ្ជាប់ផ្ទាល់ទៅទំព័រ PDF ឬគេហទំព័រផ្លូវការ</p>
+                    <h2>📚 ឯកសារយោង និងប្រភពទិន្នន័យផ្លូវការរួមទាំង ៥៦ (W01–W07, P01–P15, WB01, AS01–AS20, X01–X13)</h2>
+                    <p>រួមបញ្ចូលទាំងប្រភពស្ទង់មតិ World Bank អាស៊ាន ៧ ប្រទេស (២២) និងប្រភពគំរូអាស៊ាន-អន្តរជាតិ-WB01 ពីការសិក្សា អ.ស.ត.ម. (៣៤)</p>
                 </div>
                 <button class="drawer-close-btn" onclick="closeAllModals()">✕</button>
             </div>
@@ -1317,6 +1332,20 @@
                     </table>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Built-in Reference Brief (for Geo-IP / WAF-restricted portals) -->
+    <div class="modal-backdrop" id="modalRefBrief" onclick="document.getElementById('modalRefBrief').classList.remove('open')">
+        <div class="modal-dialog" style="width:min(760px,94vw);" onclick="event.stopPropagation()">
+            <div class="modal-head" style="background:linear-gradient(135deg,#1e3a8a,#0f766e);color:#fff;">
+                <div>
+                    <div id="rbModalMeta" style="font-size:0.56rem;opacity:0.88;font-weight:700;"></div>
+                    <h2 id="rbModalTitle" style="color:#fff;margin-top:2px;"></h2>
+                </div>
+                <button class="drawer-close-btn" onclick="document.getElementById('modalRefBrief').classList.remove('open')">✕</button>
+            </div>
+            <div class="modal-body" id="rbModalBody"></div>
         </div>
     </div>
 
@@ -1614,6 +1643,462 @@
             }
         ];
 
+
+        // ================= 2B. UNIFIED EXCEL STUDY DATA (LC_REFS 34 + LC_ISSUES_DATA 16) =================
+        const LC_REFS = {
+      WB01: { group: 'wb', country: 'កម្ពុជា / World Bank', org: 'ធនាគារពិភពលោក', loc: 'ទំ. ២៣–២៤, ៤០–៤៤', title: 'Cambodia Economic Update (Dec 2025): Insights into the Informal Economy (ទំ. ២៣–២៤, ៤០–៤៤)', url: 'https://documents1.worldbank.org/curated/en/099120925230526322/pdf/P506814-9a11e079-5d26-4705-8bea-74124a125170.pdf' },
+      SMECU_XL: { group: 'wb', country: 'កម្ពុជា', org: 'អ.ស.ត.ម. (SMECU)', loc: '៣ សន្លឹក (B01–A06)', title: 'តារាងបញ្ហា-ដំណោះស្រាយចុះបញ្ជី & អាជ្ញាបណ្ណ (SMECU-License-Challenges-Solutions-KH.xlsx)', url: 'https://docs.google.com/spreadsheets/d/1yPr2DBkSAS1vpw-IK4uhzKFymqekjX21/edit' },
+      X01: { group: 'intl', country: 'អូស្ត្រាលី', org: 'Australian Government', loc: 'ផ្នែក Search Licences', title: 'ABLIS — Australian Business Licence and Information Service', url: 'https://ablis.business.gov.au/' },
+      X02: { group: 'intl', country: 'សិង្ហបុរី', org: 'ACRA', loc: 'តារាង Registration & Renewal Fees', title: 'Service & Transaction Fees (Sole Proprietorships & Partnerships)', url: 'https://www.acra.gov.sg/manage/sole-proprietorship-partnerships/service-transaction-fees/' },
+      X03: { group: 'intl', country: 'ចក្រភពអង់គ្លេស', org: 'GOV.UK', loc: 'ផ្នែក Eligibility & Business Plan', title: 'Apply for a Start Up Loan', url: 'https://www.gov.uk/apply-start-up-loan' },
+      X04: {
+        group: 'intl', country: 'ព័រទុយហ្គាល់', org: 'IRN', loc: 'ផ្នែក ១-Stop Incorporation', title: 'Criar Empresa na Hora (បង្កើតក្រុមហ៊ុនក្នុង ១ កន្លែង)',
+        url: 'https://registo.justica.gov.pt/Empresas/Empresa-na-Hora',
+        brief: {
+          summary: 'កម្មវិធី «Empresa na Hora» របស់ក្រសួងយុត្តិធម៌ព័រទុយហ្គាល់ អនុញ្ញាតឱ្យសហគ្រិនបង្កើតក្រុមហ៊ុនស្របច្បាប់ចប់សព្វគ្រប់នៅបញ្ជរតែមួយក្នុងរយៈពេលក្រោម ១ ម៉ោង។',
+          points: [
+            'ជ្រើសឈ្មោះក្រុមហ៊ុនពីបញ្ជីដែលបានអនុម័តជាមុន និងប្រើលក្ខន្តិកៈគំរូស្តង់ដារ ដោយមិនបាច់រង់ចាំច្រើនថ្ងៃ។',
+            'ទទួលបានលេខចុះបញ្ជីពាណិជ្ជកម្ម លេខសារពើពន្ធ និងលេខសន្តិសុខសង្គមក្នុងដំណើរការតែមួយដង។',
+            'តម្រូវឱ្យម្ចាស់ភាគហ៊ុនត្រៀមឯកសារអត្តសញ្ញាណ និងព័ត៌មានមូលដ្ឋានជាមុនតាមបញ្ជីត្រួតពិនិត្យច្បាស់លាស់។'
+          ],
+          khNote: 'កម្ពុជាអាចយកគំរូបញ្ជីត្រៀមឯកសារស្តង់ដារ និងបញ្ជរជួយបំពេញពាក្យនៅតាមខេត្ត ដើម្បីដោះស្រាយបញ្ហា B03។',
+          altUrl: 'https://www.gov.pt/servicos/criar-uma-empresa-na-hora',
+          altLabel: 'បើកទំព័រ gov.pt (បើកបានពីកម្ពុជា)'
+        }
+      },
+      X05: {
+        group: 'intl', country: 'អន្តរជាតិ', org: 'ILO', loc: 'R204 · ផ្នែក I–III', title: 'Recommendation No. 204 (Transition from Informal to Formal Economy)',
+        url: 'https://normlex.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:12100:0::NO::P12100_ILO_CODE:R204',
+        brief: {
+          summary: 'អនុសាសន៍ ILO លេខ ២០៤ (ឆ្នាំ ២០១៥) គឺជាស្តង់ដារអន្តរជាតិដំបូងគេដែលផ្តល់ក្របខ័ណ្ឌពេញលេញសម្រាប់ការផ្លាស់ប្តូរពីសេដ្ឋកិច្ចក្រៅប្រព័ន្ធទៅក្នុងប្រព័ន្ធ។',
+          points: [
+            'គោលដៅ ៣ ស្នូល៖ (១) សម្រួលការចូលប្រព័ន្ធដោយគោរពសិទ្ធិ និងជីវភាព, (២) ជំរុញការបង្កើតសហគ្រាស និងការងារសមរម្យ, (៣) ទប់ស្កាត់កុំឱ្យត្រឡប់ទៅក្រៅប្រព័ន្ធវិញ។',
+            'សង្កត់ធ្ងន់លើការបែងចែកអាជីវកម្មតូចចិញ្ចឹមជីវិត ពីសហគ្រាសមានសក្តានុពលគេចវេះពន្ធ។',
+            'រួមបញ្ចូលការលើកទឹកចិត្តចុះបញ្ជី ការពង្រីករបបសន្តិសុខសង្គម ការទទួលបានហិរញ្ញវត្ថុ និងទីផ្សារ។'
+          ],
+          khNote: 'ជាមូលដ្ឋានគោលនយោបាយផ្ទាល់សម្រាប់ អនក្រ. ២៧២ និងយុទ្ធសាស្ត្រសេដ្ឋកិច្ចក្រៅប្រព័ន្ធ ២០២៣–២០២៨ (B04, A02)។',
+          altUrl: 'https://www.ilo.org/topics-and-sectors/informal-economy',
+          altLabel: 'បើកទំព័រផ្លូវការ ILO Informal Economy (បើកបានពីកម្ពុជា)'
+        }
+      },
+      X06: { group: 'intl', country: 'សិង្ហបុរី', org: 'Enterprise Singapore', loc: 'ផ្នែក Grant Support & Criteria', title: 'EDGE Grant', url: 'https://www.enterprisesg.gov.sg/financial-support/edge-grant' },
+      X07: { group: 'intl', country: 'ចក្រភពអង់គ្លេស', org: 'GOV.UK', loc: 'ផ្នែក Assured Advice & Inspections', title: 'Local Regulation: Primary Authority', url: 'https://www.gov.uk/guidance/local-regulation-primary-authority' },
+      X08: {
+        group: 'intl', country: 'អូស្ត្រាលី', org: 'Australian Government', loc: 'ផ្នែក ABN & Tax Registration', title: 'Business Registration Service (ABN)',
+        url: 'https://register.business.gov.au/',
+        brief: {
+          summary: 'ប្រព័ន្ធ Business Registration Service (BRS) របស់រដ្ឋាភិបាលអូស្ត្រាលី រួមបញ្ចូលការស្នើចុះបញ្ជីអាជីវកម្ម និងពន្ធសំខាន់ៗក្នុងទម្រង់អនឡាញតែមួយ។',
+          points: [
+            'សហគ្រាសអាចសុំលេខ ABN, ឈ្មោះអាជីវកម្ម, ពន្ធ GST និង PAYG ក្នុងពេលតែមួយដោយបំពេញព័ត៌មានម្តងគត់។',
+            'ប្រើគោលការណ៍ Once-Only កាត់បន្ថយការវាយបញ្ចូលព័ត៌មានដដែលៗឆ្លងស្ថាប័ន។',
+            'តភ្ជាប់ព័ត៌មានជាមួយប្រព័ន្ធ ABLIS ដើម្បីប្រាប់បន្តពីអាជ្ញាបណ្ណវិស័យដែលត្រូវសុំដោយឡែក។'
+          ],
+          khNote: 'គាំទ្រការពង្រីកប្រព័ន្ធ CamDX និង OBRS របស់កម្ពុជា ដើម្បីលុបបំបាត់ការដាក់ឯកសារស្ទួន (D01)។',
+          altUrl: 'https://business.gov.au/',
+          altLabel: 'បើកទំព័រផ្លូវការ business.gov.au (បើកបានពីកម្ពុជា)'
+        }
+      },
+      X09: { group: 'intl', country: 'សិង្ហបុរី', org: 'ACRA', loc: 'ផ្នែក eServices & Filing Guides', title: 'Bizfile Portal', url: 'https://www.acra.gov.sg/resources/eservice-tools-portals/bizfile/' },
+      X10: { group: 'intl', country: 'សិង្ហបុរី', org: 'IRAS', loc: 'ផ្នែក Start-Up & Partial Exemption', title: 'Corporate Income Tax Rate, Rebates & Tax Exemption Schemes', url: 'https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/corporate-income-tax-rate-rebates-and-tax-exemption-schemes' },
+      X11: { group: 'intl', country: 'ចក្រភពអង់គ្លេស', org: 'HMRC', loc: 'ផ្នែក Compatible Software Finder', title: 'Find Software for Making Tax Digital (Income Tax)', url: 'https://www.gov.uk/guidance/find-software-that-works-with-making-tax-digital-for-income-tax' },
+      X12: { group: 'intl', country: 'សិង្ហបុរី', org: 'Enterprise Singapore', loc: 'ផ្នែក Working Capital Loan', title: 'Enterprise Financing Scheme — SME Working Capital Loan', url: 'https://www.enterprisesg.gov.sg/financial-support/enterprise-financing-scheme---sme-working-capital' },
+      X13: { group: 'intl', country: 'ចក្រភពអង់គ្លេស', org: 'UK Gov Scotland', loc: 'ផ្នែក Management Training', title: 'Help to Grow Your Business', url: 'https://www.deliveringforscotland.gov.uk/business/help-to-grow/' },
+      AS01: {
+        group: 'asean', country: 'ម៉ាឡេស៊ី', org: 'SME Corp. Malaysia', loc: 'MSME Hub · ទំ.សៀវភៅ ៣៣៤ (PDF ៣៧៥)', title: 'MSME Hub (មជ្ឈមណ្ឌលផ្តល់ព័ត៌មាន & ប្រឹក្សាអាជីវកម្ម)',
+        url: 'https://smecorp.gov.my/index.php/en/about/2015-12-21-08-40-32/orc',
+        brief: {
+          summary: 'MSME Hub គ្រប់គ្រងដោយ SME Corp. Malaysia (ក្រោមក្រសួង MECD) ជាមជ្ឈមណ្ឌលផ្តល់ព័ត៌មាន និងប្រឹក្សាច្រកតែមួយទាំងផ្ទាល់ និងអនឡាញសម្រាប់ MSMEs មុន និងក្រោយចុះបញ្ជី។',
+          points: [
+            'មជ្ឈមណ្ឌលព័ត៌មាន (Info Centre)៖ ឆ្លើយសំណួរចុះបញ្ជី អាជ្ញាបណ្ណ ពន្ធ និងកម្មវិធីលើកទឹកចិត្តតាមបញ្ជរ ទូរសព្ទ និង Live Chat។',
+            'ប្រឹក្សាអាជីវកម្ម (MyAssist MSME & MeetME)៖ ណែនាំផែនការអាជីវកម្ម ហិរញ្ញវត្ថុ និងទីផ្សារដោយឥតគិតថ្លៃ។',
+            'ភ្ជាប់សេវាអន្តរស្ថាប័នរួមមាន SME Bank, TEKUN, INSKEN, PERNAS និងការិយាល័យតាមរដ្ឋនានា (មើលជំពូក ១៤ ម៉ាឡេស៊ី៖ ទំ.សៀវភៅ ៣៣៤ / PDF ទំ. ៣៧៥ ក្នុង ASEAN Index 2024)។'
+          ],
+          khNote: 'ជាគំរូផ្ទាល់សម្រាប់ អ.ស.ត.ម. (SME-CU) និងមជ្ឈមណ្ឌលគាំទ្រ SMEs តាមខេត្តនៅកម្ពុជា (B01)។',
+          altUrl: 'https://asean.org/wp-content/uploads/2024/09/Full-Report_ASEAN-SME-Policy-Index-2024_20-Sept-2024.pdf#page=375',
+          altLabel: 'បើក ASEAN SME Index 2024 — ម៉ាឡេស៊ី ទំ.សៀវភៅ ៣៣៤ (PDF ៣៧៥)'
+        }
+      },
+      AS02: {
+        group: 'asean', country: 'ម៉ាឡេស៊ី', org: 'SSM', loc: 'ថ្លៃ RM30/RM60 · SLA ១ ថ្ងៃ', title: 'EzBiz Online (ROB — ថ្លៃ RM30/RM60 & SLA ១ ថ្ងៃធ្វើការ)',
+        url: 'https://www.ssm.com.my/Pages/Services/Registration-of-Business-%28ROB%29/EzBiz-Online.aspx',
+        brief: {
+          summary: 'EzBiz Online របស់គណៈកម្មការក្រុមហ៊ុនម៉ាឡេស៊ី (SSM) ជាប្រព័ន្ធចុះបញ្ជី និងបន្តសុពលភាពអាជីវកម្មខ្នាតតូច (ROB) តាមអនឡាញ ១០០% ដែលមានតម្លាភាពថ្លៃ និងពេលវេលាច្បាស់លាស់។',
+          points: [
+            'ថ្លៃចុះបញ្ជីឈ្មោះផ្ទាល់ខ្លួន (តាមអត្តសញ្ញាណប័ណ្ណ)៖ RM30/ឆ្នាំ (~$7)។',
+            'ថ្លៃចុះបញ្ជីឈ្មោះពាណិជ្ជកម្ម (Trade Name)៖ RM60/ឆ្នាំ (~$14) និងសាខាបន្ថែម RM5/ឆ្នាំ។',
+            'គោលដៅបម្រើសេវាច្បាស់លាស់ (SLA)៖ អនុម័តក្នុង ១ ថ្ងៃធ្វើការ ដោយបង្ហាញតារាងថ្លៃជាមុន និងបង់ប្រាក់អេឡិចត្រូនិក។'
+          ],
+          khNote: 'បង្ហាញថាការបន្ថយថ្លៃចុះបញ្ជីឱ្យទាប មានតារាងថ្លៃតម្លាភាព និងកំណត់ SLA ច្បាស់ ជួយដោះស្រាយបញ្ហា B02 និង D04។',
+          altUrl: 'https://www.malaysia.gov.my/my',
+          altLabel: 'បើកច្រករដ្ឋាភិបាល Malaysia.gov.my (200 OK)'
+        }
+      },
+      AS03: { group: 'asean', country: 'ហ្វីលីពីន', org: 'BIR', loc: 'ទំ. ៤ (Q9 លុប PHP500)', title: 'RMC No. 91-2024 (លុបថ្លៃចុះបញ្ជីពន្ធ PHP500 — ទំ. ៤ Q9)', url: 'https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2091-2024.pdf#page=4' },
+      AS04: { group: 'asean', country: 'ហ្វីលីពីន', org: 'DTI', loc: 'ទំ. ២ (សេវាទាំង ៨)', title: 'Negosyo Center — Services (ខិត្តប័ណ្ណទំ. ២)', url: 'https://negosyocenter.dti.gov.ph/storage/uploads/files/library/nc-flyer-final/nc-flyer-final-2026-04-17-a8dc5b38.pdf#page=2' },
+      AS05: { group: 'asean', country: 'ប្រ៊ុយណេ', org: 'BEDB', loc: 'ផ្នែក Co-Matching 70%/30%', title: 'Co-Matching Scheme (ជំនួយដល់ ៧០%)', url: 'https://www.bedb.gov.bn/co-matching' },
+      AS06: { group: 'asean', country: 'ឥណ្ឌូណេស៊ី', org: 'OSS', loc: 'ផ្នែក Risk-Based NIB', title: 'Online Single Submission — Risk-Based Approach (NIB)', url: 'https://oss.go.id/en' },
+      AS07: { group: 'asean', country: 'ប្រ៊ុយណេ', org: 'MOFE', loc: 'ផ្នែក Registration & Tax FAQs', title: 'One Common Portal — FAQs', url: 'https://ocp.mofe.gov.bn/faqs' },
+      AS08: { group: 'asean', country: 'ហ្វីលីពីន', org: 'Gov. of Philippines', loc: 'មាត្រា ១១ (BOSS)', title: 'Republic Act No. 11032 — Section 11 (Ease of Doing Business / BOSS)', url: 'https://lawphil.net/statutes/repacts/ra2018/ra_11032_2018.html' },
+      AS09: {
+        group: 'asean', country: 'ថៃ', org: 'DBD', loc: 'Online Services · ទំ.សៀវភៅ ៤២០ (PDF ៤៦១)', title: 'DBD Online Services (ចុះបញ្ជី & កក់ឈ្មោះអនឡាញ)',
+        url: 'https://www.dbd.go.th/en/hotService/online_service',
+        brief: {
+          summary: 'នាយកដ្ឋានអភិវឌ្ឍន៍ធុរកិច្ចថៃ (DBD — ក្រសួងពាណិជ្ជកម្មថៃ) ផ្តល់ប្រព័ន្ធចុះបញ្ជីពាណិជ្ជកម្ម កក់ឈ្មោះក្រុមហ៊ុន ទាញយកទម្រង់ពាក្យ និងសួរព័ត៌មានតាមអនឡាញពេញលេញ។',
+          points: [
+            'អាចកក់ឈ្មោះអាជីវកម្ម ពិនិត្យឯកសារជាមុន និងតាមដានស្ថានភាពពាក្យតាមអនឡាញ។',
+            'មានប្រព័ន្ធ DBD DataWarehouse សម្រាប់សាធារណជនផ្ទៀងផ្ទាត់ព័ត៌មានក្រុមហ៊ុនស្របច្បាប់។',
+            'កាត់បន្ថយកំហុសបំពេញពាក្យ និងការធ្វើដំណើរទៅការិយាល័យរដ្ឋបាលផ្ទាល់ (មើលជំពូក ១៨ ថៃ៖ ទំ.សៀវភៅ ៤២០ / PDF ទំ. ៤៦១ ក្នុង ASEAN Index 2024)។'
+          ],
+          khNote: 'គំរូសម្រាប់កែលម្អលំហូរការងារ OBRS និងការណែនាំបំពេញពាក្យអនឡាញនៅកម្ពុជា (D03)។',
+          altUrl: 'https://asean.org/wp-content/uploads/2024/09/Full-Report_ASEAN-SME-Policy-Index-2024_20-Sept-2024.pdf#page=461',
+          altLabel: 'បើក ASEAN SME Index 2024 — ថៃ ទំ.សៀវភៅ ៤២០ (PDF ៤៦១)'
+        }
+      },
+      AS10: {
+        group: 'asean', country: 'ថៃ', org: 'DBD', loc: 'Biz Regist 2025 · ទំ.សៀវភៅ ៤២០ (PDF ៤៦១)', title: 'DBD Biz Regist (ប្រព័ន្ធចុះបញ្ជីឌីជីថល ២០២៥)',
+        url: 'https://www.dbd.go.th/multimedias/dbdbizregist2025',
+        brief: {
+          summary: 'DBD Biz Regist (ដាក់ឱ្យប្រើឆ្នាំ ២០២៥) គឺជាប្រព័ន្ធចុះបញ្ជីនីតិបុគ្គលឌីជីថលជំនាន់ថ្មីរបស់ថៃ ដែលជំនួសទម្រង់ក្រដាស និងបញ្ចូលការណែនាំជាជំហានៗ។',
+          points: [
+            'បំពេញពាក្យ ផ្ទៀងផ្ទាត់អត្តសញ្ញាណឌីជីថល (e-KYC) និងចុះហត្ថលេខាអេឡិចត្រូនិកក្នុងប្រព័ន្ធតែមួយ។',
+            'មានវីដេអូ និងមគ្គុទ្ទេសក៍ខ្លីៗជួយម្ចាស់អាជីវកម្មថ្មីកុំឱ្យបំពេញពាក្យខុស។',
+            'ចេញវិញ្ញាបនបត្រអេឡិចត្រូនិក និងភ្ជាប់ទិន្នន័យពន្ធដារដោយស្វ័យប្រវត្តិ (មើលជំពូក ១៨ ថៃ៖ ទំ.សៀវភៅ ៤២០ / PDF ទំ. ៤៦១)។'
+          ],
+          khNote: 'គាំទ្រការអភិវឌ្ឍមគ្គុទ្ទេសក៍ងាយប្រើ និងការផ្ទៀងផ្ទាត់ឯកសារស្វ័យប្រវត្តិលើ CamDX/OBRS (D03)។',
+          altUrl: 'https://asean.org/wp-content/uploads/2024/09/Full-Report_ASEAN-SME-Policy-Index-2024_20-Sept-2024.pdf#page=461',
+          altLabel: 'បើក ASEAN SME Index 2024 — ថៃ ទំ.សៀវភៅ ៤២០ (PDF ៤៦១)'
+        }
+      },
+      AS11: { group: 'asean', country: 'វៀតណាម', org: 'NBRP', loc: 'ផ្នែក Online Registration & Lookup', title: 'National Business Registration Portal', url: 'https://dangkykinhdoanh.gov.vn/vn/Pages/chitiettin.aspx?IDNews=1757&groupID=612&tieude=national-business-registration-portal.aspx' },
+      AS12: { group: 'asean', country: 'ហ្វីលីពីន', org: 'DTI', loc: 'ផ្នែក Online Cert & Tax Exemption', title: 'Barangay Micro Business Enterprises (BMBE)', url: 'https://bmbe.dti.gov.ph/index/' },
+      AS13: { group: 'asean', country: 'ហ្វីលីពីន', org: 'BIR', loc: 'ផ្នែក e-Registration & Updates', title: 'Online Registration and Update System (ORUS)', url: 'https://www.bir.gov.ph/eservices/orus' },
+      AS14: { group: 'asean', country: 'ហ្វីលីពីន', org: 'DTI', loc: 'ផ្នែក Business Name Verification', title: 'Business Name Registration System Next Gen (BNRS)', url: 'https://bnrs-helpdesk.dti.gov.ph/support/solutions/articles/158000476775-bnrs-next-gen' },
+      AS15: { group: 'asean', country: 'ប្រ៊ុយណេ', org: 'BEDB / Bank Usahawan', loc: 'ផ្នែក Micro-Financing (≥១២ ខែ)', title: 'Micro Financing', url: 'https://www.bedb.gov.bn/funding-option/micro-financing' },
+      AS16: { group: 'asean', country: 'វៀតណាម', org: 'An Giang Province', loc: 'ផ្នែក 2025 Tech & Advisory Plan', title: '2025 Support Plan for SMEs', url: 'https://angiang.gov.vn/en/an-giang-launches-2025-support-plan-small-and-medium-enterprises' },
+      AS17: { group: 'asean', country: 'សិង្ហបុរី', org: 'GoBusiness Singapore', loc: 'ផ្នែក Apply & Renew Licences', title: 'GoBusiness Licensing Portal (សុំ បន្ត និងគ្រប់គ្រងអាជ្ញាបណ្ណអនឡាញ)', url: 'https://www.gobusiness.gov.sg/' },
+      AS18: { group: 'asean', country: 'ម៉ាឡេស៊ី', org: 'HASiL', loc: 'តារាង e-Invoice Timeline', title: 'e-Invoice Implementation Timeline', url: 'https://www.hasil.gov.my/en/e-invois/pelaksanaan-e-invois-di-malaysia/garis-masa-pelaksanaan-e-invois/' },
+      AS19: { group: 'asean', country: 'ឥណ្ឌូណេស៊ី', org: 'LKPP', loc: 'មាត្រា ៦៥ · ទំ.សៀវភៅ ៧៤ (PDF ៧៥)', title: 'Presidential Regulation No. 46/2025, Art. 65 (លទ្ធកម្មរដ្ឋ)', url: 'https://jdih.lkpp.go.id/regulation/download/konsolidasi-nomor-46-tahun-2025/1#page=75' },
+      AS20: { group: 'asean', country: 'ប្រ៊ុយណេ', org: 'MOFE', loc: 'ផ្នែក Business Name (BND30)', title: 'Business Name Registration Guide (BND30)', url: 'https://ocp.mofe.gov.bn/resources/BusinessNames' }
+    };
+
+        const LC_ISSUES_DATA = [
+      {
+        code: 'B01', stage: 'before', stageLabel: 'មុនពេលចុះបញ្ជី',
+        title: 'មិនដឹងច្បាស់ថាត្រូវចុះបញ្ជីប្រភេទណា បង់ពន្ធ និងសុំអាជ្ញាបណ្ណអ្វីខ្លះ',
+        cause: 'បារម្ភពីការបង់ពន្ធ ការប្រកាសពន្ធ និងការត្រួតពិនិត្យពន្ធ។ អាចពន្យារការចុះបញ្ជី ឬជ្រើសប្រភេទអាជីវកម្មមិនត្រឹមត្រូវ។',
+        khSol: 'ពន្យល់ជាមុនថា ត្រូវចុះបញ្ជីយ៉ាងដូចម្តេច សុំអាជ្ញាបណ្ណអ្វី បង់ពន្ធអ្វី និងអាចទទួលបានការលើកទឹកចិត្តអ្វីខ្លះ។',
+        intl: 'អូស្ត្រាលី៖ ប្រព័ន្ធ ABLIS ប្រាប់ម្ចាស់អាជីវកម្មថាត្រូវសុំអាជ្ញាបណ្ណអ្វីខ្លះ តាមប្រភេទអាជីវកម្មរបស់ខ្លួន។',
+        intlRefs: ['X01'],
+        wb: 'ផ្សព្វផ្សាយលក្ខខណ្ឌអាជ្ញាបណ្ណទាំងអស់តាមអនឡាញ និងធ្វើយុទ្ធនាការណែនាំការចុះបញ្ជីជាមួយវិស័យឯកជន និងសង្គមស៊ីវិល (WB01, ទំ. ២៣–២៤, ៤១)។',
+        wbPage: 'ទំ. ២៣–២៤, ៤១',
+        asean: 'ម៉ាឡេស៊ី៖ មានមជ្ឈមណ្ឌល SME Hub ផ្តល់ព័ត៌មាន និងឆ្លើយសំណួរអាជីវកម្ម តាមកន្លែងផ្តល់សេវា ទូរសព្ទ និងអនឡាញ។',
+        aseanRefs: ['AS01'],
+        meData: 'កម្រិតយល់ដឹង មូលហេតុមិនចុះបញ្ជី និងថ្លៃដែលរំពឹងទុក។',
+        inst: 'SME-CU / MOC / GDT',
+        localRef: 'ផ្នែក ២, ១៤; ប្រកាស ០០៩'
+      },
+      {
+        code: 'B02', stage: 'before', stageLabel: 'មុនពេលចុះបញ្ជី',
+        title: 'ខ្វះប្រាក់សម្រាប់ចុះបញ្ជី ព្រោះប្រាក់ចំណេញតិច',
+        cause: 'ប្រាក់ដែលមានសម្រាប់ជួលទីតាំង បើកប្រាក់ឈ្នួល និងទិញទំនិញនឹងថយចុះ។ អាចជំពាក់បំណុល ឬបិទអាជីវកម្ម។',
+        khSol: 'បង្ហាញថ្លៃចុះបញ្ជី និងថ្លៃបន្តអាជីវកម្មឱ្យច្បាស់។ ពិនិត្យសិទ្ធិទទួលការលើកទឹកចិត្ត និងណែនាំកម្ចីដែលអាចសងបាន។',
+        intl: 'សិង្ហបុរី៖ ACRA បង្ហាញថ្លៃចុះបញ្ជី និងថ្លៃបន្តជាមុន។ ចក្រភពអង់គ្លេស៖ Start Up Loans ជួយរៀបចំផែនការអាជីវកម្មពេលសុំកម្ចី។',
+        intlRefs: ['X02', 'X03'],
+        wb: 'ពិចារណាកាត់បន្ថយ ឬលុបថ្លៃចុះបញ្ជីផ្លូវការតាម OBRS។ ផ្តល់ជំនួយជាប្រាក់ ឬកម្ចីការប្រាក់ទាបសម្រាប់រយៈពេលកំណត់ ដល់អាជីវកម្មដែលមានសក្តានុពល និងចុះបញ្ជី (WB01, ទំ. ៤២–៤៣)។',
+        wbPage: 'ទំ. ៤២–៤៣',
+        asean: 'ម៉ាឡេស៊ី៖ EzBiz កំណត់ថ្លៃចុះបញ្ជីឈ្មោះផ្ទាល់ខ្លួន RM30/ឆ្នាំ និងឈ្មោះពាណិជ្ជកម្ម RM60/ឆ្នាំ។ ហ្វីលីពីន៖ លុបថ្លៃចុះបញ្ជីពន្ធប្រចាំឆ្នាំ PHP500 ចាប់ពី ២២ មករា ២០២៤ (មិនមែនលុបថ្លៃទាំងអស់)។',
+        aseanRefs: ['AS02', 'AS03'],
+        meData: 'ចំណូល ប្រាក់ចំណេញ ទុនបង្វិល ថ្លៃផ្លូវការ ថ្លៃសេវា និងពេលចុះបញ្ជី។',
+        inst: 'SME-CU / MOC / GDT / CGCC',
+        localRef: 'ផ្នែក ២, ៧, ១៤; អនក្រ. ២៧២ / ប្រកាស ៨១០'
+      },
+      {
+        code: 'B03', stage: 'before', stageLabel: 'មុនពេលចុះបញ្ជី',
+        title: 'ឯកសារមិនគ្រប់ និងមិនចេះដាក់ពាក្យតាមអ៊ីនធឺណិត',
+        cause: 'ខ្វះឯកសារបញ្ជាក់អាសយដ្ឋាន អត្តសញ្ញាណ និងកំណត់ត្រាអាជីវកម្ម។ អាជីវកម្មនៅជនបទ និងអាជីវកម្មដឹកនាំដោយស្ត្រីអាចជួបការលំបាកបន្ថែម។',
+        khSol: 'ធ្វើបញ្ជីឯកសារដែលត្រូវការ និងមានមន្ត្រីជួយបំពេញពាក្យតាមអ៊ីនធឺណិតនៅតាមខេត្ត។',
+        intl: 'ព័រទុយហ្គាល់៖ Empresa na Hora អនុញ្ញាតឱ្យបង្កើតក្រុមហ៊ុននៅកន្លែងតែមួយ ប្រសិនបើបានត្រៀមឯកសារ។',
+        intlRefs: ['X04'],
+        wb: 'កាត់បន្ថយការតម្រូវឱ្យស្កេនអត្តសញ្ញាណប័ណ្ណ និងប្តូរទៅប្រើទិន្នន័យអេឡិចត្រូនិកដែលប្រព័ន្ធរដ្ឋអាចអាន និងចែករំលែកបាន (WB01, ទំ. ៤០, ៤២–៤៣)។',
+        wbPage: 'ទំ. ៤០, ៤២–៤៣',
+        asean: 'ហ្វីលីពីន៖ មជ្ឈមណ្ឌល Negosyo Center ជួយបំពេញពាក្យចុះបញ្ជីឈ្មោះអាជីវកម្ម និងអាជីវកម្មខ្នាតមីក្រូ BMBE ព្រមទាំងផ្តល់ការប្រឹក្សា។',
+        aseanRefs: ['AS04'],
+        meData: 'មូលហេតុដែលពាក្យដំបូងត្រូវបដិសេធ តាមខេត្ត ភេទ និងទំហំអាជីវកម្ម។',
+        inst: 'SME-CU / MOC',
+        localRef: 'ផ្នែក ២, ១៤; អនុក្រឹត្យ ២១៤'
+      },
+      {
+        code: 'B04', stage: 'before', stageLabel: 'មុនពេលចុះបញ្ជី',
+        title: 'មិនដឹងថាចុះបញ្ជីបានប្រយោជន៍អ្វី ខណៈអ្នកមិនចុះបញ្ជីនៅតែអាចលក់បាន',
+        cause: 'មិនសូវចង់ចុះបញ្ជី និងពិបាកប្រកួតជាមួយអ្នកមិនចុះបញ្ជី។',
+        khSol: 'ប្រាប់ពីអត្ថប្រយោជន៍ និងចំណាយក្រោយចុះបញ្ជី។ ណែនាំអាជីវកម្មតូចបំផុតឱ្យចូល Cam-IE តាមករណី ប៉ុន្តែ Cam-IE មិនជំនួសអាជ្ញាបណ្ណទេ។',
+        intl: 'ILO R204៖ ណែនាំឱ្យជួយអាជីវកម្មចូលក្នុងប្រព័ន្ធ និងការពារសិទ្ធិកម្មករ និងជីវភាព។ សិង្ហបុរី៖ EDGE Grant ជួយសហគ្រាសចុះបញ្ជីដែលបំពេញលក្ខខណ្ឌ។',
+        intlRefs: ['X05', 'X06'],
+        wb: 'ផ្តល់ឱកាសទទួលកិច្ចសន្យាទិញទំនិញរដ្ឋ ជំនួយហិរញ្ញវត្ថុ និងការភ្ជាប់ដៃគូអាជីវកម្ម ដើម្បីឱ្យការចុះបញ្ជីមានប្រយោជន៍ជាក់ស្តែង។ ផ្តោតលើអាជីវកម្មក្រៅប្រព័ន្ធដែលមានសក្តានុពលខ្ពស់ជាមុន (WB01, ទំ. ៤១–៤៤)។',
+        wbPage: 'ទំ. ៤១–៤៤',
+        asean: 'ប្រ៊ុយណេ៖ កម្មវិធី Co-Matching ផ្តល់ជំនួយរហូតដល់ ៧០% នៃចំណាយដែលមានសិទ្ធិ សម្រាប់ចាប់ផ្តើម ឬពង្រីកអាជីវកម្ម។ អ្នកសុំត្រូវបំពេញលក្ខខណ្ឌ និងចូលរួមចំណាយយ៉ាងតិច ៣០%។',
+        aseanRefs: ['AS05'],
+        meData: 'ឱកាសទទួលបានកិច្ចសន្យា ឬកម្ចីដែលបាត់បង់។ ប្រៀបធៀបថ្លៃដើម និងតម្លៃលក់។',
+        inst: 'SME-CU / MOC / GDT',
+        localRef: 'ផ្នែក ២, ១៤; E4–E5'
+      },
+      {
+        code: 'B05', stage: 'before', stageLabel: 'មុនពេលចុះបញ្ជី',
+        title: 'មិនទាន់ត្រៀមទីតាំង សុវត្ថិភាព គណនេយ្យ និងផែនការអាជីវកម្ម',
+        cause: 'អាចបើកអាជីវកម្មដោយគ្មានអាជ្ញាបណ្ណ ឬមិនមានប្រព័ន្ធសុវត្ថិភាពត្រឹមត្រូវ។',
+        khSol: 'ពិនិត្យថាអាជីវកម្មបានត្រៀមអ្វីខ្លះ និងជួយណែនាំពីទីតាំង សុវត្ថិភាព ស្តង់ដារ គណនេយ្យ និងផែនការអាជីវកម្ម។',
+        intl: 'ចក្រភពអង់គ្លេស៖ Primary Authority មានអាជ្ញាធរផ្តល់ការណែនាំច្បាស់លាស់អំពីសុខភាពបរិស្ថាន ស្តង់ដារពាណិជ្ជកម្ម និងការពារអគ្គិភ័យ។',
+        intlRefs: ['X07'],
+        wb: 'ជួយអាជីវកម្មដែលអាចរីកចម្រើនឱ្យមានជំនាញគ្រប់គ្រង បច្ចេកវិទ្យា និងចំណេះដឹងហិរញ្ញវត្ថុ។ សម្រាប់ម្ចាស់អាជីវកម្មចិញ្ចឹមជីវិតដែលងាយរងគ្រោះ ពិចារណាជួយបង់ភាគទាន ប.ស.ស. ជាបណ្តោះអាសន្ន និងបណ្តុះបណ្តាលដើម្បីរកការងារប្រសើរ ដោយមិនបង្ខំចុះបញ្ជី (WB01, ទំ. ៤០–៤១)។',
+        wbPage: 'ទំ. ៤០–៤១',
+        asean: 'ហ្វីលីពីន៖ Negosyo Center ផ្តល់ការប្រឹក្សា ការបណ្តុះបណ្តាល និងការណែនាំអំពីប្រភពហិរញ្ញប្បទាន សម្រាប់អ្នកចាប់ផ្តើម និងម្ចាស់អាជីវកម្ម។',
+        aseanRefs: ['AS04'],
+        meData: 'បញ្ជីអ្វីដែលបានត្រៀមរួច និងអ្វីដែលនៅខ្វះតាមវិស័យ។',
+        inst: 'SME-CU / MISTI / ក្រសួងពាក់ព័ន្ធ',
+        localRef: 'ផ្នែក ២, ១៤'
+      },
+      {
+        code: 'D01', stage: 'during', stageLabel: 'អំឡុងពេលចុះបញ្ជី',
+        title: 'ត្រូវដាក់ពាក្យ និងឯកសារច្រើនដង',
+        cause: 'ស្ថាប័ននីមួយៗត្រូវការព័ត៌មាន និងឯកសារខុសគ្នា។ ពេលខ្លះត្រូវដាក់ឯកសារដដែលម្តងទៀត។',
+        khSol: 'ឱ្យសហគ្រាសផ្តល់ព័ត៌មានតែម្តង ប្រើលេខសំណុំឯកសាររួម និងមានបញ្ជីឯកសារសម្រាប់ស្ថាប័ននីមួយៗ។',
+        intl: 'អូស្ត្រាលី៖ Business Registration Service អាចសុំលេខអាជីវកម្ម ABN និងចុះបញ្ជីមួយចំនួនក្នុងពេលតែមួយ។ ការសុំអាជ្ញាបណ្ណនៅតែធ្វើដោយឡែក។',
+        intlRefs: ['X08'],
+        wb: 'ពង្រីក CamDX ដើម្បីឱ្យស្ថាប័នចែករំលែកទិន្នន័យ។ ប្រើគោលការណ៍ផ្តល់ព័ត៌មានតែម្តង និងភ្ជាប់អាជ្ញាបណ្ណ លិខិតអនុញ្ញាត និងការចុះបញ្ជីផ្សេងៗទៅ OBRS ក្រោយពិនិត្យភាពចាំបាច់តាមច្បាប់ (WB01, ទំ. ៤២–៤៣)។',
+        wbPage: 'ទំ. ៤២–៤៣',
+        asean: 'ប្រ៊ុយណេ៖ One Common Portal រួមសេវាចុះបញ្ជីអាជីវកម្ម និងសេវាពន្ធ។ ហ្វីលីពីន៖ មានបញ្ជរតែមួយនៅរដ្ឋបាលក្រុង/មូលដ្ឋានសម្រាប់ទទួល និងដំណើរការពាក្យសុំលិខិតអនុញ្ញាត។',
+        aseanRefs: ['AS07', 'AS08'],
+        meData: 'ចំនួនដងដាក់ពាក្យ និងចំនួនព័ត៌មានដែលត្រូវផ្តល់ម្តងទៀត។',
+        inst: 'SME-CU / ក្រសួងពាក់ព័ន្ធ',
+        localRef: 'ផ្នែក ៣, ១៤; អនុក្រឹត្យ ២១៤'
+      },
+      {
+        code: 'D02', stage: 'during', stageLabel: 'អំឡុងពេលចុះបញ្ជី',
+        title: 'ចុះបញ្ជីរួច តែនៅត្រូវសុំអាជ្ញាបណ្ណបន្ថែម',
+        cause: 'ត្រូវសុំការអនុញ្ញាតតាមវិស័យ ទីតាំង ឬផលិតផល និងឆ្លងកាត់ការត្រួតពិនិត្យ។ មិនដឹងថាត្រូវធ្វើអ្វីមុន ឬក្រោយ។',
+        khSol: 'ធ្វើបញ្ជីជំហានសុំអាជ្ញាបណ្ណតាមវិស័យ ទីតាំង ផលិតផល និងការត្រួតពិនិត្យ។ ជួយបញ្ជូនឯកសារទៅស្ថាប័នដែលទទួលខុសត្រូវ។',
+        intl: 'អូស្ត្រាលី៖ ABLIS បង្ហាញអាជ្ញាបណ្ណ និងការអនុញ្ញាតដែលត្រូវការតាមប្រភេទអាជីវកម្ម និងទីតាំង។',
+        intlRefs: ['X01'],
+        wb: 'ពិនិត្យឡើងវិញថាអាជ្ញាបណ្ណ និងលិខិតអនុញ្ញាតនីមួយៗចាំបាច់ ស្របច្បាប់ និងមានប្រសិទ្ធភាពឬអត់។ លុបជំហានដែលស្ទួន ឬមិនចាំបាច់តាមកម្រិតហានិភ័យ និងពង្រីកការស្នើតាមអនឡាញសម្រាប់វិស័យឧស្សាហកម្ម សុខាភិបាល កសិកម្ម សំណង់ និងបរិស្ថាន (WB01, ទំ. ៤៣)។',
+        wbPage: 'ទំ. ៤៣',
+        asean: 'ឥណ្ឌូណេស៊ី៖ ប្រព័ន្ធ OSS កំណត់លិខិតអនុញ្ញាតតាមកម្រិតហានិភ័យនៃអាជីវកម្ម។ អាជីវកម្មទទួលលេខសម្គាល់ NIB ហើយអាជីវកម្មមានហានិភ័យខ្ពស់ត្រូវបំពេញលក្ខខណ្ឌបន្ថែម។',
+        aseanRefs: ['AS06'],
+        meData: 'ចំនួនថ្ងៃពីដាក់ពាក្យរហូតអាចបើកអាជីវកម្មស្របច្បាប់។',
+        inst: 'SME-CU / MISTI / ក្រសួងពាក់ព័ន្ធ',
+        localRef: 'ផ្នែក ៣, ១៤; អនុក្រឹត្យ ២១៤'
+      },
+      {
+        code: 'D03', stage: 'during', stageLabel: 'អំឡុងពេលចុះបញ្ជី',
+        title: 'ពិបាកប្រើប្រព័ន្ធអនឡាញ និងបំពេញពាក្យខុស',
+        cause: 'ពិបាកប្រើប្រព័ន្ធ មន្ត្រីអាចពន្យល់ខុសគ្នា និងត្រូវកែពាក្យ ឬឯកសារច្រើនដង។',
+        khSol: 'មានមន្ត្រីជួយបំពេញពាក្យអនឡាញ និងបញ្ជីសម្រាប់ពិនិត្យឯកសារ។ ប្រាប់ឱ្យច្បាស់ថាត្រូវកែអ្វី ឬហេតុអ្វីពាក្យមិនត្រូវបានអនុម័ត។',
+        intl: 'សិង្ហបុរី៖ Bizfile ជាគេហទំព័រតែមួយសម្រាប់ចុះបញ្ជី ដាក់ឯកសារ និងស្វែងរកព័ត៌មានអាជីវកម្ម មានការណែនាំពីរបៀបប្រើ។',
+        intlRefs: ['X09'],
+        wb: 'កែលម្អលំដាប់ការងារក្នុង OBRS និងប្រើទិន្នន័យអេឡិចត្រូនិកជំនួសការស្កេនឯកសារ។ សម្រួលការស្នើសុំអាជ្ញាបណ្ណតាមច្រកអនឡាញតែមួយ (WB01, ទំ. ២៣–២៤, ៤២–៤៣)។',
+        wbPage: 'ទំ. ២៣–២៤, ៤២–៤៣',
+        asean: 'ថៃ៖ DBD មានសេវាចុះបញ្ជីអនឡាញ កក់ឈ្មោះ និងទាញយកទម្រង់ពាក្យ ព្រមទាំងសេវាសាកសួរ។ វៀតណាម៖ មានប្រព័ន្ធអនឡាញសម្រាប់ចុះបញ្ជី និងស្វែងរកព័ត៌មាន។',
+        aseanRefs: ['AS09', 'AS10', 'AS11'],
+        meData: 'ភាគរយពាក្យដែលមានឯកសារគ្រប់តាំងពីដំបូង មូលហេតុបដិសេធ និងចំនួនដាក់ឡើងវិញ។',
+        inst: 'SME-CU / ក្រសួងពាក់ព័ន្ធ',
+        localRef: 'ផ្នែក ៣, ១៤; អនុក្រឹត្យ ២១៤'
+      },
+      {
+        code: 'D04', stage: 'during', stageLabel: 'អំឡុងពេលចុះបញ្ជី',
+        title: 'មិនដឹងថាត្រូវចំណាយប៉ុន្មាន និងរង់ចាំប៉ុន្មានថ្ងៃ',
+        cause: 'មានថ្លៃសេវា ថ្លៃអ្នកជួយរត់ការ ថ្លៃធ្វើដំណើរ និងពេលរង់ចាំ។ ករណីរាយការណ៍ថាមានថ្លៃក្រៅផ្លូវការត្រូវពិនិត្យបន្ថែម។',
+        khSol: 'បង្ហាញថ្លៃផ្លូវការ និងចំនួនថ្ងៃដែលត្រូវរង់ចាំ។ ផ្តល់បង្កាន់ដៃ និងកន្លែងដាក់ពាក្យបណ្តឹង។ កត់ត្រាថ្លៃ និងពេលជាក់ស្តែង។',
+        intl: 'សិង្ហបុរី៖ ACRA បង្ហាញតម្លៃសេវានីមួយៗមុនពេលដាក់ពាក្យ។',
+        intlRefs: ['X02'],
+        wb: 'ឱ្យអ្នកស្នើអាចមើលស្ថានភាពពាក្យតាមអនឡាញ។ ប្រើការទូទាត់អេឡិចត្រូនិក ដើម្បីកាត់បន្ថយឱកាសទារប្រាក់ក្រៅផ្លូវការ។ ពិនិត្យ និងផ្សព្វផ្សាយលទ្ធផលការត្រួតពិនិត្យការងារពន្ធដារ និងពិចារណាពិន័យមន្ត្រីដែលត្រូវបានរកឃើញថាទារប្រាក់ក្រៅផ្លូវការ (WB01, ទំ. ២៣–២៤, ៤១–៤៣)។',
+        wbPage: 'ទំ. ២៣–២៤, ៤១–៤៣',
+        asean: 'ម៉ាឡេស៊ី៖ EzBiz បង្ហាញថ្លៃចុះបញ្ជីឈ្មោះ និងគោលដៅបម្រើសេវា ១ ថ្ងៃធ្វើការ។ ប្រ៊ុយណេ៖ បង្ហាញថ្លៃចុះបញ្ជីឈ្មោះអាជីវកម្ម BND30 និងផ្តល់វិញ្ញាបនបត្រអេឡិចត្រូនិក (មិនសំដៅលើអាជ្ញាបណ្ណគ្រប់ប្រភេទទេ)។',
+        aseanRefs: ['AS02', 'AS20'],
+        meData: 'ថ្លៃផ្លូវការ ថ្លៃដែលបានបង់ជាក់ស្តែង បង្កាន់ដៃ និងពាក្យបណ្តឹង។',
+        inst: 'SME-CU / ក្រសួងពាក់ព័ន្ធ',
+        localRef: 'ផ្នែក ៣, ១៤–១៥; អនុក្រឹត្យ ២១៤'
+      },
+      {
+        code: 'D05', stage: 'during', stageLabel: 'អំឡុងពេលចុះបញ្ជី',
+        title: 'ចុះបញ្ជីខុសប្រភេទ ឬខកខានការសុំការលើកទឹកចិត្ត',
+        cause: 'លក្ខខណ្ឌ និងកាលកំណត់ខុសគ្នាតាមលិខិតបទដ្ឋាននីមួយៗ។',
+        khSol: 'ពិនិត្យទំហំ ប្រភេទ វិស័យ និងពេលវេលាចុះបញ្ជីរបស់អាជីវកម្ម មុនសុំការលើកទឹកចិត្ត។',
+        intl: 'សិង្ហបុរី៖ IRAS បង្ហាញលក្ខខណ្ឌ និងរយៈពេលលើកលែងពន្ធសម្រាប់ក្រុមហ៊ុនថ្មីដែលមានសិទ្ធិ។',
+        intlRefs: ['X10'],
+        wb: 'សំណើគោលនយោបាយ៖ សិក្សាការបន្ថយកម្រិតផលរបរចុះបញ្ជី VAT ពី ២៥០ លានរៀល (~$62,500 តាមរបាយការណ៍) ទៅ $10,000–$20,000 ក្នុង ១២ ខែ — ត្រូវធ្វើជាមួយការបន្ថយថ្លៃចុះបញ្ជី និងការសម្រួលនីតិវិធី (មិនមែនកម្រិតអនុម័តថ្មីទេ; WB01, ទំ. ៤២, ៤៤)។',
+        wbPage: 'ទំ. ៤២, ៤៤',
+        asean: 'ហ្វីលីពីន៖ អាជីវកម្មខ្នាតមីក្រូដែលបំពេញលក្ខខណ្ឌ BMBE អាចសុំវិញ្ញាបនបត្រតាមអនឡាញ និងទទួលការលើកលែងពន្ធលើប្រាក់ចំណូលពីប្រតិបត្តិការអាជីវកម្ម។',
+        aseanRefs: ['AS12'],
+        meData: 'ចំនួនសហគ្រាសមានសិទ្ធិ និងភាគរយដែលបានស្នើ និងទទួលការអនុម័ត។',
+        inst: 'GDT / GDCE / SME-CU',
+        localRef: 'ផ្នែក ៣, ៥–១០; ប្រកាស ០០៩, អនក្រ. ១២៤/១៥៩, ៥០, ២៧២/៨១០'
+      },
+      {
+        code: 'A01', stage: 'after', stageLabel: 'ក្រោយពេលចុះបញ្ជី',
+        title: 'ពិបាកធ្វើគណនេយ្យ ប្រកាសពន្ធ និងបង់ពន្ធ',
+        cause: 'ត្រូវប្រកាសពន្ធប្រចាំខែ/ឆ្នាំ កត់ត្រាចំណូលចំណាយ បង់ VAT តាមករណី ពន្ធប៉ាតង់ និងឆ្លងការត្រួតពិនិត្យពន្ធ។ ថ្លៃទាំងនេះប៉ះពាល់ខ្លាំងដល់សហគ្រាសតូច។ លើកលែងពន្ធមិនមែនមានន័យថាមិនបាច់ប្រកាសពន្ធទេ។',
+        khSol: 'ផ្តល់គំរូកត់ត្រាចំណូលចំណាយ និងប្រកាសពន្ធងាយប្រើ។ បង្រៀន និងរំលឹកមុនថ្ងៃកំណត់។ ត្រូវបន្តប្រកាសពន្ធ ទោះទទួលការលើកលែងពន្ធក៏ដោយ។',
+        intl: 'ចក្រភពអង់គ្លេស៖ HMRC ជួយរកកម្មវិធីសម្រាប់កត់ត្រាចំណូលចំណាយ និងប្រកាសពន្ធតាមអនឡាញ សម្រាប់អ្នកដែលស្ថិតក្នុងលក្ខខណ្ឌ។',
+        intlRefs: ['X11'],
+        wb: 'សម្រួលការប្រកាសពន្ធ កាត់ការជួបផ្ទាល់ និងឯកសារក្រដាស។ ស្ទង់មតិជាប្រចាំពីពេលវេលា និងថ្លៃបំពេញកាតព្វកិច្ចពន្ធតាមវិស័យ និងទំហំសហគ្រាស។ ពិចារណាលើកលែងកាតព្វកិច្ចពន្ធជាបណ្តោះអាសន្នសម្រាប់អ្នកចុះបញ្ជីថ្មី (ត្រូវការសម្រេចតាមច្បាប់; WB01, ទំ. ៤១–៤៣)។',
+        wbPage: 'ទំ. ៤១–៤៣',
+        asean: 'ហ្វីលីពីន៖ BIR មានសេវាចុះបញ្ជី និងកែព័ត៌មានពន្ធតាម ORUS និងប្រកាសពន្ធអេឡិចត្រូនិក។ ម៉ាឡេស៊ី៖ ដាក់ឱ្យប្រើវិក្កយបត្រអេឡិចត្រូនិកតាមដំណាក់កាល ដោយផ្អែកលើចំណូលប្រចាំឆ្នាំ។',
+        aseanRefs: ['AS13', 'AS18'],
+        meData: 'ថ្លៃធ្វើគណនេយ្យ និងបំពេញកាតព្វកិច្ចពន្ធធៀបនឹងចំណូល។ ចំនួនករណីយឺត ពិន័យ និងការត្រួតពិនិត្យពន្ធ។',
+        inst: 'GDT / MISTI / MLVT',
+        localRef: 'ផ្នែក ៤, ៦–៧, ១៤; ប្រកាស ១៥៩, ៨១០'
+      },
+      {
+        code: 'A02', stage: 'after', stageLabel: 'ក្រោយពេលចុះបញ្ជី',
+        title: 'ពិបាកប្រកួតជាមួយអាជីវកម្មមិនចុះបញ្ជី',
+        cause: 'អ្នកមិនចុះបញ្ជីអាចមិនមានចំណាយខ្លះ ខណៈអ្នកចុះបញ្ជីត្រូវចំណាយលើពន្ធ និងស្តង់ដារ។ ប្រាក់ចំណេញអាចថយចុះ។',
+        khSol: 'បែងចែកអាជីវកម្មតូចដែលរកចំណូលចិញ្ចឹមជីវិតពីអ្នកដែលមានចេតនាគេចវេះច្បាប់។ ជួយឱ្យចុះបញ្ជីដោយស្ម័គ្រចិត្ត និងត្រួតពិនិត្យតាមកម្រិតហានិភ័យដោយស្មើភាព។',
+        intl: 'ILO R204៖ ណែនាំឱ្យជួយអ្នកមិនទាន់ចុះបញ្ជីឱ្យចូលក្នុងប្រព័ន្ធ ការពារសិទ្ធិកម្មករ និងកុំឱ្យត្រឡប់ទៅក្រៅប្រព័ន្ធវិញ។',
+        intlRefs: ['X05'],
+        wb: 'ចែករំលែកទិន្នន័យរវាងក្រសួង និងប្រើតារាងតាមដានដើម្បីរកអាជីវកម្មមានសក្តានុពលខ្ពស់ដែលមិនចុះបញ្ជី។ ចាប់ផ្តើមពីការអប់រំ និងជំនួយ រួចបង្កើនការត្រួតពិនិត្យ និងពិន័យអ្នកបន្តមិនគោរពច្បាប់ដោយចេតនា (WB01, ទំ. ៤៤)។',
+        wbPage: 'ទំ. ៤៤',
+        asean: 'ហ្វីលីពីន៖ BNRS អនុញ្ញាតឱ្យសាធារណជនផ្ទៀងផ្ទាត់ឈ្មោះអាជីវកម្មដែលបានចុះបញ្ជី។ វៀតណាម៖ មានប្រព័ន្ធស្វែងរកព័ត៌មានចុះបញ្ជី។ កម្ពុជាអាចយកគំរូនេះមកជួយផ្ទៀងផ្ទាត់ស្ថានភាពអាជីវកម្ម។',
+        aseanRefs: ['AS14', 'AS11'],
+        meData: 'ប្រៀបធៀបតម្លៃលក់ ថ្លៃដើម និងការអនុវត្តច្បាប់រវាងអាជីវកម្ម។',
+        inst: 'GDT / GDCE / MOC',
+        localRef: 'ផ្នែក ៤, ១៣–១៤; E1, E4'
+      },
+      {
+        code: 'A03', stage: 'after', stageLabel: 'ក្រោយពេលចុះបញ្ជី',
+        title: 'ខ្វះទុនបង្វិល និងពិបាកសុំកម្ចី',
+        cause: 'ខ្វះទ្រព្យធានា ឬកំណត់ត្រាចំណូលចំណាយ។ រយៈពេលកម្ចីខ្លី ឬមិនត្រូវនឹងពេលដែលទទួលចំណូល។ លក់មិនសូវដាច់ និងអតិថិជនបង់ប្រាក់យឺត។',
+        khSol: 'ពិនិត្យចំណូលចំណាយ និងណែនាំកម្ចី ឬការធានាឥណទានសមស្របនឹងពេលទទួលចំណូល។ តាមដានថាអាចសងបានឬអត់។',
+        intl: 'សិង្ហបុរី៖ កម្មវិធី SME Working Capital Loan ចែករំលែកហានិភ័យជាមួយធនាគារ ដើម្បីជួយសហគ្រាសខ្ចីទុនបង្វិល (អ្នកខ្ចីនៅតែត្រូវសងបំណុល)។',
+        intlRefs: ['X12'],
+        wb: 'ពង្រីកលទ្ធភាពទទួលបានកម្ចីតាមការធានាឥណទាន CGCC និងសហការជាមួយធនាគារដើម្បីផ្តល់កម្ចីការប្រាក់ទាបមានកាលកំណត់សម្រាប់អាជីវកម្មមានសក្តានុពលដែលចុះបញ្ជី (WB01, ទំ. ២៤, ៤២–៤៣)។',
+        wbPage: 'ទំ. ២៤, ៤២–៤៣',
+        asean: 'ប្រ៊ុយណេ៖ Bank Usahawan មានកម្មវិធីកម្ចីខ្នាតតូចសម្រាប់អាជីវកម្មដែលបានចុះបញ្ជី និងដំណើរការយ៉ាងតិច ១២ ខែ ព្រមទាំងបំពេញលក្ខខណ្ឌផ្សេងទៀត។',
+        aseanRefs: ['AS15'],
+        meData: 'ចំនួនពាក្យសុំកម្ចី ករណីបដិសេធ លក្ខខណ្ឌកម្ចី និងពេលទទួលឬចំណាយប្រាក់។',
+        inst: 'CGCC / ធនាគារ / SME-CU',
+        localRef: 'ផ្នែក ៤, ១៤'
+      },
+      {
+        code: 'A04', stage: 'after', stageLabel: 'ក្រោយពេលចុះបញ្ជី',
+        title: 'លក់មិនសូវដាច់ ផលិតបានតិច និងថ្លៃដើមខ្ពស់',
+        cause: 'ផលិតក្នុងបរិមាណតិច ខ្វះជំនាញ ការតេស្តគុណភាព និងការវេចខ្ចប់ល្អ។ ថ្លៃវត្ថុធាតុដើម និងដឹកជញ្ជូនខ្ពស់។ ពិបាកបំពេញលក្ខខណ្ឌអ្នកទិញ។',
+        khSol: 'ជួយបណ្តុះបណ្តាលការផលិត និងការគ្រប់គ្រង តេស្តគុណភាព កែលម្អការវេចខ្ចប់ ប្រើបច្ចេកវិទ្យា និងភ្ជាប់ទៅអ្នកផ្គត់ផ្គង់ ឬអ្នកទិញ។',
+        intl: 'សិង្ហបុរី៖ EDGE Grant ជួយកែលម្អផលិតកម្ម បច្ចេកវិទ្យា ស្តង់ដារ និងទីផ្សារ។ ចក្រភពអង់គ្លេស៖ Help to Grow បណ្តុះបណ្តាលការគ្រប់គ្រងសហគ្រាស។',
+        intlRefs: ['X06', 'X13'],
+        wb: 'ផ្តល់ឱកាសកិច្ចសន្យារដ្ឋតម្លៃតូចសម្រាប់អ្នកចុះបញ្ជីថ្មី ដោយសម្រួលដាក់ដេញថ្លៃ និងមានអ្នកជួយណែនាំ។ ភ្ជាប់អ្នកផ្គត់ផ្គង់ក្នុងស្រុកជាមួយក្រុមហ៊ុនធំៗ សាកល្បងក្នុងខ្សែផ្គត់ផ្គង់កាត់ដេរ ទេសចរណ៍ក្នុងស្រុក និងពាណិជ្ជករទីក្រុង និងពង្រីកថាមពលថ្លៃសមរម្យ (WB01, ទំ. ២៣–២៤, ៤៣–៤៤)។',
+        wbPage: 'ទំ. ២៣–២៤, ៤៣–៤៤',
+        asean: 'ហ្វីលីពីន៖ ជួយភ្ជាប់អ្នកទិញ តាំងពិព័រណ៍ និងលក់អនឡាញ។ វៀតណាម៖ ផែនការខេត្ត An Giang ឆ្នាំ២០២៥ គាំទ្របច្ចេកវិទ្យា និងការប្រឹក្សា។ ឥណ្ឌូណេស៊ី៖ គាំទ្រផលិតផលក្នុងស្រុករបស់សហគ្រាសតូចក្នុងលទ្ធកម្មរដ្ឋ។',
+        aseanRefs: ['AS04', 'AS16', 'AS19'],
+        meData: 'ការលក់ ផលិតភាព ករណីតេស្តមិនជាប់ កិច្ចសន្យា ថ្លៃថាមពល និងដឹកជញ្ជូន។',
+        inst: 'KE / SDF / MISTI / SME-CU',
+        localRef: 'ផ្នែក ៤, ១១, ១៤'
+      },
+      {
+        code: 'A05', stage: 'after', stageLabel: 'ក្រោយពេលចុះបញ្ជី',
+        title: 'ពិបាកបន្តអាជ្ញាបណ្ណ និងត្រូវត្រួតពិនិត្យច្រើនដង',
+        cause: 'មានថ្ងៃកំណត់ច្រើន ការត្រួតពិនិត្យដដែលៗ និងមិនច្បាស់ពីលក្ខខណ្ឌ។ ត្រូវគោរពច្បាប់ការងារ សុវត្ថិភាព និង ប.ស.ស.។',
+        khSol: 'ធ្វើបញ្ជីថ្ងៃផុតកំណត់ និងថ្ងៃត្រូវបន្តអាជ្ញាបណ្ណ។ សម្របសម្រួលការត្រួតពិនិត្យតាមកម្រិតហានិភ័យ ដោយរក្សាស្តង់ដារសុវត្ថិភាព ការងារ និង ប.ស.ស.។',
+        intl: 'ចក្រភពអង់គ្លេស៖ Primary Authority អាចរៀបចំផែនការត្រួតពិនិត្យរួម ដើម្បីឱ្យអាជ្ញាធរផ្សេងៗធ្វើការស្របគ្នា។',
+        intlRefs: ['X07'],
+        wb: 'ពិនិត្យថាការបន្តអាជ្ញាបណ្ណ និងការត្រួតពិនិត្យណាដែលស្ទួន ឬមិនចាំបាច់។ លុប ឬសម្រួលតាមកម្រិតហានិភ័យ និងច្បាប់។ សាកល្បងសេវារួម៖ ការចុះបញ្ជី ពន្ធងាយស្រួល វគ្គបណ្តុះបណ្តាល និងសេវា ប.ស.ស. (WB01, ទំ. ៤៣–៤៤)។',
+        wbPage: 'ទំ. ៤៣–៤៤',
+        asean: 'សិង្ហបុរី៖ GoBusiness អាចគ្រប់គ្រងការសុំ បន្ត និងកែប្រែអាជ្ញាបណ្ណដែលស្ថិតក្នុងប្រព័ន្ធ។ ឥណ្ឌូណេស៊ី៖ OSS កំណត់លក្ខខណ្ឌតាមកម្រិតហានិភ័យរបស់អាជីវកម្ម។',
+        aseanRefs: ['AS17', 'AS06'],
+        meData: 'ពេលវេលា និងថ្លៃបន្តអាជ្ញាបណ្ណ ចំនួនការត្រួតពិនិត្យ ពាក្យបណ្តឹង និងចំនួនកម្មករដែលទទួលបានការគាំពារ។',
+        inst: 'SME-CU / MISTI / MLVT / ប.ស.ស.',
+        localRef: 'ផ្នែក ៤, ១៤; អនុក្រឹត្យ ២១៤'
+      },
+      {
+        code: 'A06', stage: 'after', stageLabel: 'ក្រោយពេលចុះបញ្ជី',
+        title: 'ចំណាយពន្ធកើនឡើងពេលការលើកទឹកចិត្តផុតកំណត់',
+        cause: 'បង់ពន្ធកាន់តែច្រើនភ្លាមៗ និងមិនដឹងលក្ខខណ្ឌច្បាស់។ បើសុំការលើកទឹកចិត្តខុស អាចត្រូវបង់ពន្ធត្រឡប់វិញ និងពិន័យ។',
+        khSol: 'រំលឹកជាមុនពីថ្ងៃផុតកំណត់ និងពន្យល់ថាត្រូវបង់ពន្ធអ្វីខ្លះបន្ទាប់ពីសិទ្ធិផុតកំណត់។ ជួយត្រៀមចំណាយតាមច្បាប់។ សិទ្ធិមិនបន្តដោយស្វ័យប្រវត្តិទេ។',
+        intl: 'សិង្ហបុរី៖ IRAS បញ្ជាក់ថាក្រុមហ៊ុនថ្មីដែលមានសិទ្ធិទទួលការលើកលែងពន្ធក្នុងបីឆ្នាំវាយតម្លៃដំបូង។ បន្ទាប់មកអាចទទួលការលើកលែងពន្ធមួយផ្នែក។',
+        intlRefs: ['X10'],
+        wb: 'របាយការណ៍ស្នើជំនួយដែលមានរយៈពេលកំណត់ និងឱ្យស្ទង់ថ្លៃបំពេញកាតព្វកិច្ចពន្ធជាប្រចាំ។ អនុវត្តសម្រាប់ការតាមដាន៖ ប្រមូលថ្លៃចំណាយពន្ធមុន និងក្រោយផុតការលើកទឹកចិត្ត ដើម្បីពិនិត្យផលប៉ះពាល់ (មិនមែនសំណើបន្តសិទ្ធិដោយស្វ័យប្រវត្តិទេ; WB01, ទំ. ៤២–៤៣)។',
+        wbPage: 'ទំ. ៤២–៤៣',
+        asean: 'ហ្វីលីពីន៖ វិញ្ញាបនបត្រ BMBE មានសុពលភាព ២ ឆ្នាំ និងអាចបន្តបានបើនៅតែបំពេញលក្ខខណ្ឌ។ កម្ពុជាអាចយកគំរូនេះមករំលឹកថ្ងៃផុតកំណត់ និងពិនិត្យសិទ្ធិជាមុន។',
+        aseanRefs: ['AS12'],
+        meData: 'ថ្ងៃផុតកំណត់ ភាគរយសហគ្រាសដែលនៅបន្តដំណើរការ និងករណីកំណត់ពន្ធឡើងវិញ។',
+        inst: 'GDT / GDCE / SME-CU',
+        localRef: 'ផ្នែក ៤, ៥–៩, ១៤; អនក្រ. ១២៤/១៥៩, ២៧២/៨១០, ៥០'
+      }
+    ];
+
+        (function unifyExcelStudyIntoFlow() {
+            const flagByCountry = {
+                'ម៉ាឡេស៊ី':'🇲🇾','វៀតណាម':'🇻🇳','ឥណ្ឌូណេស៊ី':'🇮🇩','ហ្វីលីពីន':'🇵🇭',
+                'ឡាវ':'🇱🇦','សិង្ហបុរី':'🇸🇬','ថៃ':'🇹🇭','ប្រ៊ុយណេ':'🇧🇳','កម្ពុជា':'🇰🇭',
+                'អូស្ត្រាលី':'🇦🇺','ចក្រភពអង់គ្លេស':'🇬🇧','ព័រទុយហ្គាល់':'🇵🇹',
+                'អង្គការ ILO':'🌐','អន្តរជាតិ (WB)':'🏦'
+            };
+            Object.entries(LC_REFS).forEach(([code, r]) => {
+                if (refsMap[code]) return;
+                const typeCode = code === 'WB01' ? 'WB' : (code.startsWith('AS') ? 'AS' : 'X');
+                const entry = {
+                    code: code,
+                    type: typeCode,
+                    country: r.country || '',
+                    flag: flagByCountry[r.country] || '🌐',
+                    org: r.org || '',
+                    title: r.title || '',
+                    url: r.url || '',
+                    pages: r.loc || 'គេហទំព័រផ្លូវការ',
+                    note: r.brief ? r.brief.summary : ('ប្រភពគំរូពីការសិក្សា អ.ស.ត.ម. (' + (r.group || '') + ')'),
+                    brief: r.brief || null,
+                    altUrl: (r.brief && r.brief.altUrl) ? r.brief.altUrl : null,
+                    altLabel: (r.brief && r.brief.altLabel) ? r.brief.altLabel : null
+                };
+                refsData.push(entry);
+                refsMap[code] = entry;
+            });
+
+            const lcMap = Object.fromEntries(LC_ISSUES_DATA.map(x => [x.code, x]));
+            issuesData.forEach(item => {
+                const ex = lcMap[item.code];
+                if (!ex) return;
+                item.exCause = ex.cause;
+                item.exKhSol = ex.khSol;
+                item.exAsean = ex.asean;
+                item.exAseanRefs = ex.aseanRefs || [];
+                item.exWb = ex.wb;
+                item.exWbPage = ex.wbPage || '';
+                item.exIntl = ex.intl;
+                item.exIntlRefs = ex.intlRefs || [];
+                item.exMeData = ex.meData || '';
+                item.exLocalRef = ex.localRef || '';
+                item.allAseanRefs = Array.from(new Set([...(item.aseanRefs || []), ...(ex.aseanRefs || [])]));
+                item.allWbRefs = Array.from(new Set(['WB01', ...(item.wbRefs || [])]));
+                item.allIntlRefs = Array.from(new Set([...(ex.intlRefs || []), ...(item.intlRefs || [])]));
+            });
+        })();
+
+        function firstWbPageNum(wbPageStr) {
+            const kh = '០១២៣៤៥៦៧៨៩';
+            const ascii = String(wbPageStr || '').replace(/[០-៩]/g, ch => String(kh.indexOf(ch)));
+            const m = ascii.match(/\d+/);
+            return m ? m[0] : '23';
+        }
+
+        function openRefBriefModal(code) {
+            const r = refsMap[code];
+            if (!r || !r.brief) return;
+            document.getElementById('rbModalMeta').textContent = code + ' • ' + r.country + ' • ' + r.org;
+            document.getElementById('rbModalTitle').textContent = r.title;
+            const pts = (r.brief.points || []).map(p => '<li>' + p + '</li>').join('');
+            document.getElementById('rbModalBody').innerHTML =
+                '<div style="padding:8px 12px;border-radius:10px;background:var(--amber-bg);border:1px solid var(--amber-border);font-size:0.6rem;line-height:1.5;">' +
+                'ℹ️ <strong>សម្គាល់បច្ចេកទេស៖</strong> គេហទំព័រផ្លូវការដើមរបស់ស្ថាប័ននេះអនុវត្តប្រព័ន្ធការពារ Geo-IP / WAF។ ខាងក្រោមជាខ្លឹមសារសង្ខេបផ្លូវការ ព្រមទាំងតំណប្រភពជំនួសដែលបើកបានពីកម្ពុជា។</div>' +
+                '<div style="font-size:0.64rem;line-height:1.55;"><strong>សង្ខេបកម្មវិធី៖</strong> ' + r.brief.summary + '</div>' +
+                '<div style="font-size:0.62rem;"><strong>ចំណុចសំខាន់ៗ៖</strong><ul style="margin:5px 0 0 18px;line-height:1.55;">' + pts + '</ul></div>' +
+                '<div style="padding:9px 12px;border-radius:10px;background:var(--stage-after-bg);border:1px solid var(--stage-after-border);font-size:0.62rem;line-height:1.52;">' +
+                '<strong>🇰🇭 មេរៀនសម្រាប់កម្ពុជា៖</strong> ' + r.brief.khNote + '</div>' +
+                '<div class="source-actions" style="padding-top:6px;border-top:1px solid var(--border-color);">' +
+                (r.brief.altUrl ? '<a class="ext-link-btn" style="background:#059669;" href="' + r.brief.altUrl + '" target="_blank" rel="noopener noreferrer">🌐 ' + (r.brief.altLabel || 'បើកប្រភពជំនួស') + ' ↗</a>' : '') +
+                '<a class="ext-link-btn secondary" href="' + r.url + '" target="_blank" rel="noopener noreferrer">🔗 សាកបើកតំណដើម (' + r.org + ') ↗</a>' +
+                '</div>';
+            document.getElementById('modalRefBrief').classList.add('open');
+        }
+
         // ================= 3. SHEET 5 DATA (70 ROWS) & SHEET 4 CASES (21 CASES) =================
         const indicatorMeta = {
             M01: { label:'សហគ្រាសដែលបានចុះបញ្ជីតាំងពីចាប់ផ្តើមអាជីវកម្ម', en:'Firms formally registered when they started operations in the country', stage:'មុនចុះបញ្ជី', unit:'%', note:'គេសួរសហគ្រាសដែលចុះបញ្ជីរួចថា ពេលបើកអាជីវកម្មដំបូងបានចុះបញ្ជីហើយឬនៅ។ តួលេខនេះមិនប្រាប់ពីមូលហេតុទេ។' },
@@ -1747,7 +2232,7 @@
                 `;
             }
 
-            // Render Level 4 (4 Analysis Branches for selected problem)
+            // Render Level 4 (4 Unified Analysis Branches for selected problem)
             const issueObj = issuesData.find(i => i.code === selectedIssue);
             if (!issueObj) {
                 col4.classList.add('col-hidden');
@@ -1755,55 +2240,59 @@
             } else {
                 col4.classList.remove('col-hidden');
                 const instTags = issueObj.institutions.map(n => `<span class="inst-tag">🏛️ ${n}</span>`).join('');
+                const aseanRefList = issueObj.allAseanRefs || issueObj.aseanRefs || [];
+                const wbRefList = issueObj.allWbRefs || issueObj.wbRefs || [];
+                const intlRefList = issueObj.allIntlRefs || issueObj.intlRefs || [];
                 col4.innerHTML = `
-                    <div class="tree-col-header">កម្រិតទី ៤ • ការវិភាគលម្អិត ${issueObj.code} (ចុចប្រអប់ដើម្បីបើកប្រភព)</div>
+                    <div class="tree-col-header">កម្រិតទី ៤ • ការវិភាគរួម ${issueObj.code} (ចុចប្រអប់ដើម្បីបើកប្រភពទាំងអស់)</div>
 
                     <div class="detail-box branch-1 ${selectedBranch === 1 ? 'active' : ''}" id="node_branch_1" onclick="selectBranch(1, event)">
                         <div class="detail-head">
                             <span class="detail-badge">១. ដំណោះស្រាយសម្រាប់កម្ពុជា</span>
-                            <span class="link-hint-pill">📋 សំណួរ & អនុវត្ត ▸</span>
+                            <span class="link-hint-pill">📋 សំណួរ & M&amp;E ▸</span>
                         </div>
                         <div class="detail-text">
-                            <strong>ដំណោះស្រាយ៖</strong> ${issueObj.solution}<br>
-                            <strong>វិធីអនុវត្ត៖</strong> ${issueObj.implementation}
+                            ${issueObj.exCause ? `<strong>⚠️ មូលហេតុ៖</strong> ${issueObj.exCause}<br>` : ''}
+                            <strong>🎯 ដំណោះស្រាយ៖</strong> ${issueObj.exKhSol || issueObj.solution}
                         </div>
+                        <div class="detail-sub-block"><strong>វិធីអនុវត្ត៖</strong> ${issueObj.implementation}</div>
                         <div class="expand-dot">▸</div>
                     </div>
 
                     <div class="detail-box branch-2 ${selectedBranch === 2 ? 'active' : ''}" id="node_branch_2" onclick="selectBranch(2, event)">
                         <div class="detail-head">
-                            <span class="detail-badge">២. គំរូអាស៊ាន</span>
-                            <span class="link-hint-pill">🔗 ប្រភព ${issueObj.aseanRefs.join(', ')} ▸</span>
+                            <span class="detail-badge">២. គំរូប្រទេសអាស៊ាន</span>
+                            <span class="link-hint-pill">🔗 ${aseanRefList.join(', ')} ▸</span>
                         </div>
-                        <div class="detail-text">${issueObj.aseanExample}</div>
+                        <div class="detail-text"><strong>គោលនយោបាយអាស៊ាន ២០២៤–២៦៖</strong> ${issueObj.aseanExample}</div>
+                        ${issueObj.exAsean ? `<div class="detail-sub-block"><strong>🌏 គំរូអាស៊ានបន្ថែម (SMECU)៖</strong> ${issueObj.exAsean}</div>` : ''}
                         <div class="expand-dot">▸</div>
                     </div>
 
                     <div class="detail-box branch-3 ${selectedBranch === 3 ? 'active' : ''}" id="node_branch_3" onclick="selectBranch(3, event)">
                         <div class="detail-head">
-                            <span class="detail-badge">៣. ទិន្នន័យ និងសំណើតាមដាន WB</span>
-                            <span class="link-hint-pill">📈 ប្រភព ${issueObj.wbRefs.join(', ')} ▸</span>
+                            <span class="detail-badge">៣. ទិន្នន័យស្ទង់មតិ &amp; សំណើ WB</span>
+                            <span class="link-hint-pill">📈 ${wbRefList.join(', ')} ▸</span>
                         </div>
-                        <div class="detail-text">
-                            ${issueObj.wbDetail}<br>
-                            <span style="color:var(--text-muted);"><strong>ភាពគ្រប់គ្រាន់៖</strong> ${issueObj.sufficiency}</span>
-                        </div>
+                        <div class="detail-text"><strong>📊 ស្ទង់មតិ WB (អាស៊ាន ៧)៖</strong> ${issueObj.wbDetail}</div>
+                        ${issueObj.exWb ? `<div class="detail-sub-block"><strong>🏦 សំណើ WB01 (ធ្នូ ២០២៥)៖</strong> ${issueObj.exWb}</div>` : ''}
                         <div class="expand-dot">▸</div>
                     </div>
 
                     <div class="detail-box branch-4 ${selectedBranch === 4 ? 'active' : ''}" id="node_branch_4" onclick="selectBranch(4, event)">
                         <div class="detail-head">
                             <span class="detail-badge">៤. គំរូអន្តរជាតិ និងស្ថាប័ន</span>
-                            <span class="link-hint-pill">🌐 ឯកសារ ${issueObj.intlRefs.join(', ')} ▸</span>
+                            <span class="link-hint-pill">🌐 ${intlRefList.join(', ')} ▸</span>
                         </div>
-                        <div class="detail-text">${issueObj.intlSummary}</div>
+                        ${issueObj.exIntl ? `<div class="detail-text"><strong>🌐 គំរូអន្តរជាតិ (${(issueObj.exIntlRefs || []).join(', ')})៖</strong> ${issueObj.exIntl}</div>` : ''}
+                        <div class="${issueObj.exIntl ? 'detail-sub-block' : 'detail-text'}"><strong>ក្របខ័ណ្ឌបន្ថែម៖</strong> ${issueObj.intlSummary}</div>
                         <div class="inst-tags">${instTags}</div>
                         <div class="expand-dot">▸</div>
                     </div>
                 `;
             }
 
-            // Render Level 5 (Linked Sources / Action Details for selected branch)
+            // Render Level 5 (Unified Linked Official Sources / M&E / Charts)
             if (!issueObj || !selectedBranch) {
                 col5.classList.add('col-hidden');
                 col5.innerHTML = '';
@@ -1811,41 +2300,58 @@
                 col5.classList.remove('col-hidden');
                 if (selectedBranch === 1) {
                     col5.innerHTML = `
-                        <div class="tree-col-header">កម្រិតទី ៥ • ចំណុចត្រូវសួរ & ប្រមូលសម្រាប់ អ.ស.ត.ម.</div>
+                        <div class="tree-col-header">កម្រិតទី ៥ • ចំណុចត្រូវសួរ, M&amp;E និងយោងក្នុងស្រុក</div>
                         <div class="source-box is-info" id="node_source_0">
                             <div class="source-top">
                                 <span class="source-code-badge" style="background:#15803d;">❓ សំណួរត្រូវសួរបន្ថែម</span>
                                 <span style="font-size:0.56rem; font-weight:700; color:var(--text-muted);">${issueObj.code}</span>
                             </div>
                             <div class="source-title">${issueObj.question}</div>
-                            <div class="source-meta"><strong>📋 ព័ត៌មានត្រូវប្រមូល៖</strong> ${issueObj.dataToCollect}</div>
+                            <div class="source-meta"><strong>📋 ព័ត៌មានត្រូវប្រមូល (ស្ទង់មតិ)៖</strong> ${issueObj.dataToCollect}</div>
                             <div class="source-meta"><strong>🎯 សំណើដំណាក់កាល៖</strong> ${stageMeta[issueObj.stageKey].action}</div>
                         </div>
+                        ${issueObj.exMeData ? `
+                        <div class="source-box is-info" id="node_source_1">
+                            <div class="source-top">
+                                <span class="source-code-badge" style="background:#0f766e;">📊 ទិន្នន័យ M&amp;E &amp; យោងក្នុងស្រុក</span>
+                                <span style="font-size:0.56rem; font-weight:700; color:var(--text-muted);">SMECU Study</span>
+                            </div>
+                            <div class="source-meta"><strong>📊 សូចនាករតាមដាន៖</strong> ${issueObj.exMeData}</div>
+                            <div class="source-meta"><strong>📄 យោងក្នុងស្រុក៖</strong> ${issueObj.exLocalRef} (Cambodia SME Policy Study KH, ២៩ ធ្នូ ២០២៦)</div>
+                        </div>` : ''}
                     `;
                 } else {
-                    const codes = selectedBranch === 2 ? issueObj.aseanRefs
-                        : selectedBranch === 3 ? issueObj.wbRefs
-                        : issueObj.intlRefs;
+                    const codes = selectedBranch === 2 ? (issueObj.allAseanRefs || issueObj.aseanRefs)
+                        : selectedBranch === 3 ? (issueObj.allWbRefs || issueObj.wbRefs)
+                        : (issueObj.allIntlRefs || issueObj.intlRefs);
                     const isWbBranch = selectedBranch === 3;
-                    const headerTxt = selectedBranch === 2 ? 'កម្រិតទី ៥ • តំណឯកសារគំរូអាស៊ាន'
-                        : selectedBranch === 3 ? 'កម្រិតទី ៥ • តំណរបាយការណ៍ WB & ក្រាប'
-                        : 'កម្រិតទី ៥ • តំណឯកសារអន្តរជាតិ (OECD/ERIA/WB)';
+                    const headerTxt = selectedBranch === 2 ? 'កម្រិតទី ៥ • តំណឯកសារគំរូអាស៊ានរួម (P + AS)'
+                        : selectedBranch === 3 ? 'កម្រិតទី ៥ • តំណ WB01 (ធ្នូ ២០២៥), W01–W07 & ក្រាប'
+                        : 'កម្រិតទី ៥ • តំណគំរូអន្តរជាតិ (X01–X13 + OECD/ERIA)';
 
                     const cardsHtml = codes.map((c, idx) => {
                         const r = refsMap[c];
                         if (!r) return '';
+                        const isWb01 = (c === 'WB01');
+                        const wbPageNum = isWb01 ? firstWbPageNum(issueObj.exWbPage) : null;
+                        const finalUrl = isWb01 ? `${r.url}#page=${wbPageNum}` : r.url;
+                        const pagesLabel = isWb01 ? `${issueObj.exWbPage || 'ទំ. ២៣–២៤'} (PDF ទំ. ${wbPageNum})` : r.pages;
+                        const boxCls = (r.type === 'W' || isWb01) ? 'is-wb' : (r.brief ? 'is-brief' : '');
                         return `
-                            <div class="source-box ${r.type === 'W' ? 'is-wb' : ''}" id="node_source_${idx}">
+                            <div class="source-box ${boxCls}" id="node_source_${idx}">
                                 <div class="source-top">
-                                    <span class="source-code-badge">${r.code} • ${r.flag || ''} ${r.country}</span>
+                                    <span class="source-code-badge" ${isWb01 ? 'style="background:#b45309;"' : ''}>${r.code} • ${r.flag || ''} ${r.country}</span>
                                     <span style="font-size:0.53rem; font-weight:700; color:var(--text-muted);">${r.org}</span>
                                 </div>
                                 <div class="source-title">${r.title}</div>
-                                <div class="source-meta"><strong>📍 ទំព័រ/ផ្នែក៖</strong> ${r.pages}<br>${r.note}</div>
+                                <div class="source-meta"><strong>📍 ទំព័រ/ផ្នែក៖</strong> ${pagesLabel}${r.note ? '<br>' + r.note : ''}</div>
                                 <div class="source-actions">
-                                    <a class="ext-link-btn" href="${r.url}" target="_blank" rel="noopener noreferrer">🔗 បើកឯកសារដើម ↗</a>
-                                    ${r.altUrl ? `<a class="ext-link-btn secondary" href="${r.altUrl}" target="_blank" rel="noopener noreferrer">📄 ${r.altLabel || 'តំណជំនួស'} ↗</a>` : ''}
-                                    ${r.type === 'W' ? `<button class="ext-link-btn secondary" onclick="openModal('modalAseanData', '${issueObj.defaultIndicator}')">📊 មើលក្រាប ${issueObj.defaultIndicator}</button>` : ''}
+                                    ${r.brief
+                                        ? `<button class="ext-link-btn" style="background:#b45309;" onclick="openRefBriefModal('${r.code}')">📄 អានសង្ខេប + តំណជំនួស</button>`
+                                        : `<a class="ext-link-btn" href="${finalUrl}" target="_blank" rel="noopener noreferrer">🔗 ${isWb01 ? 'បើក PDF WB01 ទំ.' + wbPageNum : 'បើកឯកសារដើម'} ↗</a>`}
+                                    ${!r.brief && r.altUrl ? `<a class="ext-link-btn secondary" href="${r.altUrl}" target="_blank" rel="noopener noreferrer">📄 ${r.altLabel || 'តំណជំនួស'} ↗</a>` : ''}
+                                    ${r.brief && r.altUrl ? `<a class="ext-link-btn secondary" href="${r.altUrl}" target="_blank" rel="noopener noreferrer">🌐 ប្រភពជំនួស ↗</a>` : ''}
+                                    ${r.type === 'W' ? `<button class="ext-link-btn secondary" onclick="openModal('modalAseanData', '${issueObj.defaultIndicator}')">📊 ក្រាប ${issueObj.defaultIndicator}</button>` : ''}
                                 </div>
                             </div>
                         `;
@@ -2264,14 +2770,24 @@
         }
 
         function renderRefTypeFilters() {
-            const types = [{ id:'ALL', label:'ទាំងអស់ (២២)' }, { id:'W', label:'📊 World Bank (W01–W07)' }, { id:'P', label:'📄 គោលនយោបាយ (P01–P15)' }];
+            const types = [
+                { id:'ALL', label:`ទាំងអស់ (${refsData.length})` },
+                { id:'W', label:'📊 WB Surveys (៧)' },
+                { id:'P', label:'📄 អាស៊ាន ២០២៥–២៦ (១៥)' },
+                { id:'AS', label:'🌏 គំរូអាស៊ាន Excel (២០)' },
+                { id:'XWB', label:'🌐 អន្តរជាតិ & WB01 (១៤)' }
+            ];
             document.getElementById('refTypeFilters').innerHTML = types.map(t => `<button class="filter-pill ${t.id === activeRefType ? 'active' : ''}" onclick="activeRefType='${t.id}'; renderRefTypeFilters(); renderRefsTable();">${t.label}</button>`).join('');
         }
 
         function renderRefsTable() {
             const q = (document.getElementById('refSearchInput').value || '').trim().toLowerCase();
             const list = refsData.filter(r => {
-                if (activeRefType !== 'ALL' && r.type !== activeRefType) return false;
+                if (activeRefType === 'XWB') {
+                    if (r.type !== 'X' && r.type !== 'WB') return false;
+                } else if (activeRefType !== 'ALL' && r.type !== activeRefType) {
+                    return false;
+                }
                 if (!q) return true;
                 return `${r.code} ${r.country} ${r.org} ${r.title} ${r.pages} ${r.note}`.toLowerCase().includes(q);
             });
@@ -2284,7 +2800,9 @@
                     <td>${r.pages}</td>
                     <td>${r.note}</td>
                     <td style="white-space:nowrap;">
-                        <a href="${r.url}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:none;">បើកឯកសារ ↗</a>
+                        ${r.brief
+                            ? `<button type="button" onclick="openRefBriefModal('${r.code}')" style="background:none;border:none;color:#b45309;font-family:inherit;font-size:inherit;font-weight:700;cursor:pointer;padding:0;">📄 អានសង្ខេប ▸</button>`
+                            : `<a href="${r.url}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:none;">បើកឯកសារ ↗</a>`}
                         ${r.altUrl ? `<br><a href="${r.altUrl}" target="_blank" rel="noopener noreferrer" style="color:#0f766e; font-size:0.53rem; font-weight:700; text-decoration:none;">តំណជំនួស ↗</a>` : ''}
                     </td>
                 </tr>
@@ -2316,8 +2834,8 @@
 
         const MIN_SCALE = 0.4;
         const MAX_SCALE = 2.0;
-        const ART_W = 2420;
-        const ART_H = 1120;
+        const ART_W = 2560;
+        const ART_H = 1380;
 
         let scale = 1;
         let panX = 0;
@@ -2379,7 +2897,7 @@
             const headerH = getHeaderClearance();
             if (mode === 'fit') {
                 // Fit comfortably so user sees active columns at readable size
-                const visibleWidth = selectedBranch ? 2360 : selectedIssue ? 1860 : selectedStage ? 1280 : 900;
+                const visibleWidth = selectedBranch ? 2500 : selectedIssue ? 1960 : selectedStage ? 1320 : 900;
                 const fitX = (vw - 60) / visibleWidth;
                 const fitY = (vh - headerH - 40) / ART_H;
                 scale = Math.max(MIN_SCALE, Math.min(fitX, fitY, 1.05));
