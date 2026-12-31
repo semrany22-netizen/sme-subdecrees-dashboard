@@ -328,13 +328,13 @@
         .canvas-scaler-wrapper {
             position: relative;
             transform-origin: 0 0;
-            width: 2560px;
-            height: 1380px;
+            width: 2820px;
+            height: 1400px;
         }
 
         .canvas-container {
-            width: 2560px;
-            height: 1380px;
+            width: 2820px;
+            height: 1400px;
             position: relative;
             display: flex;
             align-items: center;
@@ -346,8 +346,8 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 2560px;
-            height: 1380px;
+            width: 2820px;
+            height: 1400px;
             pointer-events: none;
             z-index: 10;
             overflow: visible;
@@ -420,8 +420,64 @@
         .col-level-1 { width: 280px; }
         .col-level-2 { width: 320px; gap: 28px; }
         .col-level-3 { width: 390px; gap: 14px; }
+        .col-level-3.grid-2col {
+            width: 650px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+            align-content: center;
+        }
+        .col-level-3.grid-2col .tree-col-header { grid-column: 1 / -1; }
+        .col-level-3.grid-2col .problem-box { padding: 8px 16px 8px 11px; border-radius: 12px; }
+        .col-level-3.grid-2col .problem-title { font-size: 0.61rem; line-height: 1.38; }
+        .col-level-3.grid-2col .problem-sub { font-size: 0.5rem; margin-top: 2px; }
         .col-level-4 { width: 485px; gap: 13px; }
         .col-level-5 { width: 455px; gap: 12px; }
+
+        /* 2-Mode Switcher Pills inside Floating Header */
+        .mode-switch-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 4px;
+        }
+        .mode-pill {
+            font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+            font-size: 0.56rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 9999px;
+            border: 1.4px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-body);
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+        .mode-pill:hover { border-color: var(--primary); color: var(--primary); }
+        .mode-pill.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+        }
+        .mode-pill.kh24.active {
+            background: linear-gradient(90deg, #b45309, #d97706);
+            border-color: #b45309;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+        }
+        .cond-alert {
+            margin-top: 5px;
+            padding: 4px 8px;
+            border-radius: 8px;
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-border);
+            font-size: 0.55rem;
+            line-height: 1.45;
+            color: var(--text-title);
+        }
 
         /* ================= LEVEL 1: ROOT BOX ================= */
         .root-box {
@@ -1098,16 +1154,16 @@
         }
 
         @page {
-            size: 2560px 1440px;
+            size: 2820px 1460px;
             margin: 0;
         }
 
         @media print {
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-            html, body { width: 2560px !important; height: 1440px !important; overflow: hidden !important; background-image: none !important; }
+            html, body { width: 2820px !important; height: 1460px !important; overflow: hidden !important; background-image: none !important; }
             .top-float-bar, .auto-seq-banner, .modal-backdrop, .flow-particle { display: none !important; }
-            .diagram-canva-title { position: fixed !important; top: 10px !important; left: 50% !important; transform: translateX(-50%) !important; max-width: 2420px !important; }
-            .viewport, .canvas-outer-shell { width: 2560px !important; height: 1440px !important; overflow: hidden !important; }
+            .diagram-canva-title { position: fixed !important; top: 10px !important; left: 50% !important; transform: translateX(-50%) !important; max-width: 2680px !important; }
+            .viewport, .canvas-outer-shell { width: 2820px !important; height: 1460px !important; overflow: hidden !important; }
             .canvas-scaler-wrapper { transform: translate(0px, 60px) scale(1) !important; }
         }
     </style>
@@ -1115,9 +1171,13 @@
 
 <body>
 
-    <!-- Floating Header & Interactive Breadcrumb -->
+    <!-- Floating Header & Interactive Breadcrumb + 2-Mode Switcher -->
     <header class="diagram-canva-title">
-        <h1>លំហូរវិភាគបញ្ហាការចុះបញ្ជី និងការសុំអាជ្ញាបណ្ណសហគ្រាសធុនតូច និងមធ្យម</h1>
+        <h1>លំហូរវិភាគបញ្ហា SME កម្ពុជា — វិធានការរដ្ឋ និងបទពិសោធន៍អាស៊ាន ២០២៦</h1>
+        <div class="mode-switch-row">
+            <button type="button" class="mode-pill active" id="btnMode16" onclick="switchFlowMode('lifecycle16')">🗺️ ១៦ បញ្ហាវដ្តចុះបញ្ជី (B01–A06)</button>
+            <button type="button" class="mode-pill kh24" id="btnMode24" onclick="switchFlowMode('kh24')">🇰🇭 ២៤ បញ្ហាកម្ពុជា vs អាស៊ាន ២០២៦ (KH-B01–A15)</button>
+        </div>
         <nav class="breadcrumb-bar" id="breadcrumbBar" aria-label="ដានផ្លូវ"></nav>
     </header>
 
@@ -1129,9 +1189,10 @@
         <button class="float-btn" onclick="zoomCanvas('fit')" title="សមនឹងអេក្រង់ (Fit View)">⤢ Fit</button>
         <button class="float-btn" onclick="resetTree()" title="បង្រួមមកកម្រិតដំបូង (Reset)">↺ ដំបូង</button>
         <span class="top-bar-divider"></span>
-        <button class="float-btn accent" onclick="openModal('modalAseanData', 'M02')" title="ក្រាបប្រៀបធៀប និងទិន្នន័យ SME ៧០ ជួរ">📊 ទិន្នន័យអាស៊ាន (៧០)</button>
-        <button class="float-btn accent" onclick="openModal('modalCases')" title="ការសិក្សាករណីអាស៊ាន ២១ ករណី">🌏 ករណីសិក្សា (២១)</button>
-        <button class="float-btn accent" onclick="openModal('modalRefs')" title="ឯកសារយោងផ្លូវការរួម ៥៦ ប្រភព">📚 ឯកសារយោង (៥៦)</button>
+        <button class="float-btn accent" onclick="openModal('modalAseanData', 'M02')" title="ក្រាប WB ៧ ប្រទេស (៧០) + ADB/ERIA ឌីជីថល (៥)">📊 ទិន្នន័យ (៧៥)</button>
+        <button class="float-btn accent" onclick="openModal('modalCases')" title="ការសិក្សាករណីអាស៊ាន ២១ ករណី">🌏 ករណី (២១)</button>
+        <button class="float-btn accent" id="btnTopRefs" onclick="openModal('modalRefs')" title="ឯកសារយោងផ្លូវការរួមទាំងអស់">📚 ប្រភព (៩៨)</button>
+        <button class="float-btn accent" onclick="openModal('modalGuide')" title="វិធីសាស្ត្រ និងកំណត់ចំណាំសិក្សា (របៀបប្រើ)">📘 វិធីសាស្ត្រ</button>
         <span class="top-bar-divider"></span>
         <button class="float-btn" id="btnThemeToggle" onclick="toggleTheme()" title="ប្តូរពណ៌ផ្ទៃ (Light / Dark Mode)">🌙</button>
         <button class="float-btn" onclick="toggleFullScreen()" title="ពេញអេក្រង់ (Fullscreen)">⛶</button>
@@ -1175,10 +1236,10 @@
                         <div class="tree-col col-level-1" id="colLevel1">
                             <div class="tree-col-header">កម្រិតទី ១ • ចំណុចចាប់ផ្តើម</div>
                             <div class="root-box" id="node_root" onclick="resetTree(event)" title="ចុចដើម្បីបង្រួមត្រឡប់មកដំបូង">
-                                <span class="root-pill">អ.ស.ត.ម. • គិតត្រឹម ៣១ ធ្នូ ២០២៦</span>
-                                <div class="root-title">បញ្ហាទាំងអស់នៃការចុះបញ្ជី និងអាជ្ញាបណ្ណ SME</div>
-                                <div class="root-desc">ប្រមូលផ្តុំបញ្ហាស្នូលទាំង ១៦ តាមវដ្តជីវិតសហគ្រាស ភ្ជាប់ជាមួយដំណោះស្រាយ គំរូអាស៊ាន ទិន្នន័យធនាគារពិភពលោក និងឯកសារយោងផ្លូវការ។</div>
-                                <div class="root-stats">
+                                <span class="root-pill" id="rootPill">អ.ស.ត.ម. • គិតត្រឹម ៣១ ធ្នូ ២០២៦</span>
+                                <div class="root-title" id="rootTitle">បញ្ហាទាំងអស់នៃការចុះបញ្ជី និងអាជ្ញាបណ្ណ SME</div>
+                                <div class="root-desc" id="rootDesc">ប្រមូលផ្តុំបញ្ហាស្នូលទាំង ១៦ តាមវដ្តជីវិតសហគ្រាស ភ្ជាប់ជាមួយដំណោះស្រាយ គំរូអាស៊ាន ទិន្នន័យធនាគារពិភពលោក និងឯកសារយោងផ្លូវការ។</div>
+                                <div class="root-stats" id="rootStats">
                                     <div class="root-stat-chip"><strong>៥</strong><span>មុនចុះបញ្ជី</span></div>
                                     <div class="root-stat-chip"><strong>៥</strong><span>អំឡុងពេល</span></div>
                                     <div class="root-stat-chip"><strong>៦</strong><span>ក្រោយចុះបញ្ជី</span></div>
@@ -1193,33 +1254,33 @@
                             <div class="stage-box stage-before" id="node_stage_before" onclick="selectStage('before', event)">
                                 <div class="stage-head">
                                     <span class="stage-num">ដំណាក់កាលទី ១</span>
-                                    <span class="stage-count">៥ បញ្ហា (B01–B05)</span>
+                                    <span class="stage-count" id="stCnt_before">៥ បញ្ហា (B01–B05)</span>
                                 </div>
                                 <div class="stage-title">មុនពេលចុះបញ្ជី</div>
-                                <div class="stage-hint">ការយល់ដឹងអំពីនីតិវិធី ថ្លៃសេវា ការរៀបចំឯកសារ អត្ថប្រយោជន៍ និងការត្រៀមទីតាំង/គណនេយ្យ។</div>
-                                <div class="stage-kpi-chip">🇰🇭 ចុះបញ្ជីពីដំបូង៖ 73.4% / 83.7%</div>
+                                <div class="stage-hint" id="stHint_before">ការយល់ដឹងអំពីនីតិវិធី ថ្លៃសេវា ការរៀបចំឯកសារ អត្ថប្រយោជន៍ និងការត្រៀមទីតាំង/គណនេយ្យ។</div>
+                                <div class="stage-kpi-chip" id="stKpi_before">🇰🇭 ចុះបញ្ជីពីដំបូង៖ 73.4% / 83.7%</div>
                                 <div class="expand-dot">▸</div>
                             </div>
 
                             <div class="stage-box stage-during" id="node_stage_during" onclick="selectStage('during', event)">
                                 <div class="stage-head">
                                     <span class="stage-num">ដំណាក់កាលទី ២</span>
-                                    <span class="stage-count">៥ បញ្ហា (D01–D05)</span>
+                                    <span class="stage-count" id="stCnt_during">៥ បញ្ហា (D01–D05)</span>
                                 </div>
                                 <div class="stage-title">អំឡុងពេលចុះបញ្ជី និងសុំអាជ្ញាបណ្ណ</div>
-                                <div class="stage-hint">ការដាក់ឯកសារស្ទួន អាជ្ញាបណ្ណបន្ថែម ការប្រើប្រព័ន្ធអនឡាញ ភាពច្បាស់លាស់នៃថ្លៃ/ពេលរង់ចាំ និងការលើកទឹកចិត្ត។</div>
-                                <div class="stage-kpi-chip">🇰🇭 រង់ចាំអាជ្ញាបណ្ណ៖ 30.3 / 31.6 ថ្ងៃ (យូរជាងគេ)</div>
+                                <div class="stage-hint" id="stHint_during">ការដាក់ឯកសារស្ទួន អាជ្ញាបណ្ណបន្ថែម ការប្រើប្រព័ន្ធអនឡាញ ភាពច្បាស់លាស់នៃថ្លៃ/ពេលរង់ចាំ និងការលើកទឹកចិត្ត។</div>
+                                <div class="stage-kpi-chip" id="stKpi_during">🇰🇭 រង់ចាំអាជ្ញាបណ្ណ៖ 30.3 / 31.6 ថ្ងៃ (យូរជាងគេ)</div>
                                 <div class="expand-dot">▸</div>
                             </div>
 
                             <div class="stage-box stage-after" id="node_stage_after" onclick="selectStage('after', event)">
                                 <div class="stage-head">
                                     <span class="stage-num">ដំណាក់កាលទី ៣</span>
-                                    <span class="stage-count">៦ បញ្ហា (A01–A06)</span>
+                                    <span class="stage-count" id="stCnt_after">៦ បញ្ហា (A01–A06)</span>
                                 </div>
                                 <div class="stage-title">ក្រោយពេលចុះបញ្ជី ឬទទួលអាជ្ញាបណ្ណ</div>
-                                <div class="stage-hint">គណនេយ្យ/ពន្ធ ការប្រកួតក្រៅផ្លូវការ ទុនបង្វិល ការលក់ ការបន្តអាជ្ញាបណ្ណ និងការផុតកំណត់លើកទឹកចិត្ត។</div>
-                                <div class="stage-kpi-chip">🇰🇭 ប្រកួតក្រៅផ្លូវការ៖ 67.8% / 59.2%</div>
+                                <div class="stage-hint" id="stHint_after">គណនេយ្យ/ពន្ធ ការប្រកួតក្រៅផ្លូវការ ទុនបង្វិល ការលក់ ការបន្តអាជ្ញាបណ្ណ និងការផុតកំណត់លើកទឹកចិត្ត។</div>
+                                <div class="stage-kpi-chip" id="stKpi_after">🇰🇭 ប្រកួតក្រៅផ្លូវការ៖ 67.8% / 59.2%</div>
                                 <div class="expand-dot">▸</div>
                             </div>
                         </div>
@@ -1252,6 +1313,7 @@
             <div class="modal-body">
                 <div class="filter-bar" id="indicatorPills"></div>
                 <div class="chart-panel" id="aseanChartPanel"></div>
+                <div class="chart-panel" id="adbEriaPanel"></div>
                 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
                     <strong style="font-size:0.7rem; color:var(--text-title);">📋 តារាងទិន្នន័យដើមទាំង ៧០ ជួរ (ចុចតំណដើម្បីបើក PDF ត្រង់ទំព័រដើម)</strong>
                     <div class="filter-bar" id="dataCountryFilters"></div>
@@ -1346,6 +1408,20 @@
                 <button class="drawer-close-btn" onclick="document.getElementById('modalRefBrief').classList.remove('open')">✕</button>
             </div>
             <div class="modal-body" id="rbModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Methodology & User Guide (របៀបប្រើ) -->
+    <div class="modal-backdrop" id="modalGuide" onclick="closeAllModals()">
+        <div class="modal-dialog" style="width:min(940px,94vw);" onclick="event.stopPropagation()">
+            <div class="modal-head" style="background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;">
+                <div>
+                    <h2 style="color:#fff;">📘 របៀបប្រើ និងក្រមវិធីសាស្ត្រសិក្សា SME កម្ពុជា vs អាស៊ាន ២០២៦</h2>
+                    <p style="color:rgba(255,255,255,0.82);">កាលបរិច្ឆេទពិនិត្យប្រភព៖ ៣១/១២/២០២៦ • វិសាលភាព៖ សហគ្រាសធុនតូច និងធុនមធ្យមប៉ុណ្ណោះ (មិនលាយ Micro ឬ MSME សរុប)</p>
+                </div>
+                <button class="drawer-close-btn" onclick="closeAllModals()">✕</button>
+            </div>
+            <div class="modal-body" id="guideModalBody"></div>
         </div>
     </div>
 
@@ -2072,6 +2148,42 @@
             });
         })();
 
+
+        // ================= 2C. CAMBODIA 24-ISSUE VS ASEAN 2026 BUNDLE (FROM GOOGLE SHEET) =================
+        const KH24_BUNDLE = {"kh24":[{"code":"KH-B01","stageKey":"before","stageLabel":"មុនចុះបញ្ជី","problem":"មិនច្បាស់ថាសហគ្រាសខ្លួនជាធុនតូច ឬធុនមធ្យម។","evidence":"យុទ្ធសាស្ត្រ 2026–2030 បញ្ជាក់ថាការអនុវត្តនិយមន័យ SME មិនទាន់ស្របគ្នា។ \n. MISTI ផ្អែកលើទុនវិនិយោគ\n. MOH ផ្អែកលើប្រភេទសេវា ចំនួនគ្រែអ្នកជម្ងឺ និងលក្ខខណ្ឌបច្ចេកទេស","lawProgram":"ប្រកាស 009 (12/01/2021); ផែនការ 2026–2030","measure":"កំណត់ក្រុមអ្នកជាប់ពន្ធតាមផលរបរ និងវិស័យ។ រៀបចំប្រព័ន្ធចាត់ថ្នាក់ SME ពេលចុះបញ្ជី។","condition":"ចំណាត់ថ្នាក់ពន្ធមានស្រាប់; ប្រព័ន្ធចាត់ថ្នាក់រួមជាផែនការ [O11]។","institutions":["GDT","ក្រសួងពាក់ព័ន្ធ"],"khProbRef":{"code":"O09","label":"O09 · ទំ. 10 (PDF 20), ផ្នែក A. Business Environment and Regulatory …","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=20"},"khMeasRef":{"code":"K08","label":"K08 · ផ្នែក 2–4","url":"https://www.khmersme.gov.kh/laws-and-regulations/taxes/"},"aseanCountry":"ម៉ាឡេស៊ី","aseanProblem":"តម្រូវការទទួលព័ត៌មានសេវាគាំទ្រ និងអាជ្ញាបណ្ណតាមប្រភេទអាជីវកម្ម។ (គោលបំណងសេវា)","aseanMeasure":"MalaysiaBiz និង MyAssist ផ្តល់ព័ត៌មាន និងប្រឹក្សាអំពីសេវានិងអាជ្ញាបណ្ណ។","aseanProbRef":{"code":"P01","label":"P01 · ទំ. 338 (PDF 379) ស្តីពី MalaysiaBiz និង MyAssist","url":"https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=379"},"aseanMeasRef":{"code":"P01","label":"P01 · ទំ. 338 (PDF 379) ស្តីពី MalaysiaBiz និង MyAssist","url":"https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=379"},"kpi":"% SME ដែលដឹងក្រុមចំណាត់ថ្នាក់របស់ខ្លួន។"},{"code":"KH-B02","stageKey":"before","stageLabel":"មុនចុះបញ្ជី","problem":"មិនដឹងឯកសារ ថ្លៃសេវា និងប្រភេទអាជ្ញាបណ្ណដែលត្រូវសុំ។","evidence":"យុទ្ធសាស្ត្រ 2026–2030 បញ្ជាក់ថានីតិវិធីស្មុគស្មាញ និងតម្រូវការត្រួតគ្នា។","lawProgram":"អនុក្រឹត្យ 84 (10/06/2020); សេវាចុះបញ្ជីអនឡាញ","measure":"Single Portal ផ្តល់ FAQ អំពីឯកសារ ថ្លៃសេវា និងអាជ្ញាបណ្ណ។ ផែនការមាន Support Desk [O11]។","condition":"សេវាព័ត៌មានមានស្រាប់; Support Desk ជាផែនការ។","institutions":["MEF","MoC","MISTI","GDT"],"khProbRef":{"code":"O09","label":"O09 · ទំ. 10 (PDF 20), ផ្នែក A. Business Environment and Regulatory …","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=20"},"khMeasRef":{"code":"K10","label":"K10 · FAQ","url":"https://registrationservices.gov.kh/?lang=en"},"aseanCountry":"ម៉ាឡេស៊ី","aseanProblem":"តម្រូវការទទួលព័ត៌មានអំពីការចុះបញ្ជី និងអាជ្ញាបណ្ណ។","aseanMeasure":"MalaysiaBiz / MyAssist ប្រមូលព័ត៌មាន និងផ្តល់ការប្រឹក្សា; e-Lesen សម្រួលដំណើរការអាជ្ញាបណ្ណ [P02]។","aseanProbRef":{"code":"P01","label":"P01 · ទំ. 338 (PDF 379) ស្តីពី MalaysiaBiz និង MyAssist","url":"https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=379"},"aseanMeasRef":{"code":"P02","label":"P02 · ផ្នែក 3.3 «Addressing domestic hurdles» ត្រង់ e-Lesen និង Gove…","url":"https://www.oecd.org/en/publications/oecd-economic-surveys-malaysia-2026_9ab6b826-en/full-report/boosting-productivity-through-openness-smarter-regulation-and-digitalisation_90193963.html"},"kpi":"% SME ដាក់ពាក្យត្រឹមត្រូវលើកទី 1; ចំនួនសំណួរ។"},{"code":"KH-B03","stageKey":"before","stageLabel":"មុនចុះបញ្ជី","problem":"ខ្លាចបំណុលពន្ធ និងពិន័យពីមុនពេលចុះបញ្ជី។","evidence":"WB 2023: បានចុះបញ្ជីតាំងពីចាប់ផ្តើម 73.4% / 83.7% (តូច / មធ្យម)។ មូលហេតុមិនបានវាស់។ ការភ័យខ្លាចជាបញ្ហាដែលច្បាប់ចង់សម្រួល។","lawProgram":"អនុក្រឹត្យ 272 (29/11/2024); ប្រកាស 810","measure":"លើកលែងបំណុលពន្ធ ពន្ធបន្ថែម ការប្រាក់ និងពិន័យមុនចុះបញ្ជីដោយស្ម័គ្រចិត្ត តាមលក្ខខណ្ឌ។","condition":"ធុនតូច ចុះបញ្ជី 2023–2028; ធុនមធ្យម 2024–2025 (ផុតពាក្យថ្មីតាមកាលកំណត់ដើម)។ វិស័យកំណត់ [K23,K02,K03]។","institutions":["GDT"],"khProbRef":{"code":"W07-M01","label":"W07-M01 · ទំ. 12 ឧបសម្ព័ន្ធ","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Cambodia-2023.pdf#page=12"},"khMeasRef":{"code":"K02","label":"K02 · PDF 2–3 ប្រការ 2–4","url":"https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/f01e50ac-52d4-45b7-bbfa-2248fa669a51#page=3"},"aseanCountry":"វៀតណាម","aseanProblem":"WB 2023: 97.9% / 95.2% ចុះបញ្ជីតាំងពីចាប់ផ្តើម; នៅតែមាន SME ចុះបញ្ជីក្រោយ។","aseanMeasure":"អនុក្រឹត្យ 20/2026 លើកលែងពន្ធលើប្រាក់ចំណូល 3 ឆ្នាំសម្រាប់ SME ចុះបញ្ជីលើកដំបូង តាមលក្ខខណ្ឌ។","aseanProbRef":{"code":"W02-M01","label":"W02-M01 · ទំ. 12 ឧបសម្ព័ន្ធ","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Viet-Nam-2023.pdf#page=12"},"aseanMeasRef":{"code":"A01","label":"A01 · កថាខណ្ឌ 1–3","url":"https://en.baochinhphu.vn/govt-issues-preferential-tax-policies-for-private-sector-111260119163304377.htm"},"kpi":"ចំនួន SME ចុះបញ្ជីស្ម័គ្រចិត្ត; ចំនួនពន្ធ/ពិន័យបានលើកលែង។"},{"code":"KH-B04","stageKey":"before","stageLabel":"មុនចុះបញ្ជី","problem":"ខ្វះទុនបង់ថ្លៃចុះបញ្ជី និងថ្លៃពន្ធដំបូង។","evidence":"បញ្ហាដែលប្រកាស 810 ចង់កាត់បន្ថយ។ មិនទាន់មានទិន្នន័យថ្លៃជាក់ស្តែងរបស់ SME តាមទំហំ។","lawProgram":"អនុក្រឹត្យ 272; ប្រកាស 810 ប្រការ 4","measure":"ធុនតូចមានសិទ្ធិ៖ លើកលែងថ្លៃចុះបញ្ជីពន្ធ ថ្លៃកែព័ត៌មាន ថ្លៃបោះពុម្ពប័ណ្ណ និងពន្ធប៉ាតង់ពេលចុះបញ្ជី។","condition":"ធុនតូច 2023–2028 ក្នុងវិស័យ និងលក្ខខណ្ឌកំណត់។ ពន្ធប៉ាតង់ 2 ឆ្នាំបន្ថែមសម្រាប់អ្នកបានចុះបញ្ជីឆ្នាំ 2024/2025 [K03]។","institutions":["GDT"],"khProbRef":{"code":"K02","label":"K02 · PDF 2–3 ប្រការ 2–4","url":"https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/f01e50ac-52d4-45b7-bbfa-2248fa669a51#page=3"},"khMeasRef":{"code":"K02","label":"K02 · PDF 2–3 ប្រការ 2–4","url":"https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/f01e50ac-52d4-45b7-bbfa-2248fa669a51#page=3"},"aseanCountry":"វៀតណាម","aseanProblem":"សម្ពាធចំណាយដើមអាជីវកម្ម ជាបញ្ហាដែលរដ្ឋចង់កាត់បន្ថយ។","aseanMeasure":"អនុក្រឹត្យ 20/2026 ផ្តល់អនុគ្រោះពន្ធលើប្រាក់ចំណូលដល់ SME ថ្មី 3 ឆ្នាំ (មិនមែនការលើកលែងគ្រប់ថ្លៃចុះបញ្ជីទេ)។","aseanProbRef":{"code":"A01","label":"A01 · កថាខណ្ឌ 1–3","url":"https://en.baochinhphu.vn/govt-issues-preferential-tax-policies-for-private-sector-111260119163304377.htm"},"aseanMeasRef":{"code":"A01","label":"A01 · កថាខណ្ឌ 1–3","url":"https://en.baochinhphu.vn/govt-issues-preferential-tax-policies-for-private-sector-111260119163304377.htm"},"kpi":"ថ្លៃចុះបញ្ជីពន្ធសរុប; ចំនួន SME ប្រើអនុគ្រោះ។"},{"code":"KH-D01","stageKey":"during","stageLabel":"ពេលចុះបញ្ជី / សុំអាជ្ញាបណ្ណ","problem":"ត្រូវដាក់ព័ត៌មានដដែលទៅច្រើនស្ថាប័ន។","evidence":"យុទ្ធសាស្ត្រ 2026–2030 បញ្ជាក់ថាតម្រូវការត្រួតគ្នារវាងស្ថាប័នបង្កើនបន្ទុក SME។","lawProgram":"អនុក្រឹត្យ 84; Single Portal (2020)","measure":"ដាក់ពាក្យរួមសម្រាប់ MoC, GDT, MLVT; បញ្ចូល NSSF តាមករណី [A11]។","condition":"បានអនុវត្ត; មិនមានន័យថាអាជ្ញាបណ្ណគ្រប់ប្រភេទរួមគ្នាទាំងអស់។","institutions":["MEF","MoC","GDT","MLVT","NSSF"],"khProbRef":{"code":"O09","label":"O09 · ទំ. 10 (PDF 20), ផ្នែក A. Business Environment and Regulatory …","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=20"},"khMeasRef":{"code":"K09","label":"K09 · PDF 6","url":"https://registrationservices.gov.kh/media/2022/11/User-Guide-Eng-1.pdf#page=6"},"aseanCountry":"វៀតណាម","aseanProblem":"ត្រូវផ្តល់ព័ត៌មានដែលរដ្ឋមានរួច។ (គោលបំណងនៃការកែប្រែ)","aseanMeasure":"អនុក្រឹត្យ 296/2026 កែ Decree 168/2025 ឱ្យប្រើព័ត៌មានដែលមានរួច និងសម្រួលឯកសារ។","aseanProbRef":{"code":"P10","label":"P10 · PDF ទំ. 1 មាត្រា 1 ស្តីពីការដាក់ឯកសារ និងការប្រើព័ត៌មានដែលរដ្ឋ…","url":"https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/296_2026_nd-cp_23072026-signed.signed.pdf#page=1"},"aseanMeasRef":{"code":"P10","label":"P10 · PDF ទំ. 1 មាត្រា 1 ស្តីពីការដាក់ឯកសារ និងការប្រើព័ត៌មានដែលរដ្ឋ…","url":"https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/296_2026_nd-cp_23072026-signed.signed.pdf#page=1"},"kpi":"ចំនួនពាក្យ ឯកសារ និងដងបញ្ចូលព័ត៌មានដដែល។"},{"code":"KH-D02","stageKey":"during","stageLabel":"ពេលចុះបញ្ជី / សុំអាជ្ញាបណ្ណ","problem":"ចំណាយពេលយូររង់ចាំអាជ្ញាបណ្ណ។","evidence":"WB 2023: 30.3 ថ្ងៃ / 31.6 ថ្ងៃ ដើម្បីទទួលអាជ្ញាបណ្ណអាជីវកម្ម។","lawProgram":"អនុក្រឹត្យ 84; MISTI ប្រព័ន្ធសេវាឌីជីថល","measure":"សេវា SME សិប្បកម្ម និងទឹកស្អាត MISTI អនឡាញពី 02/09/2026។ ពិនិត្យតម្រូវការត្រួតគ្នា [O10]។","condition":"សេវាអនឡាញបានប្រកាសអនុវត្ត; មិនទាន់មានទិន្នន័យរយៈពេលថ្មីតាម SME។","institutions":["MISTI","ស្ថាប័នចេញអាជ្ញាបណ្ណ"],"khProbRef":{"code":"W07-M02","label":"W07-M02 · ទំ. 12 ឧបសម្ព័ន្ធ","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Cambodia-2023.pdf#page=12"},"khMeasRef":{"code":"K11","label":"K11 · កថាខណ្ឌទី 1–4 និងបញ្ជីសេវា","url":"https://www.khmersme.gov.kh/en/news/misti-sme-handicraft-and-clean-water-services-now-fully-online/"},"aseanCountry":"ហ្វីលីពីន","aseanProblem":"WB 2023–2024: 8.5 / 12.5 ថ្ងៃ។ នេះជារយៈពេលជាក់ស្តែង មិនមែនលទ្ធផលបណ្តាលពីច្បាប់ទេ។","aseanMeasure":"RA 11032 មាត្រា 11 ប្រើ BOSS/UAF/eBOSS; DILG បន្តជំរុញប្រើសេវាអនឡាញក្នុងឆ្នាំ 2026 [P06]។","aseanProbRef":{"code":"W04-M02","label":"W04-M02 · ទំ. 12 ឧបសម្ព័ន្ធ","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Philippines-2023.pdf#page=12"},"aseanMeasRef":{"code":"P05","label":"P05 · PDF ទំ. 7–8 មាត្រា 11(a), (b), (e), (f) ស្តីពីការសុំអាជ្ញាបណ្ណ…","url":"https://www.sec.gov.ph/wp-content/uploads/2020/01/ra_11032_2018.pdf#page=7"},"kpi":"ថ្ងៃពីដាក់ពាក្យគ្រប់ឯកសារដល់សម្រេច; % លើសកាលកំណត់។"},{"code":"KH-D03","stageKey":"during","stageLabel":"ពេលចុះបញ្ជី / សុំអាជ្ញាបណ្ណ","problem":"អាជ្ញាបណ្ណមាននីតិវិធីដូចគ្នា ទោះហានិភ័យខុសគ្នា។","evidence":"បញ្ហាដែលត្រូវសិក្សា៖ យុទ្ធសាស្ត្របញ្ជាក់ថាតម្រូវការអាជ្ញាបណ្ណ និងត្រួតពិនិត្យត្រួតគ្នា។ មិនទាន់មានទិន្នន័យតាមកម្រិតហានិភ័យ។","lawProgram":"ផែនការ 2026–2030 4.1.1.1(5)","measure":"ពិនិត្យ និងសម្រួលអាជ្ញាបណ្ណ លិខិតអនុញ្ញាត និងការត្រួតពិនិត្យត្រួតគ្នា។","condition":"ផែនការ មិនមែនការលើកលែងអាជ្ញាបណ្ណដែលមានស្រាប់។","institutions":["MISTI","ក្រសួងចេញអាជ្ញាបណ្ណ"],"khProbRef":{"code":"O09","label":"O09 · ទំ. 10 (PDF 20), ផ្នែក A. Business Environment and Regulatory …","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=20"},"khMeasRef":{"code":"O10","label":"O10 · ទំ. 17 (PDF 27), 4.1.1.1 ចំណុច 1–7","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=27"},"aseanCountry":"ឥណ្ឌូណេស៊ី","aseanProblem":"WB 2022–2023: 7.1 / 2.0 ថ្ងៃសុំអាជ្ញាបណ្ណ។ តម្រូវការខុសគ្នាតាមហានិភ័យ។","aseanMeasure":"PP 28/2025 កំណត់ការផ្តល់អាជ្ញាបណ្ណតាមហានិភ័យ; BKPM កែ OSS និងផ្តល់ការណែនាំ 2026 [P04]។","aseanProbRef":{"code":"W03-M02","label":"W03-M02 · ទំ. 12 ឧបសម្ព័ន្ធ","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Indonesia-2023.pdf#page=12"},"aseanMeasRef":{"code":"P03","label":"P03 · PDF ទំ. 50–52 មាត្រា 130–134 និងទំ. 84 មាត្រា 220–221។","url":"https://jdih-storage.bkpm.go.id/jdih/jdih/2025PP28Eng-.pdf#page=50"},"kpi":"ចំនួនប្រភេទអាជ្ញាបណ្ណ និងរយៈពេលតាមហានិភ័យ។"},{"code":"KH-D04","stageKey":"during","stageLabel":"ពេលចុះបញ្ជី / សុំអាជ្ញាបណ្ណ","problem":"ម្ចាស់ SME ខ្វះជំនាញប្រើប្រព័ន្ធអនឡាញ។","evidence":"ADB ឆ្នាំ 2024: 81% / 93% ជ្រើសការបណ្តុះបណ្តាល និងជំនួយអ្នកជំនាញជាវិធានការសំខាន់ 3 សម្រាប់ឌីជីថល។ មិនវាស់ការដាក់ពាក្យផ្ទាល់។","lawProgram":"Single Portal; យុទ្ធសាស្ត្រ 2026–2030","measure":"មានសៀវភៅណែនាំ និង FAQ; ផែនការបណ្តុះបណ្តាលជំនាញឌីជីថល និងផ្តល់ជំនួយ [O11]។","condition":"សៀវភៅណែនាំមានស្រាប់; ការពង្រីកជំនួយជាផែនការ។","institutions":["MEF","MISTI","SDF"],"khProbRef":{"code":"O-D01","label":"O-D01 · ទំ. 5 (PDF 5)","url":"https://www.adb.org/sites/default/files/publication/1104476/adb-brief-370-digital-adoption-cambodian-msmes.pdf#page=5"},"khMeasRef":{"code":"K10","label":"K10 · FAQ","url":"https://registrationservices.gov.kh/?lang=en"},"aseanCountry":"វៀតណាម","aseanProblem":"ERIA 2023 អាស៊ាន: 73.1% / 72.2% មិនដឹងកន្លែងរកព័ត៌មានឌីជីថល [O-D05]។","aseanMeasure":"កម្មវិធី SME ឌីជីថល 2026–2030 វាយតម្លៃសមត្ថភាព សាកល្បងដំណោះស្រាយ ពិគ្រោះ និងបណ្តុះបណ្តាល។","aseanProbRef":{"code":"O-D05","label":"O-D05 · ទំ. 305 (PDF 329)","url":"https://www.eria.org/uploads/The-Digital-Divide-Amongst-MSMEs-in-ASEAN.pdf#page=329"},"aseanMeasRef":{"code":"A02","label":"A02 · កថាខណ្ឌស្តីពីគោលបំណង support packages និង training","url":"https://en.baochinhphu.vn/govt-approves-digital-transformation-program-for-smes-111260317091511441.htm"},"kpi":"% SME អាចដាក់ពាក្យដោយខ្លួនឯង; ចំនួនករណីត្រូវជួយ។"},{"code":"KH-D05","stageKey":"during","stageLabel":"ពេលចុះបញ្ជី / សុំអាជ្ញាបណ្ណ","problem":"មិនដឹងរបៀបស្នើសុំអនុគ្រោះពន្ធ។","evidence":"បញ្ហាតាមគោលបំណងនៃប្រកាស 159 ដែលកំណត់នីតិវិធីស្នើសុំ។ មិនមានអត្រា SME បានស្នើ/ទទួល។","lawProgram":"អនុក្រឹត្យ 124; ប្រកាស 159 (17/02/2020)","measure":"សហគ្រាសមានសិទ្ធិចុះបញ្ជី ឬធ្វើបច្ចុប្បន្នភាពព័ត៌មានពន្ធ និងដាក់ពាក្យសុំអនុគ្រោះតាម GDT។","condition":"អនុគ្រោះមិនស្វ័យប្រវត្តិ; ត្រូវបំពេញលក្ខខណ្ឌ និងទទួលសេចក្តីសម្រេច។","institutions":["GDT"],"khProbRef":{"code":"K06","label":"K06 · PDF 2–3 ប្រការ 3–9","url":"https://www.khmersme.gov.kh/api/media/file/prakas-no-159-on-the-implementation-of-subdecree-124-on-tax-incentive-17-feb-2020.pdf#page=2"},"khMeasRef":{"code":"K06","label":"K06 · PDF 2–3 ប្រការ 3–9","url":"https://www.khmersme.gov.kh/api/media/file/prakas-no-159-on-the-implementation-of-subdecree-124-on-tax-incentive-17-feb-2020.pdf#page=2"},"aseanCountry":"វៀតណាម","aseanProblem":"តម្រូវការជំនួយផ្នែកច្បាប់សម្រាប់ SME។","aseanMeasure":"MoIT មានផែនការគាំទ្រផ្នែកច្បាប់ឆ្នាំ 2025 (ព័ត៌មាន បណ្តុះបណ្តាល និងប្រឹក្សា); Decree 20/2026 បញ្ជាក់អនុគ្រោះពន្ធ [A01]។","aseanProbRef":{"code":"O14","label":"O14 · អត្ថបទ 23/02/2025","url":"https://moit.gov.vn/en/news/moit-issues-a-legal-support-plan-for-smes-in-2025.html"},"aseanMeasRef":{"code":"O14","label":"O14 · អត្ថបទ 23/02/2025","url":"https://moit.gov.vn/en/news/moit-issues-a-legal-support-plan-for-smes-in-2025.html"},"kpi":"ចំនួន SME មានសិទ្ធិ ដាក់ពាក្យ អនុម័ត និងមូលហេតុបដិសេធ។"},{"code":"KH-A01","stageKey":"after","stageLabel":"ក្រោយចុះបញ្ជី","problem":"លំបាកបន្ត កែប្រែ ឬបិទអាជ្ញាបណ្ណ។","evidence":"យុទ្ធសាស្ត្រ 2026–2030: ប្រព័ន្ធតាមដានស្ថានភាព SME មិនទាន់ទៀងទាត់។ ត្រូវសិក្សាបញ្ហាបន្ត/បិទ។","lawProgram":"MISTI សេវាឌីជីថល 2026; ផែនការ 4.1.1.1–4.1.1.2","measure":"អាចស្នើពង្រីកផលិតកម្ម កែឈ្មោះ ម្ចាស់ ទីតាំង តាមអនឡាញ។ រៀបចំយន្តការបិទអាជីវកម្ម [O10]។","condition":"សេវា MISTI បានដាក់ឱ្យប្រើ; យន្តការបិទអាជីវកម្មទូលំទូលាយជាផែនការ។","institutions":["MISTI","MoC","GDT"],"khProbRef":{"code":"O09","label":"O09 · ទំ. 10 (PDF 20), ផ្នែក A. Business Environment and Regulatory …","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=20"},"khMeasRef":{"code":"K11","label":"K11 · កថាខណ្ឌទី 1–4 និងបញ្ជីសេវា","url":"https://www.khmersme.gov.kh/en/news/misti-sme-handicraft-and-clean-water-services-now-fully-online/"},"aseanCountry":"សិង្ហបុរី","aseanProblem":"ការគ្រប់គ្រងអាជ្ញាបណ្ណថ្មី បន្ត កែ និងលុបក្នុងប្រព័ន្ធផ្សេងៗ។ (គោលបំណងសេវា)","aseanMeasure":"GoBusiness Dashboard ផ្លាស់សេវាអាជ្ញាបណ្ណ SFA ចាប់ពី 09/09/2026។","aseanProbRef":{"code":"P13","label":"P13 · សេចក្តីជូនដំណឹងថ្ងៃទី 09/09/2026 ត្រង់ «SFA licences are no lo…","url":"https://licence1.business.gov.sg/licence1/announcement/showNews.action?announcementID=2609091001004041"},"aseanMeasRef":{"code":"P13","label":"P13 · សេចក្តីជូនដំណឹងថ្ងៃទី 09/09/2026 ត្រង់ «SFA licences are no lo…","url":"https://licence1.business.gov.sg/licence1/announcement/showNews.action?announcementID=2609091001004041"},"kpi":"ចំនួនថ្ងៃ និងថ្លៃបន្ត/កែ/បិទ; % ដាក់ពាក្យអនឡាញ។"},{"code":"KH-A02","stageKey":"after","stageLabel":"ក្រោយចុះបញ្ជី","problem":"បន្ទុកកត់ត្រាគណនេយ្យ និងប្រកាសពន្ធ។","evidence":"WB 2023: អ្នកគ្រប់គ្រងចំណាយ 5.5% / 8.7% នៃពេលធ្វើការលើបទប្បញ្ញត្តិរដ្ឋ។ មិនមែនពេលប្រកាសពន្ធតែមួយទេ។","lawProgram":"អនុក្រឹត្យ 124 មាត្រា 6–7; ប្រកាស 810 ប្រការ 6","measure":"ចំណាយគណនេយ្យតាម IT អាចកាត់កង 200% តាមអនុក្រឹត្យ 124។ នៅតែត្រូវកត់ត្រា និងប្រកាសពន្ធតាមកាតព្វកិច្ច។","condition":"តែ SME វិស័យអាទិភាព និងលក្ខខណ្ឌ; មិនមែនថវិកាសងចំណាយ 200% ទេ។","institutions":["GDT","ស្ថាប័នគណនេយ្យ"],"khProbRef":{"code":"W07-M06","label":"W07-M06 · ទំ. 12 ឧបសម្ព័ន្ធ","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Cambodia-2023.pdf#page=12"},"khMeasRef":{"code":"K05","label":"K05 · PDF 3 មាត្រា 6–7","url":"https://www.khmersme.gov.kh/api/media/file/anukret_124__smes_-2.pdf#page=3"},"aseanCountry":"សិង្ហបុរី","aseanProblem":"WB 2023: អ្នកគ្រប់គ្រងចំណាយ 5.8% / 7.5% នៃពេលធ្វើការលើបទប្បញ្ញត្តិរដ្ឋ។","aseanMeasure":"myTax Portal និងសេវាអេឡិចត្រូនិកពាក់ព័ន្ធពន្ធ; EDGE 2026 គាំទ្រផ្នែក Financial Management [A04]។","aseanProbRef":{"code":"W06-M06","label":"W06-M06 · ទំ. 12 ឧបសម្ព័ន្ធ","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Singapore-2023.pdf#page=12"},"aseanMeasRef":{"code":"P12","label":"P12 · ទំ. 401 (PDF 442) ស្តីពី BizFile, Singpass, Corppass, myTax Po…","url":"https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=442"},"kpi":"ម៉ោង និងថ្លៃគណនេយ្យ/ប្រកាសពន្ធក្នុងមួយខែ។"},{"code":"KH-A03","stageKey":"after","stageLabel":"ក្រោយចុះបញ្ជី","problem":"ការត្រួតពិនិត្យ និងទំនាក់ទំនងជាមួយមន្ត្រីចំណាយពេល; ខ្វះតម្លាភាព។","evidence":"WB 2023: 54.3% / 76.0% ជួបមន្ត្រីពន្ធ; 29.6% / 36.8% រំពឹងត្រូវផ្តល់អំណោយ [W07-M10]។ មិនមែនករណីផ្តល់ពិត។","lawProgram":"ផែនការ 2026–2030 4.1.1.1(5), 4.1.1.2(2,4)","measure":"សម្រួលនីតិវិធីត្រួតពិនិត្យ ប្រើសេវាឌីជីថល យន្តការទទួលបណ្តឹង និងប្រឹក្សា។","condition":"ផែនការ; មិនបញ្ជាក់ការលុបចោលត្រួតពិនិត្យ ឬលទ្ធផលកាត់បន្ថយ។","institutions":["GDT","MISTI","ក្រសួងពាក់ព័ន្ធ"],"khProbRef":{"code":"W07-M10","label":"W07-M10 · ទំ. 12 ឧបសម្ព័ន្ធ","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Cambodia-2023.pdf#page=12"},"khMeasRef":{"code":"O11","label":"O11 · ទំ. 18 (PDF 28), 4.1.1.2 ចំណុច 1–5 និង 4.1.1.3","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=28"},"aseanCountry":"ហ្វីលីពីន","aseanProblem":"WB 2023–2024: 69.1% / 81.0% ជួបមន្ត្រីពន្ធ; មិនប្រាប់ថាមានការត្រួតពិនិត្យច្រើនដង។","aseanMeasure":"RA 11032 និង DILG 2026 ជំរុញការិយាល័យអាជ្ញាបណ្ណដាច់ដោយឡែក និង eBOSS ដើម្បីសម្រួលសេវា។","aseanProbRef":{"code":"W04-M07","label":"W04-M07 · ទំ. 12 ឧបសម្ព័ន្ធ","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Philippines-2023.pdf#page=12"},"aseanMeasRef":{"code":"P07","label":"P07 · អត្ថបទថ្ងៃទី 21/10/2026 កថាខណ្ឌទី 1–4 ស្តីពី MC 2026-055។","url":"https://pia.gov.ph/press-release/dilg-urges-lgus-to-establish-dedicated-business-permit-offices-permanent-licensing-positions/"},"kpi":"ដងជួបមន្ត្រី/ឆ្នាំ; % រំពឹងផ្តល់អំណោយ; បណ្តឹងសម្រេច។"},{"code":"KH-A04","stageKey":"after","stageLabel":"ក្រោយចុះបញ្ជី","problem":"ប្រកួតជាមួយអាជីវកម្មមិនចុះបញ្ជី។","evidence":"WB 2023: 67.8% / 59.2% នៃ SME ចុះបញ្ជីប្រកួតជាមួយអាជីវកម្មក្រៅផ្លូវការ។","lawProgram":"អនុក្រឹត្យ 272; ប្រកាស 810; ផែនការ 2026–2030","measure":"លើកទឹកចិត្តការចុះបញ្ជីពន្ធដោយស្ម័គ្រចិត្ត តាមវិស័យ និងកាលកំណត់។ បង្កើនភាពស្មើគ្នានៃការអនុវត្តច្បាប់។","condition":"ធុនតូចដល់ 2028; ធុនមធ្យម 2024–2025 តាមកំណត់ដើម [K03]។","institutions":["GDT","MoC","MISTI"],"khProbRef":{"code":"W07-M08","label":"W07-M08 · ទំ. 12 ឧបសម្ព័ន្ធ","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Cambodia-2023.pdf#page=12"},"khMeasRef":{"code":"K02","label":"K02 · PDF 2–3 ប្រការ 2–4","url":"https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/f01e50ac-52d4-45b7-bbfa-2248fa669a51#page=3"},"aseanCountry":"ឥណ្ឌូណេស៊ី","aseanProblem":"WB 2022–2023: 53.1% / 64.0% ប្រកួតជាមួយអាជីវកម្មក្រៅផ្លូវការ។","aseanMeasure":"ប្រព័ន្ធ OSS និងការផ្តល់អាជ្ញាបណ្ណតាមហានិភ័យ PP 28/2025 កាត់បន្ថយបន្ទុកចូលផ្លូវការ។","aseanProbRef":{"code":"W03-M08","label":"W03-M08 · ទំ. 12 ឧបសម្ព័ន្ធ","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Indonesia-2023.pdf#page=12"},"aseanMeasRef":{"code":"P03","label":"P03 · PDF ទំ. 50–52 មាត្រា 130–134 និងទំ. 84 មាត្រា 220–221។","url":"https://jdih-storage.bkpm.go.id/jdih/jdih/2025PP28Eng-.pdf#page=50"},"kpi":"% SME ប្រកួតជាមួយអាជីវកម្មមិនចុះបញ្ជី; SME ចុះបញ្ជីថ្មី។"},{"code":"KH-A05","stageKey":"after","stageLabel":"ក្រោយចុះបញ្ជី","problem":"ខ្វះទុនបង្វិល និងបន្ទុកពន្ធលើប្រាក់ចំណូលដើម។","evidence":"គោលបំណងអនុគ្រោះពន្ធ 124 និង 272 គឺជំរុញការអភិវឌ្ឍ/ចុះបញ្ជី។ មិនទាន់មានទិន្នន័យប្រាក់ចំណេញដែល SME សន្សំបាន។","lawProgram":"អនុក្រឹត្យ 124 មាត្រា 6; ប្រកាស 810 ប្រការ 4","measure":"124: លើកលែងពន្ធលើប្រាក់ចំណូល 3 ឆ្នាំ (5 ឆ្នាំ បើបំពេញលក្ខខណ្ឌបន្ថែម); លើកលែងប្រាក់រំដោះពន្ធលើប្រាក់ចំណូល និងពន្ធអប្បបរមាក្នុងរយៈពេលនោះ។ 810: លើកលែងប្រាក់រំដោះ ពន្ធលើប្រាក់ចំណូល និងពន្ធអប្បបរមា 2 ឆ្នាំ គិតពីឆ្នាំចុះបញ្ជី និងឆ្នាំបន្ទាប់ [K03]។","condition":"124 មានសុពលភាព [K01]; តែវិស័យអាទិភាព។ 810 ធុនមធ្យមថ្មីផុតកាលកំណត់ដើម។ មិនសន្មតថាអាចបូកអនុគ្រោះទាំងពីរ។","institutions":["GDT"],"khProbRef":{"code":"K04","label":"K04 · PDF 2 មាត្រា 1–5","url":"https://www.khmersme.gov.kh/api/media/file/anukret_124__smes_-2.pdf#page=2"},"khMeasRef":{"code":"K05","label":"K05 · PDF 3 មាត្រា 6–7","url":"https://www.khmersme.gov.kh/api/media/file/anukret_124__smes_-2.pdf#page=3"},"aseanCountry":"វៀតណាម","aseanProblem":"សម្ពាធហិរញ្ញវត្ថុនៅដំណាក់កាលដំបូង (គោលបំណងច្បាប់)។","aseanMeasure":"អនុក្រឹត្យ 20/2026 មាត្រា 7(3) លើកលែង CIT 3 ឆ្នាំសម្រាប់ SME ចុះបញ្ជីលើកដំបូង។","aseanProbRef":{"code":"A01","label":"A01 · កថាខណ្ឌ 1–3","url":"https://en.baochinhphu.vn/govt-issues-preferential-tax-policies-for-private-sector-111260119163304377.htm"},"aseanMeasRef":{"code":"A01","label":"A01 · កថាខណ្ឌ 1–3","url":"https://en.baochinhphu.vn/govt-issues-preferential-tax-policies-for-private-sector-111260119163304377.htm"},"kpi":"ប្រាក់ពន្ធបានលើកលែង; ទុនបង្វិល; ប្រាក់ចំណេញក្រោយពន្ធ។"},{"code":"KH-A06","stageKey":"after","stageLabel":"ក្រោយចុះបញ្ជី","problem":"ខ្វះទ្រព្យធានាសម្រាប់ខ្ចីប្រាក់។","evidence":"CGCC បញ្ជាក់ថា SME ខ្វះទ្រព្យធានា ជាក្រុមគោលដៅឥណទានធានា។ មិនមានតួលេខ SME តូច/មធ្យមដែលខ្វះទ្រព្យធានា។","lawProgram":"កម្មវិធី CGCC; Cambodia SME Scheme (CSS)","measure":"CGCC ធានាផ្នែកមួយនៃហានិភ័យឥណទានតាមគ្រឹះស្ថានដៃគូ; SME Bank ផ្តល់ឥណទានទុនបង្វិល/វិនិយោគ [K13]។","condition":"កម្មវិធីមានស្រាប់; ត្រូវបំពេញលក្ខខណ្ឌ និងធនាគារវាយតម្លៃ។ មិនមែនការធានាអនុម័តកម្ចី។","institutions":["CGCC","SME Bank","គ្រឹះស្ថានដៃគូ"],"khProbRef":{"code":"K12","label":"K12 · FAQ","url":"https://www.cgcc.com.kh/en/faqs/"},"khMeasRef":{"code":"K12","label":"K12 · FAQ","url":"https://www.cgcc.com.kh/en/faqs/"},"aseanCountry":"សិង្ហបុរី","aseanProblem":"ខ្វះទុនសម្រាប់ប្រតិបត្តិការប្រចាំថ្ងៃ (គោលបំណងកម្មវិធី)។","aseanMeasure":"EFS-WCL: រដ្ឋចែកហានិភ័យ 70% ពី 01/09/2026 ដល់ 31/03/2027; SME ត្រូវសងប្រាក់កម្ចី 100%។","aseanProbRef":{"code":"A03","label":"A03 · About this financing scheme","url":"https://www.enterprisesg.gov.sg/financial-support/enterprise-financing-scheme---sme-working-capital"},"aseanMeasRef":{"code":"A03","label":"A03 · About this financing scheme","url":"https://www.enterprisesg.gov.sg/financial-support/enterprise-financing-scheme---sme-working-capital"},"kpi":"% SME ត្រូវបដិសេធព្រោះទ្រព្យធានា; ចំនួនកម្ចីធានា។"},{"code":"KH-A07","stageKey":"after","stageLabel":"ក្រោយចុះបញ្ជី","problem":"គ្រឿងម៉ាស៊ីន និងវត្ថុធាតុដើមនាំចូលថ្លៃ។","evidence":"គោលបំណងអនុក្រឹត្យ 50 កាត់បន្ថយបន្ទុកពន្ធគយលើធាតុចូលផលិតកម្ម។ មិនមានតួលេខចំណាយតាមទំហំ SME។","lawProgram":"អនុក្រឹត្យ 50 មាត្រា 5–8 (25/03/2019)","measure":"លើកលែងពន្ធគយលើសម្ភារផលិតកម្ម/សាងសង់; វត្ថុធាតុដើមសម្រាប់នាំចេញ ឬគាំទ្រនាំចេញ តាមប្រភេទសហគ្រាស។","condition":"អាស្រ័យវិស័យ និងការប្រើប្រាស់តាមមាត្រា 6; មិនលើកលែងពន្ធគ្រប់ការនាំចូល។ ពិនិត្យសិទ្ធិជាមួយ GDCE [K08]។","institutions":["GDCE","MEF"],"khProbRef":{"code":"K07","label":"K07 · PDF 3–4 មាត្រា 5–8","url":"https://www.khmersme.gov.kh/api/media/file/anukret_50__smes_-1.pdf#page=4"},"khMeasRef":{"code":"K07","label":"K07 · PDF 3–4 មាត្រា 5–8","url":"https://www.khmersme.gov.kh/api/media/file/anukret_50__smes_-1.pdf#page=4"},"aseanCountry":"ថៃ","aseanProblem":"ថ្លៃវិនិយោគលើម៉ាស៊ីន និងការកែលម្អរោងចក្រ (គោលបំណងកម្មវិធី)។","aseanMeasure":"BOI កម្មវិធីកែលម្អឧស្សាហកម្មផ្តល់អនុគ្រោះ CIT ដល់គម្រោងវិនិយោគមានសិទ្ធិ រួមទាំង SME ដែលបំពេញលក្ខខណ្ឌ។","aseanProbRef":{"code":"A08","label":"A08 · Overview","url":"https://www.boi.go.th/index.php?language=en\u0026page=smart_sustainable"},"aseanMeasRef":{"code":"A08","label":"A08 · Overview","url":"https://www.boi.go.th/index.php?language=en\u0026page=smart_sustainable"},"kpi":"ពន្ធគយបានលើកលែង; ថ្លៃនាំចូលក្នុងមួយឯកតា; ពេលនាំចូល។"},{"code":"KH-A08","stageKey":"after","stageLabel":"ក្រោយចុះបញ្ជី","problem":"ផលិតភាពទាប ពិបាកទិញម៉ាស៊ីន ឬបច្ចេកវិទ្យាថ្មី។","evidence":"អនុក្រឹត្យ 124 មានគោលបំណងបង្កើនសមត្ថភាពផលិតក្នុងស្រុក។ ADB 2024 បង្ហាញតម្រូវការបណ្តុះបណ្តាលឌីជីថល [O-D01]។","lawProgram":"អនុក្រឹត្យ 124 មាត្រា 6; ផែនការ 4.1.2.1","measure":"អនុញ្ញាតកាត់កង 150% ចំណាយវិនិយោគលើម៉ាស៊ីន/បរិក្ខារបច្ចេកវិទ្យាថ្មីដែលបង្កើនផលិតភាព។","condition":"សម្រាប់ SME វិស័យអាទិភាពមានសិទ្ធិ; ការកាត់កងចំណាយ មិនមែនប្រាក់ជំនួយ។","institutions":["GDT","MISTI"],"khProbRef":{"code":"K04","label":"K04 · PDF 2 មាត្រា 1–5","url":"https://www.khmersme.gov.kh/api/media/file/anukret_124__smes_-2.pdf#page=2"},"khMeasRef":{"code":"K05","label":"K05 · PDF 3 មាត្រា 6–7","url":"https://www.khmersme.gov.kh/api/media/file/anukret_124__smes_-2.pdf#page=3"},"aseanCountry":"សិង្ហបុរី","aseanProblem":"តម្រូវការកែលម្អផលិតកម្មដោយស្វ័យប្រវត្តិកម្ម។","aseanMeasure":"EDGE Large-scale Automation គាំទ្រចំណាយមានសិទ្ធិដល់ 50% សម្រាប់ SME (ចាប់ពី 30/09/2026)។","aseanProbRef":{"code":"A05","label":"A05 · About this activity","url":"https://www.enterprisesg.gov.sg/financial-support/edge-grant/automation-and-digitalisation/large-scale-automation"},"aseanMeasRef":{"code":"A05","label":"A05 · About this activity","url":"https://www.enterprisesg.gov.sg/financial-support/edge-grant/automation-and-digitalisation/large-scale-automation"},"kpi":"ផលិតកម្ម/បុគ្គលិក; ម៉ាស៊ីនថ្មី; ថ្លៃផលិតក្នុងមួយឯកតា។"},{"code":"KH-A09","stageKey":"after","stageLabel":"ក្រោយចុះបញ្ជី","problem":"ការប្រើវត្ថុធាតុដើមក្នុងស្រុក និងទំនាក់ទំនងជាមួយអ្នកទិញធំមានកម្រិត។","evidence":"បញ្ហាដែលអនុក្រឹត្យ 124 ចង់ជំរុញតាមការប្រើវត្ថុធាតុដើមក្នុងស្រុក និងផលិតគ្រឿងបង្គុំ។ មិនទាន់មានអត្រាដាច់ដោយឡែក។","lawProgram":"អនុក្រឹត្យ 124 មាត្រា 5–6; ផែនការ 4.1.2.2","measure":"លើកលែងពន្ធលើប្រាក់ចំណូល 5 ឆ្នាំ បើ SME មានសិទ្ធិ និងប្រើវត្ថុធាតុដើមក្នុងស្រុកយ៉ាងតិច 60% ឬលក្ខខណ្ឌជំនួសផ្សេង។ ផែនការ Local Sourcing [K17]។","condition":"លក្ខខណ្ឌ 124 មានស្រាប់; ការពង្រីកផ្គូផ្គងអាជីវកម្មជាផែនការ។","institutions":["GDT","MISTI","Khmer Enterprise"],"khProbRef":{"code":"K04","label":"K04 · PDF 2 មាត្រា 1–5","url":"https://www.khmersme.gov.kh/api/media/file/anukret_124__smes_-2.pdf#page=2"},"khMeasRef":{"code":"K05","label":"K05 · PDF 3 មាត្រា 6–7","url":"https://www.khmersme.gov.kh/api/media/file/anukret_124__smes_-2.pdf#page=3"},"aseanCountry":"ម៉ាឡេស៊ី","aseanProblem":"តម្រូវការភ្ជាប់អ្នកផ្គត់ផ្គង់ក្នុងស្រុកជាមួយអ្នកទិញធំ។","aseanMeasure":"GLOSMEP ផ្តល់ព័ត៌មានទីផ្សារ ការផ្គូផ្គង និងទំនាក់ទំនងជាមួយក្រុមហ៊ុនធំ; SME អាចចូលរួម។","aseanProbRef":{"code":"A07","label":"A07 · កថាខណ្ឌ 1–3","url":"https://smecorp.gov.my/index.php/en/programmes1/2015-12-21-10-06-32/market-access-and-supply-chain"},"aseanMeasRef":{"code":"A07","label":"A07 · កថាខណ្ឌ 1–3","url":"https://smecorp.gov.my/index.php/en/programmes1/2015-12-21-10-06-32/market-access-and-supply-chain"},"kpi":"% តម្លៃវត្ថុធាតុដើមក្នុងស្រុក; ចំនួនកិច្ចសន្យាជាមួយអ្នកទិញ។"},{"code":"KH-A10","stageKey":"after","stageLabel":"ក្រោយចុះបញ្ជី","problem":"ខ្វះកម្លាំងពលកម្មជំនាញ និងថ្លៃបណ្តុះបណ្តាល។","evidence":"SDF 28/09/2026 បញ្ជាក់ថាកង្វះជំនាញគ្រប់គ្រង ឌីជីថល និងបច្ចេកទេសជាឧបសគ្គ SME។ ADB 2024 7.5% / 17.6% នៃ SME ចំណាយលើបណ្តុះបណ្តាលបុគ្គលិក [O-D02]។","lawProgram":"អនុក្រឹត្យ 124 មាត្រា 6; SDF Joint Training Program","measure":"អាចកាត់កង 200% ចំណាយបណ្តុះបណ្តាលគណនេយ្យ ឬជំនាញបច្ចេកទេស; SDF សហហិរញ្ញប្បទានវគ្គសម្រាប់ម្ចាស់/បុគ្គលិក SME [K14]។","condition":"124 តែវិស័យ និងលក្ខខណ្ឌមានសិទ្ធិ; SDF ត្រូវដាក់/អនុម័តតាមកម្មវិធី។","institutions":["GDT","SDF","MLVT"],"khProbRef":{"code":"K15","label":"K15 · កថាខណ្ឌអំពី skills shortage និង Direct Co-Financing Support","url":"https://sdfcambodia.org/sdf-shares-skills-development-mechanisms-to-strengthen-capacity-and-productivity-of-smes-at-the-asip-forum/"},"khMeasRef":{"code":"K05","label":"K05 · PDF 3 មាត្រា 6–7","url":"https://www.khmersme.gov.kh/api/media/file/anukret_124__smes_-2.pdf#page=3"},"aseanCountry":"វៀតណាម","aseanProblem":"ខ្វះជំនាញបច្ចេកវិទ្យា និងបុគ្គលិកសម្រាប់បម្លែងឌីជីថល។","aseanMeasure":"កម្មវិធីឆ្នាំ 2026–2030 ជួយបណ្តុះបណ្តាល និងប្រឹក្សា SME; ផែនការ មិនមែនលទ្ធផល។","aseanProbRef":{"code":"A02","label":"A02 · កថាខណ្ឌស្តីពីគោលបំណង support packages និង training","url":"https://en.baochinhphu.vn/govt-approves-digital-transformation-program-for-smes-111260317091511441.htm"},"aseanMeasRef":{"code":"A02","label":"A02 · កថាខណ្ឌស្តីពីគោលបំណង support packages និង training","url":"https://en.baochinhphu.vn/govt-approves-digital-transformation-program-for-smes-111260317091511441.htm"},"kpi":"ចំនួនបុគ្គលិកបណ្តុះបណ្តាល; ចំណាយ; ផលិតភាពក្រោយវគ្គ។"},{"code":"KH-A11","stageKey":"after","stageLabel":"ក្រោយចុះបញ្ជី","problem":"ពិបាកបង្កើតការងារថ្មី និងពង្រីកចំនួនបុគ្គលិក។","evidence":"មាត្រា 1 និង 6 នៃអនុក្រឹត្យ 124 មានគោលបំណងជំរុញការងារ; មិនមែនភស្តុតាងថា SME ទាំងអស់ខ្វះបុគ្គលិក។","lawProgram":"អនុក្រឹត្យ 124 មាត្រា 1 និង 6","measure":"លើកលែងពន្ធលើប្រាក់ចំណូលដល់ 5 ឆ្នាំ បើ SME មានសិទ្ធិ និងបង្កើនចំនួនបុគ្គលិកយ៉ាងតិច 20% ឬលក្ខខណ្ឌជំនួស។","condition":"ត្រូវបំពេញលក្ខខណ្ឌច្បាប់។ មិនទាន់វាស់ចំនួនការងារថ្មីដែលបង្កើតដោយអនុគ្រោះ។","institutions":["GDT","MLVT"],"khProbRef":{"code":"K04","label":"K04 · PDF 2 មាត្រា 1–5","url":"https://www.khmersme.gov.kh/api/media/file/anukret_124__smes_-2.pdf#page=2"},"khMeasRef":{"code":"K05","label":"K05 · PDF 3 មាត្រា 6–7","url":"https://www.khmersme.gov.kh/api/media/file/anukret_124__smes_-2.pdf#page=3"},"aseanCountry":"សិង្ហបុរី","aseanProblem":"តម្រូវការបង្កើនជំនាញកម្លាំងពលកម្មដើម្បីពង្រីកអាជីវកម្ម។","aseanMeasure":"SkillsFuture Enterprise Credit (Enhanced) ចាប់ពី 01/12/2026 គាំទ្រចំណាយវគ្គដែលមានសិទ្ធិសម្រាប់និយោជក។","aseanProbRef":{"code":"A09","label":"A09 · FAQ","url":"https://www.tpgateway.gov.sg/faq/skillsfuture-enterprise-credit-enhanced"},"aseanMeasRef":{"code":"A09","label":"A09 · FAQ","url":"https://www.tpgateway.gov.sg/faq/skillsfuture-enterprise-credit-enhanced"},"kpi":"ចំនួនបុគ្គលិកមុន/ក្រោយ; % កើនឡើង; ការងារថ្មី។"},{"code":"KH-A12","stageKey":"after","stageLabel":"ក្រោយចុះបញ្ជី","problem":"ពិបាកបំពេញស្តង់ដារគុណភាព សុវត្ថិភាព និងអនាម័យ។","evidence":"យុទ្ធសាស្ត្រ 2026–2030 បញ្ជាក់ថា SME ភាគច្រើនមិនទាន់អនុវត្ត GMP, GHP, ISO និង HACCP ដែលអ្នកទិញធំត្រូវការ។","lawProgram":"MISTI/ISC; ផែនការ 4.1.3.2","measure":"ISC ផ្តល់សេវាវិញ្ញាបនបត្រស្តង់ដារ; សេវា ISC អនឡាញពី 14/09/2026 [K11]។ ផែនការពង្រឹងមន្ទីរពិសោធន៍ និងជំនួយបច្ចេកទេស [K18]។","condition":"សេវាវិញ្ញាបនបត្រមានស្រាប់; ការពង្រឹងមន្ទីរពិសោធន៍ជាផែនការ។ មិនមែនលើកលែងថ្លៃស្តង់ដារទាំងអស់។","institutions":["MISTI","ISC"],"khProbRef":{"code":"O12","label":"O12 · ទំ. 11 (PDF 21), ផ្នែក C. Competitiveness in the Market","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=21"},"khMeasRef":{"code":"K16","label":"K16 · Standards","url":"https://www.khmersme.gov.kh/en/laws-and-regulations/standards/"},"aseanCountry":"សិង្ហបុរី","aseanProblem":"ចំណាយ និងការរៀបចំប្រព័ន្ធគុណភាពអាហារតាម ISO 22000។","aseanMeasure":"EDGE 2026 ជួយលើចំណាយធ្វើតេស្ត និងទទួលវិញ្ញាបនបត្រ ISO 22000 ដែលមានសិទ្ធិ។","aseanProbRef":{"code":"A06","label":"A06 · About this activity","url":"https://www.enterprisesg.gov.sg/financial-support/edge-grant/standards/sector-specific/food-safety-management-systems"},"aseanMeasRef":{"code":"A06","label":"A06 · About this activity","url":"https://www.enterprisesg.gov.sg/financial-support/edge-grant/standards/sector-specific/food-safety-management-systems"},"kpi":"% SME មានវិញ្ញាបនបត្រ; ថ្លៃ/ពេលធ្វើតេស្ត និងទទួលវិញ្ញាបនបត្រ។"},{"code":"KH-A13","stageKey":"after","stageLabel":"ក្រោយចុះបញ្ជី","problem":"ពិបាករកទីផ្សារធំ និងនាំចេញ។","evidence":"យុទ្ធសាស្ត្រ 2026–2030 បញ្ជាក់ថា SME ជាច្រើនមិនទាន់បំពេញស្តង់ដារអ្នកទិញធំ។ មិនមានភាគរយនាំចេញថ្មី។","lawProgram":"អនុក្រឹត្យ 50; ផែនការ 4.1.3.2(1)","measure":"អនុគ្រោះពន្ធគយធាតុចូលសម្រាប់ផលិតនាំចេញតាមមាត្រា 6 [K07]។ គ្រោងកម្មវិធីជំនួយហិរញ្ញវត្ថុ បច្ចេកទេស ទីផ្សារ និងបទប្បញ្ញត្តិសម្រាប់ SME នាំចេញ។","condition":"អនុក្រឹត្យ 50 តាមលក្ខខណ្ឌ; កម្មវិធីនាំចេញថ្មីជាផែនការ។","institutions":["GDCE","MISTI","MoC","Khmer Enterprise"],"khProbRef":{"code":"O12","label":"O12 · ទំ. 11 (PDF 21), ផ្នែក C. Competitiveness in the Market","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=21"},"khMeasRef":{"code":"K18","label":"K18 · ទំ. 21–22 (PDF 31–32), 4.1.3.1–4.1.3.2","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=31"},"aseanCountry":"ម៉ាឡេស៊ី","aseanProblem":"ពិបាកភ្ជាប់ខ្សែផ្គត់ផ្គង់ និងរកទីផ្សារក្នុង/ក្រៅប្រទេស។","aseanMeasure":"GLOSMEP មានសិក្ខាសាលាព័ត៌មានទីផ្សារ និងផ្គូផ្គងអ្នកទិញ–អ្នកលក់។","aseanProbRef":{"code":"A07","label":"A07 · កថាខណ្ឌ 1–3","url":"https://smecorp.gov.my/index.php/en/programmes1/2015-12-21-10-06-32/market-access-and-supply-chain"},"aseanMeasRef":{"code":"A07","label":"A07 · កថាខណ្ឌ 1–3","url":"https://smecorp.gov.my/index.php/en/programmes1/2015-12-21-10-06-32/market-access-and-supply-chain"},"kpi":"ចំនួន SME នាំចេញ; ចំណូលនាំចេញ; កិច្ចសន្យាថ្មី។"},{"code":"KH-A14","stageKey":"after","stageLabel":"ក្រោយចុះបញ្ជី","problem":"សហគ្រាសនៅដាច់ពីគ្នា ខ្វះសេវា និងទីតាំងផលិតកម្មរួម។","evidence":"គោលបំណងអនុក្រឹត្យ 124/50 ផ្តល់អនុគ្រោះដល់តំបន់ប្រមូលផ្តុំ SME។ មិនមានចំនួន SME ខ្វះទីតាំងរួម។","lawProgram":"អនុក្រឹត្យ 124 មាត្រា 5–6; អនុក្រឹត្យ 50; ផែនការ 4.1.4.1","measure":"124: លើកលែងពន្ធលើប្រាក់ចំណូល 5 ឆ្នាំ សម្រាប់ SME មានសិទ្ធិក្នុងតំបន់ប្រមូលផ្តុំ។ គ្រោងអភិវឌ្ឍហេដ្ឋារចនាសម្ព័ន្ធរួម [K19]។","condition":"អនុគ្រោះពន្ធតាមលក្ខខណ្ឌ; តំបន់/ហេដ្ឋារចនាសម្ព័ន្ធជាផែនការ មិនមែនមានគ្រប់ខេត្ត។","institutions":["MISTI","GDT","អ្នកអភិវឌ្ឍតំបន់"],"khProbRef":{"code":"K04","label":"K04 · PDF 2 មាត្រា 1–5","url":"https://www.khmersme.gov.kh/api/media/file/anukret_124__smes_-2.pdf#page=2"},"khMeasRef":{"code":"K05","label":"K05 · PDF 3 មាត្រា 6–7","url":"https://www.khmersme.gov.kh/api/media/file/anukret_124__smes_-2.pdf#page=3"},"aseanCountry":"ម៉ាឡេស៊ី","aseanProblem":"តម្រូវការភ្ជាប់បណ្តាញសហគ្រាសនិងខ្សែផ្គត់ផ្គង់ (គោលបំណងកម្មវិធី)។","aseanMeasure":"GLOSMEP ជួយបង្កើតបណ្តាញ និងភ្ជាប់ខ្សែផ្គត់ផ្គង់; មិនមែនអនុគ្រោះតំបន់ដូចកម្ពុជាទេ។","aseanProbRef":{"code":"A07","label":"A07 · កថាខណ្ឌ 1–3","url":"https://smecorp.gov.my/index.php/en/programmes1/2015-12-21-10-06-32/market-access-and-supply-chain"},"aseanMeasRef":{"code":"A07","label":"A07 · កថាខណ្ឌ 1–3","url":"https://smecorp.gov.my/index.php/en/programmes1/2015-12-21-10-06-32/market-access-and-supply-chain"},"kpi":"ចំនួន SME ក្នុងតំបន់; ថ្លៃអគ្គិសនី/ដឹកជញ្ជូន; កិច្ចសន្យារួម។"},{"code":"KH-A15","stageKey":"after","stageLabel":"ក្រោយចុះបញ្ជី","problem":"ទិន្នន័យរដ្ឋមិនទាន់តាមដានស្ថានភាព SME ទៀងទាត់។","evidence":"យុទ្ធសាស្ត្រជាតិ 2026–2030 បញ្ជាក់ដោយផ្ទាល់ថាខ្វះយន្តការតាមដានស្ថានភាព SME។","lawProgram":"យុទ្ធសាស្ត្រ 2026–2030 4.1.1.2(1–4)","measure":"គ្រោងភ្ជាប់ទិន្នន័យ កំណត់ចំណាត់ថ្នាក់ និងសិក្សាចាត់ថ្នាក់ឡើងវិញរៀងរាល់ 3 ឆ្នាំ។","condition":"ផែនការ; មិនទាន់បញ្ជាក់ថាអនុវត្តគ្រប់ស្ថាប័ន។","institutions":["អ.ស.ត.ម.","MISTI","MEF","ស្ថាប័នពាក់ព័ន្ធ"],"khProbRef":{"code":"O09","label":"O09 · ទំ. 10 (PDF 20), ផ្នែក A. Business Environment and Regulatory …","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=20"},"khMeasRef":{"code":"O11","label":"O11 · ទំ. 18 (PDF 28), 4.1.1.2 ចំណុច 1–5 និង 4.1.1.3","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=28"},"aseanCountry":"ឡាវ","aseanProblem":"WB 2024–2025: 64.4% / 70.3% ចុះបញ្ជីតាំងពីចាប់ផ្តើម។ តម្រូវការសម្រួលទិន្នន័យចុះបញ្ជី។","aseanMeasure":"eBRS និងការភ្ជាប់ ERC/TIN តាម LCTP [P08]; គម្រោង LCTP2 ចាប់ផ្តើម 20/10/2026។","aseanProbRef":{"code":"W05-M01","label":"W05-M01 · ទំ. 12 ឧបសម្ព័ន្ធ","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Lao-Pdr-2024.pdf#page=12"},"aseanMeasRef":{"code":"P09","label":"P09 · សេចក្តីប្រកាសថ្ងៃទី 20/10/2026។ មើលកថាខណ្ឌអំពីការចាប់ផ្តើមគម្រ…","url":"https://www.moic.gov.la/en/news/lao-pdr-launches-second-competitiveness-and-trade-project-to-boost-economic-grow-mvghtlrf"},"kpi":"% SME មានទិន្នន័យទំហំ និងស្ថានភាពថ្មី; ចំនួនទិន្នន័យភ្ជាប់។"}],"adbEria":[{"code":"O-D01","country":"កម្ពុជា","stage":"មុន / ពេលដាក់ពាក្យ","indicator":"ការបណ្តុះបណ្តាល និងជំនួយពីអ្នកជំនាញ ស្ថិតក្នុងចំណោមវិធានការសំខាន់ 3 សម្រាប់ប្រើបច្ចេកវិទ្យា","period":"2024","small":"81.0%","medium":"93.0%","unit":"%","pages":"ទំ. 5 (PDF 5), ផ្នែក Barriers to Digital Adoption; វិធីស្ទង់មតិ PDF 2","source":{"code":"O01","label":"O01","url":"https://www.adb.org/sites/default/files/publication/1104476/adb-brief-370-digital-adoption-cambodian-msmes.pdf#page=5"},"note":"ស្ទង់មតិ 3 រាជធានី/ខេត្ត និង 3 វិស័យ; មិនមែនសំណួរអំពីការសុំអាជ្ញាបណ្ណ។"},{"code":"O-D02","country":"កម្ពុជា","stage":"ក្រោយចុះបញ្ជី","indicator":"សហគ្រាសដែលចំណាយលើការបណ្តុះបណ្តាលបុគ្គលិក","period":"2024","small":"7.5%","medium":"17.6%","unit":"%","pages":"ទំ. 5 (PDF 5), ផ្នែក Barriers to Digital Adoption; វិធីស្ទង់មតិ PDF 2","source":{"code":"O01","label":"O01","url":"https://www.adb.org/sites/default/files/publication/1104476/adb-brief-370-digital-adoption-cambodian-msmes.pdf#page=5"},"note":"ស្ទង់មតិ; មិនដឹងថាបណ្តុះបណ្តាលអំពីពន្ធ ឬអាជ្ញាបណ្ណប៉ុន្មាន។"},{"code":"O-D03","country":"កម្ពុជា","stage":"ក្រោយចុះបញ្ជី","indicator":"ពេលមធ្យមដែលម្ចាស់សហគ្រាសរៀនបន្ថែមជំនាញអាជីវកម្មក្នុងមួយថ្ងៃ","period":"2024","small":"30.0","medium":"50.0","unit":"នាទី/ថ្ងៃ","pages":"ទំ. 5 (PDF 5), ផ្នែក Barriers to Digital Adoption; វិធីស្ទង់មតិ PDF 2","source":{"code":"O01","label":"O01","url":"https://www.adb.org/sites/default/files/publication/1104476/adb-brief-370-digital-adoption-cambodian-msmes.pdf#page=5"},"note":"ស្ទង់មតិ; មិនមែនពេលដែលប្រើសម្រាប់ដាក់ពាក្យ។"},{"code":"O-D04","country":"អាស៊ាន (ស្ទង់មតិរួម)","stage":"មុន / ពេលដាក់ពាក្យ","indicator":"សហគ្រាសពិបាកដឹងថាបញ្ហាណាដែលគួរប្រើឧបករណ៍ឌីជីថលដោះស្រាយ","period":"2023","small":"60.4%","medium":"75.1%","unit":"%","pages":"ទំ. 305 (PDF 329), រូប 7.4, Q27, web survey","source":{"code":"O02","label":"O02","url":"https://www.eria.org/uploads/The-Digital-Divide-Amongst-MSMEs-in-ASEAN.pdf#page=329"},"note":"ស្ទង់មតិអនឡាញ; ធុនតូច 1,409 និងធុនមធ្យម 2,878។ ពាក់ព័ន្ធជំនាញឌីជីថល មិនមែនការសុំអាជ្ញាបណ្ណផ្ទាល់។"},{"code":"O-D05","country":"អាស៊ាន (ស្ទង់មតិរួម)","stage":"មុនចុះបញ្ជី","indicator":"សហគ្រាសមិនដឹងកន្លែងរកព័ត៌មាន ឬអ្នកដែលត្រូវសួរពីឧបករណ៍ឌីជីថល","period":"2023","small":"73.1%","medium":"72.2%","unit":"%","pages":"ទំ. 305 (PDF 329), រូប 7.4, Q27, web survey","source":{"code":"O02","label":"O02","url":"https://www.eria.org/uploads/The-Digital-Divide-Amongst-MSMEs-in-ASEAN.pdf#page=329"},"note":"ស្ទង់មតិអនឡាញ; ជំនាញរកព័ត៌មានទូទៅ មិនមែនព័ត៌មានអាជ្ញាបណ្ណផ្ទាល់។"}],"sheetRefs":[{"code":"K01","country":"កម្ពុជា","org":"អគ្គនាយកដ្ឋានពន្ធដារ","title":"បញ្ជីអនុក្រឹត្យរបស់អគ្គនាយកដ្ឋានពន្ធដារ","date":"ពិនិត្យ 31/12/2026","pages":"ជួរលេខ 272, 84, 124 (Valid)","note":"បញ្ជាក់សុពលភាពអនុក្រឹត្យ មិនបញ្ជាក់ថារយៈពេលទទួលអនុគ្រោះនៅសល់ទាំងអស់ទេ។","url":"https://www.tax.gov.kh/en/sub-decree"},{"code":"K02","country":"កម្ពុជា","org":"ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ / GDT","title":"ប្រកាសលេខ 810 អនុវត្តអនុក្រឹត្យលេខ 272","date":"2024","pages":"PDF 2–3 ប្រការ 2–4","note":"វិស័យអាទិភាព និយមន័យ និងការលើកទឹកចិត្តសម្រាប់ធុនតូច។","url":"https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/f01e50ac-52d4-45b7-bbfa-2248fa669a51#page=3"},{"code":"K03","country":"កម្ពុជា","org":"ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ / GDT","title":"ប្រកាសលេខ 810 អនុវត្តអនុក្រឹត្យលេខ 272","date":"2024","pages":"PDF 4 ប្រការ 4–6","note":"រយៈពេលលើកលែងពន្ធ លក្ខខណ្ឌធុនមធ្យម និងកាតព្វកិច្ចបន្ត។","url":"https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/f01e50ac-52d4-45b7-bbfa-2248fa669a51#page=4"},{"code":"K04","country":"កម្ពុជា","org":"រាជរដ្ឋាភិបាល / KhmerSME","title":"អនុក្រឹត្យលេខ 124 ស្តីពីការលើកទឹកចិត្តផ្នែកពន្ធដារសម្រាប់ SME ក្នុងវិស័យអាទិភាព","date":"02/10/2018","pages":"PDF 2 មាត្រា 1–5","note":"គោលបំណង និយមន័យ និងវិស័យអាទិភាព។ សុពលភាព GDT [K01]។","url":"https://www.khmersme.gov.kh/api/media/file/anukret_124__smes_-2.pdf#page=2"},{"code":"K05","country":"កម្ពុជា","org":"រាជរដ្ឋាភិបាល / KhmerSME","title":"អនុក្រឹត្យលេខ 124 ស្តីពីការលើកទឹកចិត្តផ្នែកពន្ធដារសម្រាប់ SME ក្នុងវិស័យអាទិភាព","date":"02/10/2018","pages":"PDF 3 មាត្រា 6–7","note":"អត្រា រយៈពេល លក្ខខណ្ឌ និងកាតព្វកិច្ច។ សុពលភាព [K01]។","url":"https://www.khmersme.gov.kh/api/media/file/anukret_124__smes_-2.pdf#page=3"},{"code":"K06","country":"កម្ពុជា","org":"ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ / KhmerSME","title":"ប្រកាសលេខ 159 អនុវត្តអនុក្រឹត្យលេខ 124","date":"17/02/2020","pages":"PDF 2–3 ប្រការ 3–9","note":"វិធីសុំអនុគ្រោះពន្ធ និងលក្ខខណ្ឌ។","url":"https://www.khmersme.gov.kh/api/media/file/prakas-no-159-on-the-implementation-of-subdecree-124-on-tax-incentive-17-feb-2020.pdf#page=2"},{"code":"K07","country":"កម្ពុជា","org":"រាជរដ្ឋាភិបាល / KhmerSME","title":"អនុក្រឹត្យលេខ 50 ស្តីពីការលើកទឹកចិត្តផ្នែកគយសម្រាប់ SME","date":"25/03/2019","pages":"PDF 3–4 មាត្រា 5–8","note":"អនុគ្រោះពន្ធគយតាមប្រភេទអាជីវកម្ម។ បញ្ជីឯកសារផ្លូវការ [K08]។","url":"https://www.khmersme.gov.kh/api/media/file/anukret_50__smes_-1.pdf#page=4"},{"code":"K08","country":"កម្ពុជា","org":"KhmerSME / រាជរដ្ឋាភិបាល","title":"ពន្ធ និងការលើកទឹកចិត្ត","date":"គេហទំព័រពិនិត្យ 31/12/2026","pages":"ផ្នែក 2–4: ចំណាត់ថ្នាក់ កាតព្វកិច្ច និងពន្ធគយ","note":"ព័ត៌មានចំណាត់ថ្នាក់ ប្រកាស 009, ការកាន់បញ្ជី និងអនុក្រឹត្យ 124, 50។","url":"https://www.khmersme.gov.kh/laws-and-regulations/taxes/"},{"code":"K09","country":"កម្ពុជា","org":"រាជរដ្ឋាភិបាល / MEF","title":"User Guide: How to Register Your Business Online","date":"គេហទំព័រពិនិត្យ 31/12/2026","pages":"PDF 6: registration before/after Single Portal","note":"ប្រមូលការចុះបញ្ជី MoC, GDT, MLVT ក្នុងពាក្យសុំតែមួយ។ អនុក្រឹត្យ 84 [K01]។","url":"https://registrationservices.gov.kh/media/2022/11/User-Guide-Eng-1.pdf#page=6"},{"code":"K10","country":"កម្ពុជា","org":"រាជរដ្ឋាភិបាល / MEF","title":"Registration Services — FAQ","date":"ពិនិត្យ 31/12/2026","pages":"FAQ: General Information; Registration Process; Fees and Payment; Licenses","note":"ព័ត៌មានពីចុះបញ្ជី ថ្លៃសេវា និងអាជ្ញាបណ្ណ។","url":"https://registrationservices.gov.kh/?lang=en"},{"code":"K11","country":"កម្ពុជា","org":"MISTI / KhmerSME","title":"MISTI SME, Handicraft and Clean Water Services Now Fully Online","date":"កញ្ញា 2026","pages":"កថាខណ្ឌទី 1–4 និងបញ្ជីសេវា","note":"MISTI ប្រកាសសេវាអនឡាញ 02/09/2026; ISC 14/09/2026។","url":"https://www.khmersme.gov.kh/en/news/misti-sme-handicraft-and-clean-water-services-now-fully-online/"},{"code":"K12","country":"កម្ពុជា","org":"CGCC (សហគ្រាសរដ្ឋ)","title":"CGCC Frequently Asked Questions","date":"ពិនិត្យ 31/12/2026","pages":"FAQ: What is CGCC? Who does CGCC provide guarantee to? How to apply?","note":"ការធានាឥណទានសម្រាប់អាជីវកម្ម ជាពិសេស SME ខ្វះទ្រព្យធានា។","url":"https://www.cgcc.com.kh/en/faqs/"},{"code":"K13","country":"កម្ពុជា","org":"SME Bank of Cambodia","title":"Cambodia SME Scheme (CSS)","date":"ពិនិត្យ 31/12/2026","pages":"About CSS; Features; Required Documents","note":"ឥណទានទុនបង្វិល និងវិនិយោគសម្រាប់ SME តាមការវាយតម្លៃ។","url":"https://www.smebankcambodia.com.kh/cambodia-sme-scheme-css/"},{"code":"K14","country":"កម្ពុជា","org":"មូលនិធិអភិវឌ្ឍន៍ជំនាញ (SDF)","title":"Joint-Training Program","date":"ពិនិត្យ 31/12/2026","pages":"Who Can Apply? Funding Scheme — SME Employee / SME Owner","note":"សហហិរញ្ញប្បទានបណ្តុះបណ្តាល SME ដែលបានចុះបញ្ជី។","url":"https://sdfcambodia.org/joint-training-program/"},{"code":"K15","country":"កម្ពុជា","org":"SDF","title":"SDF Shares Skills Development Mechanisms to Strengthen Capacity and Productivity of SMEs at the ASIP Forum","date":"28/09/2026","pages":"កថាខណ្ឌអំពី skills shortage និង Direct Co-Financing Support","note":"កង្វះជំនាញ SME ជាឧបសគ្គ និងជំនួយបណ្តុះបណ្តាល។","url":"https://sdfcambodia.org/sdf-shares-skills-development-mechanisms-to-strengthen-capacity-and-productivity-of-smes-at-the-asip-forum/"},{"code":"K16","country":"កម្ពុជា","org":"MISTI / KhmerSME","title":"Standards","date":"ពិនិត្យ 31/12/2026","pages":"Standards; What is the ISC doing?","note":"វិញ្ញាបនបត្រស្តង់ដារ និងសេវាស្ថាប័នស្តង់ដារ។","url":"https://www.khmersme.gov.kh/en/laws-and-regulations/standards/"},{"code":"K17","country":"កម្ពុជា","org":"រាជរដ្ឋាភិបាលកម្ពុជា","title":"National Strategy on the Development of MSMEs 2026–2030","date":"2026","pages":"ទំ. 19–20 (PDF 29–30), 4.1.2.1–4.1.2.2","note":"ជំនាញ បច្ចេកវិទ្យា ផ្គត់ផ្គង់ក្នុងស្រុក និងការផ្គូផ្គងអាជីវកម្ម។ ផែនការ មិនមែនលទ្ធផល។","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=29"},{"code":"K18","country":"កម្ពុជា","org":"រាជរដ្ឋាភិបាលកម្ពុជា","title":"National Strategy on the Development of MSMEs 2026–2030","date":"2026","pages":"ទំ. 21–22 (PDF 31–32), 4.1.3.1–4.1.3.2","note":"ផលិតភាព ស្តង់ដារ បច្ចេកទេស និងកម្មវិធីនាំចេញ SME។ ផែនការ។","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=31"},{"code":"K19","country":"កម្ពុជា","org":"រាជរដ្ឋាភិបាលកម្ពុជា","title":"National Strategy on the Development of MSMEs 2026–2030","date":"2026","pages":"ទំ. 23 (PDF 33), 4.1.3.3–4.1.4.1","note":"ពាណិជ្ជកម្ម និងតំបន់ប្រមូលផ្តុំ SME; វិធានការគ្រោង។","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=33"},{"code":"K20","country":"កម្ពុជា","org":"រាជរដ្ឋាភិបាលកម្ពុជា","title":"National Strategy on the Development of MSMEs 2026–2030","date":"2026","pages":"ទំ. 24–25 (PDF 34–35), 4.1.4.2","note":"ហិរញ្ញប្បទាន ការធានាឥណទាន កត់ត្រាគណនេយ្យឌីជីថល។ ផែនការ។","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=34"},{"code":"K21","country":"កម្ពុជា","org":"World Bank","title":"Cambodia Economic Update June 2025","date":"06/2025","pages":"PDF 32 កំណត់សម្គាល់ 16","note":"បំណងជំរុញឱ្យ SME ចុះបញ្ជីពន្ធដារ និងពង្រីកមូលដ្ឋានពន្ធ។","url":"https://grd.sgs.gov.kh/home/wp-content/uploads/sites/2/2025/07/Cambodia-Economic-Update-June-2025.pdf#page=32"},{"code":"K22","country":"កម្ពុជា","org":"World Bank","title":"Cambodia Economic Update, June 2024","date":"06/2024","pages":"PDF 23: informal businesses, competition and registration","note":"ការមិនចុះបញ្ជីរបស់ SME និងបញ្ហាប្រកួតប្រជែងមិនស្មើគ្នា។","url":"https://documents1.worldbank.org/curated/en/099060324061538453/pdf/P177340-c2325e12-0189-41f8-a05f-59ec748e81f0.pdf#page=23"},{"code":"K23","country":"កម្ពុជា","org":"ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ / GDT","title":"ប្រកាសលេខ 810 អនុវត្តអនុក្រឹត្យលេខ 272","date":"2024","pages":"PDF 2 ប្រការ 2–3","note":"វិស័យអាទិភាព និងលក្ខណៈកំណត់សហគ្រាសធុនតូច។","url":"https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/f01e50ac-52d4-45b7-bbfa-2248fa669a51#page=2"},{"code":"O01","country":"កម្ពុជា","org":"ADB","title":"ADB Brief No. 370 — Addressing Barriers to Digital Adoption Among Cambodian MSMEs","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ទំ. 5 (PDF 5), ផ្នែក Barriers to Digital Adoption; វិធីស្ទង់មតិ PDF 2","note":"របាយការណ៍ វិច្ឆិកា 2025 (គម្រប); ស្ទង់មតិ ឧសភា 2024 (ភ្នំពេញ បាត់ដំបង សៀមរាប; លក់រាយ អាហារ/ស្នាក់នៅ និងកែច្នៃកសិកម្ម); យកតែធុនតូច និងធុនមធ្យម។","url":"https://www.adb.org/sites/default/files/publication/1104476/adb-brief-370-digital-adoption-cambodian-msmes.pdf#page=5"},{"code":"O02","country":"អាស៊ាន","org":"ERIA","title":"The Digital Divide Amongst MSMEs in ASEAN","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ទំ. 305 (PDF 329), រូប 7.4, Q27, web survey","note":"ស្ទង់មតិ 2023; ចេញ 26/09/2024; ធុនតូច 1,409 និងធុនមធ្យម 2,878 ក្នុងរូបនេះ។","url":"https://www.eria.org/uploads/The-Digital-Divide-Amongst-MSMEs-in-ASEAN.pdf#page=329"},{"code":"O09","country":"កម្ពុជា","org":"រាជរដ្ឋាភិបាលកម្ពុជា","title":"National Strategy on the Development of MSMEs 2026–2030","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ទំ. 10 (PDF 20), ផ្នែក A. Business Environment and Regulatory Framework","note":"ឆ្នាំ 2026; បញ្ហាដែលបញ្ជាក់ច្បាស់ថាពាក់ព័ន្ធ SME; មិនប្រើភាគរយរួម MSME។","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=20"},{"code":"O10","country":"កម្ពុជា","org":"រាជរដ្ឋាភិបាលកម្ពុជា","title":"National Strategy on the Development of MSMEs 2026–2030","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ទំ. 17 (PDF 27), 4.1.1.1 ចំណុច 1–7","note":"វិធានការតាមយុទ្ធសាស្ត្រ 2026–2030; ត្រូវពិនិត្យលិខិតអនុវត្ត។","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=27"},{"code":"O11","country":"កម្ពុជា","org":"រាជរដ្ឋាភិបាលកម្ពុជា","title":"National Strategy on the Development of MSMEs 2026–2030","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ទំ. 18 (PDF 28), 4.1.1.2 ចំណុច 1–5 និង 4.1.1.3","note":"វិធានការតាមយុទ្ធសាស្ត្រ 2026–2030; មិនមែនលទ្ធផលសម្រេច។","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=28"},{"code":"O12","country":"កម្ពុជា","org":"រាជរដ្ឋាភិបាលកម្ពុជា","title":"National Strategy on the Development of MSMEs 2026–2030","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ទំ. 11 (PDF 21), ផ្នែក C. Competitiveness in the Market","note":"បញ្ហាស្តង់ដារ និងអនាម័យរបស់ SME។","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=21"},{"code":"O14","country":"វៀតណាម","org":"Ministry of Industry and Trade","title":"MoIT issues a legal support plan for SMEs in 2025","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"អត្ថបទ 23/02/2025; កថាខណ្ឌ This plan focuses activities និង In addition (គ្មានលេខទំព័រ)","note":"ផែនការឆ្នាំ 2025; មិនមានតួលេខលទ្ធផលបែងចែកទំហំ។","url":"https://moit.gov.vn/en/news/moit-issues-a-legal-support-plan-for-smes-in-2025.html"},{"code":"O15","country":"កម្ពុជា","org":"រាជរដ្ឋាភិបាលកម្ពុជា","title":"National Strategy on the Development of MSMEs 2026–2030","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ទំ. 14 (PDF 24), Guiding Principles for Defining MSMEs","note":"ការកំណត់ទំហំតាមបុគ្គលិក និងចំណូល; និយមន័យលម្អិតត្រូវមានលិខិតដាច់ដោយឡែក។","url":"https://digitaleconomy.gov.kh/api/media/file/National%20Strategy%20on%20MSME%20Development_EN.pdf#page=24"},{"code":"W01","country":"ម៉ាឡេស៊ី","org":"World Bank Group — Enterprise Surveys","title":"Malaysia 2024 Country Profile","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ទំ. 3 បង្ហាញរបៀប និងពេលស្ទង់មតិ។\nមើលជួរឈរ Small និង Medium ក្នុងឧបសម្ព័ន្ធ ទំ. 12។","note":"មករា ២០២៤–មីនា ២០២៥។ ស្ទង់មតិសហគ្រាសដែលបានចុះបញ្ជី។ ប្រើតែទិន្នន័យធុនតូច និងធុនមធ្យម។","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Malaysia-2024.pdf#page=12"},{"code":"W02","country":"វៀតណាម","org":"World Bank Group — Enterprise Surveys","title":"Viet Nam 2023 Country Profile","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ទំ. 3 បង្ហាញរបៀប និងពេលស្ទង់មតិ។\nមើលជួរឈរ Small និង Medium ក្នុងឧបសម្ព័ន្ធ ទំ. 12–13។","note":"មេសា–វិច្ឆិកា ២០២៣ (Country Profile ទំ. 3)។ ស្ទង់មតិសហគ្រាសដែលបានចុះបញ្ជី។ ប្រើតែទិន្នន័យធុនតូច និងធុនមធ្យម។","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Viet-Nam-2023.pdf#page=12"},{"code":"W03","country":"ឥណ្ឌូណេស៊ី","org":"World Bank Group — Enterprise Surveys","title":"Indonesia 2023 Country Profile","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ទំ. 3 បង្ហាញរបៀប និងពេលស្ទង់មតិ។\nមើលជួរឈរ Small និង Medium ក្នុងឧបសម្ព័ន្ធ ទំ. 12។","note":"ធ្នូ ២០២២–កញ្ញា ២០២៣។ ស្ទង់មតិសហគ្រាសដែលបានចុះបញ្ជី។ ប្រើតែទិន្នន័យធុនតូច និងធុនមធ្យម។","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Indonesia-2023.pdf#page=12"},{"code":"W04","country":"ហ្វីលីពីន","org":"World Bank Group — Enterprise Surveys","title":"Philippines 2023 Country Profile","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ទំ. 3 បង្ហាញរបៀប និងពេលស្ទង់មតិ។\nមើលជួរឈរ Small និង Medium ក្នុងឧបសម្ព័ន្ធ ទំ. 12។","note":"មេសា ២០២៣–កុម្ភៈ ២០២៤។ ស្ទង់មតិសហគ្រាសដែលបានចុះបញ្ជី។ ប្រើតែទិន្នន័យធុនតូច និងធុនមធ្យម។","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Philippines-2023.pdf#page=12"},{"code":"W05","country":"ឡាវ","org":"World Bank Group — Enterprise Surveys","title":"Lao PDR 2024 Country Profile","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ទំ. 3 បង្ហាញរបៀប និងពេលស្ទង់មតិ។\nមើលជួរឈរ Small និង Medium ក្នុងឧបសម្ព័ន្ធ ទំ. 12។","note":"កក្កដា ២០២៤–កុម្ភៈ ២០២៥។ ស្ទង់មតិសហគ្រាសដែលបានចុះបញ្ជី។ ប្រើតែទិន្នន័យធុនតូច និងធុនមធ្យម។","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Lao-Pdr-2024.pdf#page=12"},{"code":"W06","country":"សិង្ហបុរី","org":"World Bank Group — Enterprise Surveys","title":"Singapore 2023 Country Profile","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ទំ. 3 បង្ហាញរបៀប និងពេលស្ទង់មតិ។\nមើលជួរឈរ Small និង Medium ក្នុងឧបសម្ព័ន្ធ ទំ. 12។","note":"ឧសភា–តុលា ២០២៣។ ស្ទង់មតិសហគ្រាសដែលបានចុះបញ្ជី។ ប្រើតែទិន្នន័យធុនតូច និងធុនមធ្យម។","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Singapore-2023.pdf#page=12"},{"code":"W07","country":"កម្ពុជា (គោលប្រៀបធៀប)","org":"World Bank Group — Enterprise Surveys","title":"Cambodia 2023 Country Profile","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ទំ. 3 បង្ហាញរបៀប និងពេលស្ទង់មតិ។\nមើលជួរឈរ Small និង Medium ក្នុងឧបសម្ព័ន្ធ ទំ. 12។","note":"មេសា–តុលា ២០២៣។ ស្ទង់មតិសហគ្រាសដែលបានចុះបញ្ជី។ ប្រើតែទិន្នន័យធុនតូច និងធុនមធ្យម។","url":"https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Cambodia-2023.pdf#page=12"},{"code":"P01","country":"ម៉ាឡេស៊ី","org":"ASEAN / ERIA / OECD","title":"SME Policy Index: ASEAN 2024 — Malaysia, Dimension 2","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ទំ. 338 (PDF 379) ស្តីពី MalaysiaBiz និង MyAssist","note":"២០២៤។ សេវាដែលសហគ្រាសអាចប្រើ។ ឯកសារនេះមិនបានវាស់លទ្ធផលសេវាទេ។","url":"https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=379"},{"code":"P02","country":"ម៉ាឡេស៊ី","org":"OECD","title":"OECD Economic Surveys: Malaysia 2026 — Boosting productivity through openness, smarter regulation and digitalisation","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ផ្នែក 3.3 «Addressing domestic hurdles» ត្រង់ e-Lesen និង Government Service Efficiency Commitment Act 2025។ គេហទំព័រនេះគ្មានលេខទំព័រ។","note":"២៨/០៧/២០២៦។ វិធានការទូទៅដែលសហគ្រាសធុនតូច និងមធ្យមអាចប្រើបាន។","url":"https://www.oecd.org/en/publications/oecd-economic-surveys-malaysia-2026_9ab6b826-en/full-report/boosting-productivity-through-openness-smarter-regulation-and-digitalisation_90193963.html"},{"code":"P03","country":"ឥណ្ឌូណេស៊ី","org":"Government / BKPM","title":"Government Regulation No. 28/2025 on Risk-Based Business Licensing","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"PDF ទំ. 50–52 មាត្រា 130–134 និងទំ. 84 មាត្រា 220–221។","note":"២០២៥។ លក្ខខណ្ឌសុំអាជ្ញាបណ្ណអាស្រ័យលើកម្រិតហានិភ័យនៃអាជីវកម្ម។","url":"https://jdih-storage.bkpm.go.id/jdih/jdih/2025PP28Eng-.pdf#page=50"},{"code":"P04","country":"ឥណ្ឌូណេស៊ី","org":"BKPM","title":"Pemerintah Sesuaikan Sistem OSS dengan PP 28 Tahun 2025, Perkuat Kepastian dan Kemudahan Berusaha","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"សេចក្តីប្រកាសថ្ងៃទី 26/02/2026។ មើលកថាខណ្ឌ «Sejumlah penyesuaian…» និង «Kegiatan sosialisasi…»។","note":"២៦/០២/២០២៦។ ការកែប្រព័ន្ធ OSS និងសេវាជួយអ្នកដាក់ពាក្យ។ គ្មានតួលេខលទ្ធផលតាមទំហំសហគ្រាស។","url":"https://bkpm.go.id/index.php/id/info/siaran-pers/pemerintah-sesuaikan-sistem-oss-dengan-pp-28-tahun-2025-perkuat-kepastian-dan-kemudahan-berusaha"},{"code":"P05","country":"ហ្វីលីពីន","org":"Republic of the Philippines / SEC","title":"Republic Act No. 11032, Ease of Doing Business and Efficient Government Service Delivery Act of 2018","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"PDF ទំ. 7–8 មាត្រា 11(a), (b), (e), (f) ស្តីពីការសុំអាជ្ញាបណ្ណថ្មី និងការបន្តអាជ្ញាបណ្ណ។","note":"២០១៨។ ច្បាប់ស្តីពីសេវានៅកន្លែងតែមួយ (BOSS) និងពាក្យសុំរួម (UAF)។","url":"https://www.sec.gov.ph/wp-content/uploads/2020/01/ra_11032_2018.pdf#page=7"},{"code":"P06","country":"ហ្វីលីពីន","org":"DILG / Philippine Information Agency","title":"DILG urges NorMin LGUs to expand electronic permit processing","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"អត្ថបទថ្ងៃទី 02/12/2026 កថាខណ្ឌទី 1–7 ស្តីពី UAF, eBOSS និងការដាក់ពាក្យជាក្រដាស។","note":"២/១២/២០២៦។ មូលដ្ឋានខ្លះមិនទាន់អនុវត្តសេវាអនឡាញទេ។","url":"https://pia.gov.ph/news/dilg-urges-normin-lgus-to-expand-electronic-permit-processing/"},{"code":"P07","country":"ហ្វីលីពីន","org":"DILG / Philippine Information Agency","title":"DILG urges LGUs to establish dedicated business permit offices, permanent licensing positions","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"អត្ថបទថ្ងៃទី 21/10/2026 កថាខណ្ឌទី 1–4 ស្តីពី MC 2026-055។","note":"២១/១០/២០២៦។ តួនាទីការិយាល័យផ្តល់អាជ្ញាបណ្ណ (BPLO)។","url":"https://pia.gov.ph/press-release/dilg-urges-lgus-to-establish-dedicated-business-permit-offices-permanent-licensing-positions/"},{"code":"P08","country":"ឡាវ","org":"World Bank / Independent Evaluation Group","title":"Lao PDR Competitiveness \u0026 Trade Project (P164813), ICR Review","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"PDF ទំ. 15–16 ផ្នែក Outputs ស្តីពី ERC, TIN, eBRS និងបញ្ជីអាជ្ញាបណ្ណ។","note":"២០២៦។ របាយការណ៍គម្រោងមុនពន្យល់ពីរបៀបអនុវត្ត។ លទ្ធផលមិនបានបែងចែកតាមទំហំសហគ្រាសទេ។","url":"https://documents1.worldbank.org/curated/en/099011626165017142/pdf/P164813-ba10ba3e-31c6-4a39-ac96-1e5fb3938ba5.pdf#page=15"},{"code":"P09","country":"ឡាវ","org":"Ministry of Industry and Commerce","title":"Lao PDR Launches Second Competitiveness and Trade Project to Boost Economic Growth and Trade Facilitation","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"សេចក្តីប្រកាសថ្ងៃទី 20/10/2026។ មើលកថាខណ្ឌអំពីការចាប់ផ្តើមគម្រោង និងផ្នែក LCTP1 និង eBRS។","note":"២០/១០/២០២៦។ គម្រោងទី ២ កំពុងអនុវត្ត។ មិនទាន់មានលទ្ធផលសម្រាប់សហគ្រាសធុនតូច និងមធ្យម។","url":"https://www.moic.gov.la/en/news/lao-pdr-launches-second-competitiveness-and-trade-project-to-boost-economic-grow-mvghtlrf"},{"code":"P10","country":"វៀតណាម","org":"Government of Viet Nam","title":"Decree 296/2026/NĐ-CP amending Decree 168/2025/NĐ-CP — official signed PDF","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"PDF ទំ. 1 មាត្រា 1 ស្តីពីការដាក់ឯកសារ និងការប្រើព័ត៌មានដែលរដ្ឋមានរួច។","note":"២៣/០៧/២០២៦។ បទប្បញ្ញត្តិនេះចូលជាធរមាន។ គ្មានតួលេខអំពីលទ្ធផលសម្រាប់សហគ្រាស។","url":"https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/296_2026_nd-cp_23072026-signed.signed.pdf#page=1"},{"code":"P12","country":"សិង្ហបុរី","org":"ASEAN / ERIA / OECD","title":"SME Policy Index: ASEAN 2024 — Singapore, Dimension 2","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"ទំ. 401 (PDF 442) ស្តីពី BizFile, Singpass, Corppass, myTax Portal និងកម្មវិធីពន្ធ។","note":"២០២៤។ សេវាអនឡាញសម្រាប់សហគ្រាសធុនតូច និងមធ្យម។","url":"https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=442"},{"code":"P13","country":"សិង្ហបុរី","org":"Singapore Government / GoBusiness","title":"SFA licences moved to GoBusiness Dashboard","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"សេចក្តីជូនដំណឹងថ្ងៃទី 09/09/2026 ត្រង់ «SFA licences are no longer available…»។ សុំថ្មី បន្ត កែ ឬលុបអាជ្ញាបណ្ណ។","note":"១២/០៩/២០២៦។ សេវានេះសម្រាប់តែអាជ្ញាបណ្ណរបស់ SFA។","url":"https://licence1.business.gov.sg/licence1/announcement/showNews.action?announcementID=2609091001004041"},{"code":"P15","country":"កម្ពុជា","org":"World Bank","title":"World Bank Enterprise Survey in Cambodia 2026","date":"តាមឆ្នាំក្នុងឯកសារ","pages":"មើលផ្នែក «World Bank Enterprise Survey in Cambodia 2026» អំពីការប្រមូលទិន្នន័យ។","note":"២០២៦។ ការស្ទង់មតិកំពុងដំណើរការ។ តារាងនេះមិនប្រើលទ្ធផលដែលមិនទាន់ផ្សាយទេ។","url":"https://www.enterprisesurveys.org/en/world-bank-enterprise-survey-in-cambodia"},{"code":"A01","country":"វៀតណាម","org":"Vietnam Government Portal","title":"Gov’t issues preferential tax policies for private sector — Decree 20/2026/NĐ-CP","date":"19/01/2026","pages":"កថាខណ្ឌ 1–3; Article 7(3)","note":"SME ចុះបញ្ជីលើកដំបូង លើកលែងពន្ធលើប្រាក់ចំណូល 3 ឆ្នាំតាមលក្ខខណ្ឌ។","url":"https://en.baochinhphu.vn/govt-issues-preferential-tax-policies-for-private-sector-111260119163304377.htm"},{"code":"A02","country":"វៀតណាម","org":"Vietnam Government Portal","title":"Gov’t approves digital transformation program for SMEs 2026–2030","date":"17/03/2026","pages":"កថាខណ្ឌស្តីពីគោលបំណង support packages និង training","note":"ជំនួយវាយតម្លៃសមត្ថភាព ឌីជីថល ពិគ្រោះ និងបណ្តុះបណ្តាល។ ផែនការ។","url":"https://en.baochinhphu.vn/govt-approves-digital-transformation-program-for-smes-111260317091511441.htm"},{"code":"A03","country":"សិង្ហបុរី","org":"Enterprise Singapore","title":"Enterprise Financing Scheme – SME Working Capital Loan","date":"01/09/2026–31/03/2027","pages":"About this financing scheme; Loan details; Eligibility","note":"ការចែករំលែកហានិភ័យ 70% ក្នុងកាលកំណត់; មិនលើកលែងការសងប្រាក់។","url":"https://www.enterprisesg.gov.sg/financial-support/enterprise-financing-scheme---sme-working-capital"},{"code":"A04","country":"សិង្ហបុរី","org":"Enterprise Singapore","title":"EDGE Grant","date":"ចាប់ពី 30/09/2026","pages":"About this programme; Search for Activities; FAQ","note":"ជំនួយជាច្រើនផ្នែករួមគ្នា។ EDG, MRA, PSG បិទពាក្យថ្មី 29/09/2026។","url":"https://www.enterprisesg.gov.sg/financial-support/edge-grant"},{"code":"A05","country":"សិង្ហបុរី","org":"Enterprise Singapore","title":"EDGE Grant: Large-scale Automation","date":"2026","pages":"About this activity; Eligibility; Supportable costs","note":"គាំទ្រដល់ 50% ចំណាយដែលមានសិទ្ធិសម្រាប់ SME; បច្ចេកវិទ្យាទំនើប។","url":"https://www.enterprisesg.gov.sg/financial-support/edge-grant/automation-and-digitalisation/large-scale-automation"},{"code":"A06","country":"សិង្ហបុរី","org":"Enterprise Singapore","title":"EDGE Grant: ISO 22000 Food Safety Management Systems","date":"2026","pages":"About this activity; Supportable costs; Eligibility","note":"គាំទ្រការទទួលវិញ្ញាបនបត្រ និងធ្វើតេស្តស្តង់ដារសុវត្ថិភាពម្ហូបអាហារ។","url":"https://www.enterprisesg.gov.sg/financial-support/edge-grant/standards/sector-specific/food-safety-management-systems"},{"code":"A07","country":"ម៉ាឡេស៊ី","org":"SME Corp. Malaysia","title":"Glocal Linkages SME Programme (GLOSMEP)","date":"ពិនិត្យ 31/12/2026","pages":"កថាខណ្ឌ 1–3: market access and supply chain","note":"ការផ្គូផ្គងអ្នកទិញ និងអ្នកផ្គត់ផ្គង់។ មិនប្រើទិន្នន័យរួម MSME។","url":"https://smecorp.gov.my/index.php/en/programmes1/2015-12-21-10-06-32/market-access-and-supply-chain"},{"code":"A08","country":"ថៃ","org":"Thailand Board of Investment","title":"Measure for Industrial Upgrades towards Smart and Sustainable Industry","date":"ពិនិត្យ 31/12/2026","pages":"Overview; conditions; incentives","note":"វិធានការវិនិយោគដែល SME អាចស្នើបានបើគម្រោងមានសិទ្ធិ; មិនមែន SME ទាំងអស់។","url":"https://www.boi.go.th/index.php?language=en\u0026page=smart_sustainable"},{"code":"A09","country":"សិង្ហបុរី","org":"Singapore SkillsFuture / SWDA","title":"FAQ — SkillsFuture Enterprise Credit (Enhanced)","date":"ចាប់ពី 01/12/2026","pages":"FAQ: What programmes can SFEC (Enhanced) be used for?","note":"ជំនួយចំណាយបណ្តុះបណ្តាលសម្រាប់និយោជកមានសិទ្ធិ។","url":"https://www.tpgateway.gov.sg/faq/skillsfuture-enterprise-credit-enhanced"},{"code":"A10","country":"សិង្ហបុរី","org":"Enterprise Singapore","title":"EDGE Grant: Sustainable Product / Service Development","date":"2026","pages":"About this activity; support level and eligibility","note":"គាំទ្រគម្រោងផលិតផលបៃតងដល់ 70% ចំណាយមានសិទ្ធិសម្រាប់ SME។","url":"https://www.enterprisesg.gov.sg/financial-support/edge-grant/sustainability/sustainable-product-service-development"},{"code":"A11","country":"កម្ពុជា","org":"រាជរដ្ឋាភិបាល / MEF","title":"New Functions Enabled for Companies/Enterprises Not Tax-Registered or Not Business-Registered","date":"2023; ពិនិត្យ 31/12/2026","pages":"កថាខណ្ឌ 1–3: one application and NSSF","note":"ការចុះបញ្ជីជាមួយ MoC, GDT, MLVT និង NSSF (ករណីពាក់ព័ន្ធ)។","url":"https://registrationservices.gov.kh/%E1%9E%80%E1%9E%B6%E1%9E%8F%E1%9E%96%E1%9F%92%E1%9E%9C%E1%9E%80%E1%9E%B7%E1%9E%85%E1%9F%92%E1%9E%85%E1%9E%92%E1%9E%BB%E1%9E%9A%E1%9E%87%E1%9E%93%E1%9E%93%E1%9F%85%E1%9E%96%E1%9F%81%E1%9E%9B%E1%9E%8A-3/"}],"guideNotes":[{"topic":"វិសាលភាព","detail":"សហគ្រាសធុនតូច និងធុនមធ្យមប៉ុណ្ណោះ។ មិនប្រើតួលេខមីក្រូ ឬតួលេខសរុប MSME។ ឯកសារគោលនយោបាយដែលអនុវត្តទូលំទូលាយត្រូវប្រើតែសម្រាប់វិធានការដែល SME អាចទទួលបាន។"},{"topic":"និយមន័យ","detail":"WB ចាត់តូច 5–19 នាក់ និងមធ្យម 20–99 នាក់។ តាមប្រទេស ឬច្បាប់កម្ពុជា និយមន័យខុសគ្នា។ ត្រូវប្រើនិយមន័យក្នុងលិខិតបទដ្ឋាននីមួយៗ ដើម្បីពិនិត្យសិទ្ធិ; កុំយកនិយមន័យ WB មកសម្រេចសិទ្ធិពន្ធ។ [O15, K02]"},{"topic":"មូលដ្ឋានសិក្សា","detail":"24 បញ្ហា។ ជួរឈរ D–K បង្ហាញបញ្ហា ភស្តុតាង វិធានការ លក្ខខណ្ឌ ស្ថាប័ន និងប្រភពកម្ពុជា។ L–P ប្រៀបធៀបអាស៊ាន; Q សូចនាករស្នើសម្រាប់សិក្សា។"},{"topic":"ទិន្នន័យគោល","detail":"តួលេខបែងចែកតូច/មធ្យមពី WB Enterprise Surveys និង ADB/ERIA។ ស្ទង់មតិ WB 2026 នៅកម្ពុជាកំពុងប្រមូលទិន្នន័យតាមគេហទំព័រ [P15]; មិនប្រើលេខ 2026 ដែលមិនទាន់មានប្រភព។"},{"topic":"ឯកសារយោង","detail":"កូដឯកសារ តំណផ្លូវការ (ចុចបាន) ផ្នែក/ទំព័រ និងអត្ថន័យ។ ប្រភពដែលបង្ហាញក្នុងក្រឡាអត្ថបទ [កូដ] ស្វែងរកក្នុងផ្ទាំងនេះ ឬទិន្នន័យគោល។"},{"topic":"ប្រភេទភស្តុតាង","detail":"ស្ទង់មតិ = បញ្ហាដែលបានវាស់; យុទ្ធសាស្ត្រ = បញ្ហា/ផែនការដែលរដ្ឋបានកំណត់; គោលបំណងច្បាប់/កម្មវិធី = បញ្ហាដែលវិធានការចង់ដោះស្រាយ មិនមែនភស្តុតាងប្រេកង់។"},{"topic":"សិទ្ធិ និងរយៈពេល","detail":"ត្រូវពិនិត្យវិស័យ លក្ខខណ្ឌ កាលកំណត់ និងអាជ្ញាធរមុនប្រើអនុគ្រោះ។ សុពលភាពឯកសារមិនមានន័យថាគ្រប់រយៈពេលអនុគ្រោះនៅមានសុពលភាព។ [K01–K08]"},{"topic":"វិស័យអាទិភាព 124","detail":"កសិកម្ម/កសិឧស្សាហកម្ម; ផលិត និងកែច្នៃម្ហូបអាហារ; ផលិតទំនិញប្រើប្រាស់ក្នុងស្រុក កែច្នៃកាកសំណល់ និងទំនិញទេសចរណ៍; ផលិតគ្រឿងបង្គុំ ឬផលិតផលផ្គត់ផ្គង់កម្មន្តសាល; ស្រាវជ្រាវ និងសេវា IT នវានុវត្តន៍; តំបន់ប្រមូលផ្តុំ SME និងអ្នកអភិវឌ្ឍ។ [K04]"},{"topic":"វិស័យអាទិភាព 272/810","detail":"លក់ដុំ លក់រាយ និងជួសជុល; សេវាស្នាក់នៅ និងម្ហូបអាហារ; សិប្បកម្ម; សហគមន៍កសិកម្ម។ ចុះបញ្ជីពន្ធដោយស្ម័គ្រចិត្តតាមលក្ខខណ្ឌប្រកាស 810។ [K23]"},{"topic":"ប្រៀបធៀបអាស៊ាន","detail":"វិធានការដែលអាចសិក្សា មិនស្មើនឹងការបញ្ជាក់ថាបញ្ហាត្រូវបានដោះស្រាយទាំងស្រុង។ តួលេខមានឆ្នាំខុសគ្នា មិនបញ្ជាក់មូលហេតុ ឬផលពីគោលនយោបាយ។"},{"topic":"ការបន្តប្រមូលទិន្នន័យ","detail":"សូចនាករ Q ជាសំណើសម្រាប់តាមដាន មិនមែនលទ្ធផល។ ប្រមូលទិន្នន័យមុន/ក្រោយទទួលអនុគ្រោះតាមប្រភេទ ទំហំ វិស័យ ខេត្ត និងអាជ្ញាបណ្ណ; ទុកចន្លោះបើមិនមានទិន្នន័យ។"},{"topic":"ការធ្វើបច្ចុប្បន្នភាព","detail":"ពិនិត្យទំព័រផ្លូវការមុនអនុវត្ត។ បន្ថែមប្រភព និងទិន្នន័យ SME ផ្សេងទៀតនៅពេលបានបោះពុម្ព។ ពណ៌លឿងលើវិធានការ ឆ្នាំ 2026 និងកាលកំណត់ត្រូវយកចិត្តទុកដាក់។"}]};
+        const kh24Issues = KH24_BUNDLE.kh24 || [];
+        const adbEriaMetrics = KH24_BUNDLE.adbEria || [];
+        const guideNotesData = KH24_BUNDLE.guideNotes || [];
+
+        (function mergeSheet24Refs() {
+            const flagByCountry = {
+                'ម៉ាឡេស៊ី':'🇲🇾','វៀតណាម':'🇻🇳','ឥណ្ឌូណេស៊ី':'🇮🇩','ហ្វីលីពីន':'🇵🇭',
+                'ឡាវ':'🇱🇦','សិង្ហបុរី':'🇸🇬','ថៃ':'🇹🇭','ប្រ៊ុយណេ':'🇧🇳','កម្ពុជា':'🇰🇭',
+                'កម្ពុជា (គោលប្រៀបធៀប)':'🇰🇭','អាស៊ាន':'🌏'
+            };
+            (KH24_BUNDLE.sheetRefs || []).forEach(r => {
+                if (refsMap[r.code]) return;
+                const typeCode = r.code.startsWith('K') ? 'K'
+                    : (r.code.startsWith('O') ? 'O'
+                    : (r.code.startsWith('A') ? 'A26'
+                    : (r.code.startsWith('W') ? 'W' : 'P')));
+                const entry = {
+                    code: r.code,
+                    type: typeCode,
+                    country: r.country || '',
+                    flag: flagByCountry[r.country] || '📄',
+                    isCambodia: (r.country || '').includes('កម្ពុជា'),
+                    org: r.org || '',
+                    title: r.title || '',
+                    url: r.url || '',
+                    pages: r.pages || '',
+                    note: (r.date ? r.date + ' • ' : '') + (r.note || '')
+                };
+                refsData.push(entry);
+                refsMap[r.code] = entry;
+            });
+        })();
+
         function firstWbPageNum(wbPageStr) {
             const kh = '០១២៣៤៥៦៧៨៩';
             const ascii = String(wbPageStr || '').replace(/[០-៩]/g, ch => String(kh.indexOf(ch)));
@@ -2147,10 +2259,68 @@
             { code:'AS-A07', stage:'after', stageLabel:'៣. ក្រោយចុះបញ្ជី', country:'កម្ពុជា (គោលប្រៀបធៀប)', isCambodia:true, survey:'ពេលលើបទប្បញ្ញត្តិ 5.5%/8.7% • ជួបពន្ធ 54.3%/76.0% • ក្រៅផ្លូវការ 67.8%/59.2% • រកទុន 0.0%/0.0% [W07]', policy:'ប្រកាសពន្ធ/សន្តិសុខសង្គមអនឡាញ និងសេវាហិរញ្ញវត្ថុ SME [P14, PDF 316–317]', caveat:'គ្មានតួលេខបន្តអាជ្ញាបណ្ណ ឬការផុតសិទ្ធិលើកទឹកចិត្តទេ។', action:'នៅខែទី 3, 6 និង 12 សួរពីពេលអនុវត្តច្បាប់ ពន្ធ ការបន្តអាជ្ញាបណ្ណ និងការលើកទឹកចិត្ត។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Cambodia-2023.pdf#page=12', policyUrl:'https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=316' }
         ];
 
-        // ================= 4. PROGRESSIVE TREE STATE (SINGLE-PATH AUTO-COLLAPSE) =================
-        let selectedStage = null;   // 'before' | 'during' | 'after'
-        let selectedIssue = null;   // 'B01' .. 'A06'
-        let selectedBranch = null;  // 1 | 2 | 3 | 4
+        // ================= 4. PROGRESSIVE TREE STATE (DUAL MODE: 16 LIFECYCLE / 24 CAMBODIA-2026) =================
+        let flowMode = 'lifecycle16'; // 'lifecycle16' | 'kh24'
+        let selectedStage = null;     // 'before' | 'during' | 'after'
+        let selectedIssue = null;     // 'B01'..'A06' or 'KH-B01'..'KH-A15'
+        let selectedBranch = null;    // 1 | 2 | 3 | 4
+
+        function getActiveDataset() {
+            return flowMode === 'kh24' ? kh24Issues : issuesData;
+        }
+
+        function updateRootAndStageMeta() {
+            const is24 = flowMode === 'kh24';
+            document.getElementById('btnMode16')?.classList.toggle('active', !is24);
+            document.getElementById('btnMode24')?.classList.toggle('active', is24);
+
+            const rPill = document.getElementById('rootPill');
+            const rTitle = document.getElementById('rootTitle');
+            const rDesc = document.getElementById('rootDesc');
+            const rStats = document.getElementById('rootStats');
+
+            if (is24) {
+                if (rPill) rPill.textContent = 'មូលដ្ឋានសិក្សា ២៤ បញ្ហា • គិតត្រឹម ៣១ ធ្នូ ២០២៦';
+                if (rTitle) rTitle.textContent = 'បញ្ហា SME កម្ពុជា៖ វិធានការរដ្ឋ និងបទពិសោធន៍អាស៊ាន ២០២៦';
+                if (rDesc) rDesc.textContent = 'ភ្ជាប់ផ្ទាល់រវាង អនក្រ. ១២៤, ៥០, ២៧២, ៨៤, យុទ្ធសាស្ត្រ MSME ២០២៦–២០៣០ និងគោលនយោបាយអាស៊ានឆ្នាំ ២០២៦ (វៀតណាម 20/2026, សិង្ហបុរី EDGE 2026...)។';
+                if (rStats) rStats.innerHTML = `<div class="root-stat-chip"><strong>៤</strong><span>មុនចុះបញ្ជី</span></div><div class="root-stat-chip"><strong>៥</strong><span>អំឡុងពេល</span></div><div class="root-stat-chip"><strong>១៥</strong><span>ក្រោយចុះបញ្ជី</span></div>`;
+                document.getElementById('stCnt_before').textContent = '៤ បញ្ហា (KH-B01–B04)';
+                document.getElementById('stHint_before').textContent = 'និយមន័យ SME, ព័ត៌មាន/ថ្លៃសេវា, ការភ័យខ្លាចបំណុលពន្ធចាស់ និងថ្លៃចុះបញ្ជីដំបូង (ប្រកាស 009, អនក្រ. 84 & 272/810)។';
+                document.getElementById('stKpi_before').textContent = '🇰🇭 ប្រកាស 009 • អនក្រ. 272/810 • WB 73.4%/83.7%';
+                document.getElementById('stCnt_during').textContent = '៥ បញ្ហា (KH-D01–D05)';
+                document.getElementById('stHint_during').textContent = 'Single Portal + NSSF, អាជ្ញាបណ្ណ MISTI អនឡាញ (02/09/2026), ហានិភ័យ, ជំនាញឌីជីថល ADB/ERIA និងការស្នើអនុគ្រោះពន្ធ 124/159។';
+                document.getElementById('stKpi_during').textContent = '🇰🇭 ADB 81%/93% ត្រូវការជំនាញឌីជីថល • WB 30.3/31.6 ថ្ងៃ';
+                document.getElementById('stCnt_after').textContent = '១៥ បញ្ហា (KH-A01–A15)';
+                document.getElementById('stHint_after').textContent = 'គ្របដណ្តប់ទាំងរដ្ឋបាល-ពន្ធ និង អនក្រ. 124/50/272, CGCC, SME Bank CSS, SDF, ស្តង់ដារ ISC (14/09/2026), នាំចេញ, Cluster និង M&E។';
+                document.getElementById('stKpi_after').textContent = '🇰🇭 អនក្រ. 124/50/272 • CGCC/SDF/ISC • EDGE 2026';
+            } else {
+                if (rPill) rPill.textContent = 'អ.ស.ត.ម. • គិតត្រឹម ៣១ ធ្នូ ២០២៦';
+                if (rTitle) rTitle.textContent = 'បញ្ហាទាំងអស់នៃការចុះបញ្ជី និងអាជ្ញាបណ្ណ SME';
+                if (rDesc) rDesc.textContent = 'ប្រមូលផ្តុំបញ្ហាស្នូលទាំង ១៦ តាមវដ្តជីវិតសហគ្រាស ភ្ជាប់ជាមួយដំណោះស្រាយ គំរូអាស៊ាន ទិន្នន័យធនាគារពិភពលោក និងគំរូអន្តរជាតិ។';
+                if (rStats) rStats.innerHTML = `<div class="root-stat-chip"><strong>៥</strong><span>មុនចុះបញ្ជី</span></div><div class="root-stat-chip"><strong>៥</strong><span>អំឡុងពេល</span></div><div class="root-stat-chip"><strong>៦</strong><span>ក្រោយចុះបញ្ជី</span></div>`;
+                document.getElementById('stCnt_before').textContent = '៥ បញ្ហា (B01–B05)';
+                document.getElementById('stHint_before').textContent = 'ការយល់ដឹងអំពីនីតិវិធី ថ្លៃសេវា ការរៀបចំឯកសារ អត្ថប្រយោជន៍ និងការត្រៀមទីតាំង/គណនេយ្យ។';
+                document.getElementById('stKpi_before').textContent = '🇰🇭 ចុះបញ្ជីពីដំបូង៖ 73.4% / 83.7%';
+                document.getElementById('stCnt_during').textContent = '៥ បញ្ហា (D01–D05)';
+                document.getElementById('stHint_during').textContent = 'ការដាក់ឯកសារស្ទួន អាជ្ញាបណ្ណបន្ថែម ការប្រើប្រព័ន្ធអនឡាញ ភាពច្បាស់លាស់នៃថ្លៃ/ពេលរង់ចាំ និងការលើកទឹកចិត្ត។';
+                document.getElementById('stKpi_during').textContent = '🇰🇭 រង់ចាំអាជ្ញាបណ្ណ៖ 30.3 / 31.6 ថ្ងៃ (យូរជាងគេ)';
+                document.getElementById('stCnt_after').textContent = '៦ បញ្ហា (A01–A06)';
+                document.getElementById('stHint_after').textContent = 'គណនេយ្យ/ពន្ធ ការប្រកួតក្រៅផ្លូវការ ទុនបង្វិល ការលក់ ការបន្តអាជ្ញាបណ្ណ និងការផុតកំណត់លើកទឹកចិត្ត។';
+                document.getElementById('stKpi_after').textContent = '🇰🇭 ប្រកួតក្រៅផ្លូវការ៖ 67.8% / 59.2%';
+            }
+        }
+
+        function switchFlowMode(mode) {
+            if (isFlowRunning) pauseFlow();
+            flowMode = (mode === 'kh24') ? 'kh24' : 'lifecycle16';
+            seqIdx = -1;
+            selectedStage = null;
+            selectedIssue = null;
+            selectedBranch = null;
+            updateRootAndStageMeta();
+            renderTreeState(false);
+            zoomCanvas('fit');
+        }
 
         function resetTree(event) {
             if (event) event.stopPropagation();
@@ -2206,37 +2376,94 @@
             const col4 = document.getElementById('colLevel4');
             const col5 = document.getElementById('colLevel5');
 
-            // Render Level 3 (Problems in selected stage)
+            // Render Level 3 (Problems in selected stage — 1 col for <=6, 2-col compact grid for 15 issues!)
+            const ds = getActiveDataset();
             if (!selectedStage) {
                 col3.classList.add('col-hidden');
+                col3.classList.remove('grid-2col');
                 col3.innerHTML = '';
             } else {
-                const stageIssues = issuesData.filter(i => i.stageKey === selectedStage);
+                const stageIssues = ds.filter(i => i.stageKey === selectedStage);
                 const sColor = stageMeta[selectedStage].color;
+                const isGrid2 = stageIssues.length > 6;
                 col3.classList.remove('col-hidden');
+                col3.classList.toggle('grid-2col', isGrid2);
                 col3.innerHTML = `
                     <div class="tree-col-header">កម្រិតទី ៣ • បញ្ហាក្នុងដំណាក់កាល (${stageIssues.length} ប្រអប់)</div>
-                    ${stageIssues.map(item => `
+                    ${stageIssues.map(item => {
+                        const subTxt = flowMode === 'kh24' ? (item.lawProgram || '') : (item.solution || '');
+                        const shortSub = subTxt.length > (isGrid2 ? 44 : 72) ? subTxt.substring(0, isGrid2 ? 44 : 72) + '…' : subTxt;
+                        return `
                         <div class="problem-box ${selectedIssue === item.code ? 'active' : (selectedIssue ? 'dimmed' : '')}"
                              id="node_issue_${item.code}"
                              onclick="selectIssue('${item.code}', event)">
                             <div class="problem-top">
                                 <span class="problem-code" style="background:${sColor};">${item.code}</span>
-                                <span style="font-size:0.54rem; font-weight:700; color:var(--text-muted);">${selectedIssue === item.code ? 'កំពុងបើក ▸' : 'ចុចមើល ៤ មែក ▸'}</span>
+                                <span style="font-size:0.52rem; font-weight:700; color:var(--text-muted);">${selectedIssue === item.code ? 'កំពុងបើក ▸' : (flowMode === 'kh24' ? item.aseanCountry + ' ▸' : 'ចុចមើល ៤ មែក ▸')}</span>
                             </div>
                             <div class="problem-title">${item.problem}</div>
-                            <div class="problem-sub">✔ ${item.solution.length > 72 ? item.solution.substring(0, 72) + '…' : item.solution}</div>
+                            <div class="problem-sub">${flowMode === 'kh24' ? '⚖️ ' : '✔ '}${shortSub}</div>
                             <div class="expand-dot">▸</div>
-                        </div>
-                    `).join('')}
+                        </div>`;
+                    }).join('')}
                 `;
             }
 
-            // Render Level 4 (4 Unified Analysis Branches for selected problem)
-            const issueObj = issuesData.find(i => i.code === selectedIssue);
+            // Render Level 4 (4 Analysis Branches for selected problem)
+            const issueObj = ds.find(i => i.code === selectedIssue);
             if (!issueObj) {
                 col4.classList.add('col-hidden');
                 col4.innerHTML = '';
+            } else if (flowMode === 'kh24') {
+                col4.classList.remove('col-hidden');
+                const instTags = (issueObj.institutions || []).map(n => `<span class="inst-tag">🏛️ ${n}</span>`).join('');
+                const khProbCode = issueObj.khProbRef?.code || 'យោងកម្ពុជា';
+                const khMeasCode = issueObj.khMeasRef?.code || 'ច្បាប់កម្ពុជា';
+                const asCodes = Array.from(new Set([issueObj.aseanProbRef?.code, issueObj.aseanMeasRef?.code].filter(Boolean)));
+                col4.innerHTML = `
+                    <div class="tree-col-header">កម្រិតទី ៤ • វិភាគលម្អិត ${issueObj.code} (កម្ពុជា vs ${issueObj.aseanCountry})</div>
+
+                    <div class="detail-box branch-1 ${selectedBranch === 1 ? 'active' : ''}" id="node_branch_1" onclick="selectBranch(1, event)">
+                        <div class="detail-head">
+                            <span class="detail-badge">១. ភស្តុតាង &amp; លិខិតបទដ្ឋានកម្ពុជា</span>
+                            <span class="link-hint-pill">📄 ${khProbCode} ▸</span>
+                        </div>
+                        <div class="detail-text"><strong>📊 ទិន្នន័យ/ភស្តុតាង៖</strong> ${issueObj.evidence}</div>
+                        <div class="detail-sub-block"><strong>⚖️ អនុក្រឹត្យ/ប្រកាស/កម្មវិធី៖</strong> ${issueObj.lawProgram}</div>
+                        <div class="expand-dot">▸</div>
+                    </div>
+
+                    <div class="detail-box branch-2 ${selectedBranch === 2 ? 'active' : ''}" id="node_branch_2" onclick="selectBranch(2, event)">
+                        <div class="detail-head">
+                            <span class="detail-badge">២. វិធានការ លក្ខខណ្ឌ &amp; ស្ថាប័នកម្ពុជា</span>
+                            <span class="link-hint-pill">🔗 ${khMeasCode} ▸</span>
+                        </div>
+                        <div class="detail-text"><strong>🎯 វិធានការ &amp; អនុគ្រោះ៖</strong> ${issueObj.measure}</div>
+                        <div class="cond-alert"><strong>⚠️ លក្ខខណ្ឌ &amp; ស្ថានភាព៖</strong> ${issueObj.condition}</div>
+                        <div class="inst-tags">${instTags}</div>
+                        <div class="expand-dot">▸</div>
+                    </div>
+
+                    <div class="detail-box branch-3 ${selectedBranch === 3 ? 'active' : ''}" id="node_branch_3" onclick="selectBranch(3, event)">
+                        <div class="detail-head">
+                            <span class="detail-badge">៣. បទពិសោធន៍អាស៊ាន ២០២៦ (${issueObj.aseanCountry})</span>
+                            <span class="link-hint-pill">🌏 ${asCodes.join(', ')} ▸</span>
+                        </div>
+                        <div class="detail-text"><strong>បញ្ហាស្រដៀងគ្នា៖</strong> ${issueObj.aseanProblem}</div>
+                        <div class="detail-sub-block"><strong>🏛️ វិធានការប្រទេស${issueObj.aseanCountry}៖</strong> ${issueObj.aseanMeasure}</div>
+                        <div class="expand-dot">▸</div>
+                    </div>
+
+                    <div class="detail-box branch-4 ${selectedBranch === 4 ? 'active' : ''}" id="node_branch_4" onclick="selectBranch(4, event)">
+                        <div class="detail-head">
+                            <span class="detail-badge">៤. សូចនាករតាមដាន (M&amp;E) &amp; វិធីសាស្ត្រ</span>
+                            <span class="link-hint-pill">📊 ជួរ Q ▸</span>
+                        </div>
+                        <div class="detail-text"><strong>📈 សូចនាករស្នើតាមដាន៖</strong> ${issueObj.kpi}</div>
+                        <div class="detail-sub-block">ប្រមូលទិន្នន័យមុន/ក្រោយអនុគ្រោះតាមទំហំ វិស័យ ខេត្ត និងអាជ្ញាបណ្ណ (ចុចដើម្បីមើលកំណត់ចំណាំវិធីសាស្ត្រ)។</div>
+                        <div class="expand-dot">▸</div>
+                    </div>
+                `;
             } else {
                 col4.classList.remove('col-hidden');
                 const instTags = issueObj.institutions.map(n => `<span class="inst-tag">🏛️ ${n}</span>`).join('');
@@ -2296,6 +2523,80 @@
             if (!issueObj || !selectedBranch) {
                 col5.classList.add('col-hidden');
                 col5.innerHTML = '';
+            } else if (flowMode === 'kh24') {
+                col5.classList.remove('col-hidden');
+                const buildRefCard = (refObj, idx, roleLabel, extraCls) => {
+                    if (!refObj || (!refObj.url && !refObj.code)) return '';
+                    const baseCode = (refObj.code || '').split('-')[0];
+                    const reg = refsMap[refObj.code] || refsMap[baseCode] || null;
+                    const url = refObj.url || (reg ? reg.url : '');
+                    const title = reg ? reg.title : refObj.label;
+                    const org = reg ? reg.org : roleLabel;
+                    const country = reg ? `${reg.flag || ''} ${reg.country}` : roleLabel;
+                    const pages = reg ? reg.pages : refObj.label;
+                    const isWbOrAdb = /^(W\d|O-D|O01|O02)/.test(refObj.code || '');
+                    return `
+                        <div class="source-box ${extraCls || (isWbOrAdb ? 'is-wb' : '')}" id="node_source_${idx}">
+                            <div class="source-top">
+                                <span class="source-code-badge">${refObj.code} • ${country}</span>
+                                <span style="font-size:0.53rem; font-weight:700; color:var(--text-muted);">${org}</span>
+                            </div>
+                            <div class="source-title">${title}</div>
+                            <div class="source-meta"><strong>📍 ${roleLabel}៖</strong> ${pages}${reg && reg.note ? '<br>' + reg.note : ''}</div>
+                            <div class="source-actions">
+                                ${url ? `<a class="ext-link-btn" href="${url}" target="_blank" rel="noopener noreferrer">🔗 បើកឯកសារផ្លូវការ ↗</a>` : ''}
+                                ${reg && reg.altUrl ? `<a class="ext-link-btn secondary" href="${reg.altUrl}" target="_blank" rel="noopener noreferrer">📄 ${reg.altLabel || 'តំណជំនួស'} ↗</a>` : ''}
+                                ${isWbOrAdb ? `<button class="ext-link-btn secondary" onclick="openModal('modalAseanData', 'M02')">📊 មើលក្រាប WB &amp; ADB/ERIA</button>` : ''}
+                            </div>
+                        </div>
+                    `;
+                };
+
+                if (selectedBranch === 1) {
+                    const cards = [buildRefCard(issueObj.khProbRef, 0, 'យោងភស្តុតាង/បញ្ហា (កម្ពុជា)', 'is-info')];
+                    if (issueObj.khMeasRef && issueObj.khMeasRef.url !== issueObj.khProbRef?.url) {
+                        cards.push(buildRefCard(issueObj.khMeasRef, 1, 'លិខិតបទដ្ឋានពាក់ព័ន្ធ (កម្ពុជា)', ''));
+                    }
+                    col5.innerHTML = `<div class="tree-col-header">កម្រិតទី ៥ • ឯកសារភស្តុតាង &amp; ច្បាប់កម្ពុជា</div>${cards.join('')}`;
+                } else if (selectedBranch === 2) {
+                    const inlineMatches = Array.from(new Set(
+                        (`${issueObj.measure} ${issueObj.condition}`).match(/\b[KOAP]\d{2}\b/g) || []
+                    )).filter(c => c !== issueObj.khMeasRef?.code);
+                    const cards = [buildRefCard(issueObj.khMeasRef, 0, 'យោងវិធានការផ្លូវការ (កម្ពុជា)', '')];
+                    inlineMatches.slice(0, 3).forEach((c, i) => {
+                        const reg = refsMap[c];
+                        if (reg) cards.push(buildRefCard({ code: c, label: reg.pages, url: reg.url }, i + 1, 'ឯកសារយោងបន្ថែម', ''));
+                    });
+                    col5.innerHTML = `<div class="tree-col-header">កម្រិតទី ៥ • តំណអនុក្រឹត្យ ប្រកាស និងកម្មវិធីកម្ពុជា</div>${cards.join('')}`;
+                } else if (selectedBranch === 3) {
+                    const cards = [buildRefCard(issueObj.aseanProbRef, 0, `យោងបញ្ហា (${issueObj.aseanCountry})`, '')];
+                    if (issueObj.aseanMeasRef && (issueObj.aseanMeasRef.url !== issueObj.aseanProbRef?.url || issueObj.aseanMeasRef.code !== issueObj.aseanProbRef?.code)) {
+                        cards.push(buildRefCard(issueObj.aseanMeasRef, 1, `យោងវិធានការ (${issueObj.aseanCountry})`, 'is-wb'));
+                    }
+                    const inlineAs = Array.from(new Set((`${issueObj.aseanProblem} ${issueObj.aseanMeasure}`).match(/\b[APWO]\d{2}\b/g) || []))
+                        .filter(c => c !== issueObj.aseanProbRef?.code && c !== issueObj.aseanMeasRef?.code);
+                    inlineAs.slice(0, 2).forEach((c, i) => {
+                        const reg = refsMap[c];
+                        if (reg) cards.push(buildRefCard({ code: c, label: reg.pages, url: reg.url }, i + 2, 'ប្រភពអាស៊ានបន្ថែម', ''));
+                    });
+                    col5.innerHTML = `<div class="tree-col-header">កម្រិតទី ៥ • ប្រភពបទពិសោធន៍អាស៊ាន ២០២៦ (${issueObj.aseanCountry})</div>${cards.join('')}`;
+                } else {
+                    col5.innerHTML = `
+                        <div class="tree-col-header">កម្រិតទី ៥ • សូចនាករតាមដាន &amp; វិធីសាស្ត្រ</div>
+                        <div class="source-box is-info" id="node_source_0">
+                            <div class="source-top">
+                                <span class="source-code-badge" style="background:#7c3aed;">📊 សូចនាករស្នើតាមដាន (ជួរ Q)</span>
+                                <span style="font-size:0.55rem; font-weight:700; color:var(--text-muted);">${issueObj.code}</span>
+                            </div>
+                            <div class="source-title">${issueObj.kpi}</div>
+                            <div class="source-meta"><strong>⚠️ ចំណាំវិធីសាស្ត្រ៖</strong> សូចនាករ Q ជាសំណើសម្រាប់តាមដាន មិនមែនលទ្ធផលសម្រេចទេ។ ត្រូវប្រមូលទិន្នន័យមុន/ក្រោយអនុគ្រោះ តាមទំហំ (តូច/មធ្យម) វិស័យ ខេត្ត និងប្រភេទអាជ្ញាបណ្ណ។</div>
+                            <div class="source-actions">
+                                <button class="ext-link-btn" style="background:#7c3aed;" onclick="openModal('modalGuide')">📘 មើលរបៀបប្រើ &amp; វិធីសាស្ត្រ (១២ ចំណុច)</button>
+                                <button class="ext-link-btn secondary" onclick="openModal('modalRefs')">📚 បើកឯកសារយោង (${refsData.length})</button>
+                            </div>
+                        </div>
+                    `;
+                }
             } else {
                 col5.classList.remove('col-hidden');
                 if (selectedBranch === 1) {
@@ -2387,7 +2688,8 @@
         function renderBreadcrumbs() {
             const bar = document.getElementById('breadcrumbBar');
             const parts = [];
-            parts.push(`<button class="crumb-btn" onclick="resetTree(event)">🏠 បញ្ហាទាំងអស់ (១៦)</button>`);
+            const rootLbl = flowMode === 'kh24' ? '🏠 ២៤ បញ្ហាកម្ពុជា vs អាស៊ាន ២០២៦' : '🏠 បញ្ហាទាំងអស់ (១៦)';
+            parts.push(`<button class="crumb-btn" onclick="resetTree(event)">${rootLbl}</button>`);
             if (selectedStage) {
                 parts.push(`<span>›</span>`);
                 parts.push(`<button class="crumb-btn" onclick="selectedIssue=null; selectedBranch=null; renderTreeState(true,'colLevel3');">${stageMeta[selectedStage].label}</button>`);
@@ -2397,7 +2699,9 @@
                 parts.push(`<button class="crumb-btn" onclick="selectedBranch=null; renderTreeState(true,'colLevel4');">${selectedIssue}</button>`);
             }
             if (selectedBranch) {
-                const bNames = { 1:'១. ដំណោះស្រាយកម្ពុជា', 2:'២. គំរូអាស៊ាន', 3:'៣. ទិន្នន័យ WB', 4:'៤. អន្តរជាតិ និងស្ថាប័ន' };
+                const bNames = flowMode === 'kh24'
+                    ? { 1:'១. ភស្តុតាង & ច្បាប់កម្ពុជា', 2:'២. វិធានការ & លក្ខខណ្ឌ', 3:'៣. បទពិសោធន៍អាស៊ាន ២០២៦', 4:'៤. សូចនាករ M&E' }
+                    : { 1:'១. ដំណោះស្រាយកម្ពុជា', 2:'២. គំរូអាស៊ាន', 3:'៣. ទិន្នន័យ WB', 4:'៤. អន្តរជាតិ និងស្ថាប័ន' };
                 parts.push(`<span>›</span>`);
                 parts.push(`<span class="crumb-current">${bNames[selectedBranch]}</span>`);
             }
@@ -2408,18 +2712,19 @@
             const icon = document.getElementById('autoSeqBannerIcon');
             const title = document.getElementById('autoSeqBannerTitle');
             const desc = document.getElementById('autoSeqBannerDesc');
-            const issueObj = issuesData.find(i => i.code === selectedIssue);
+            const ds = getActiveDataset();
+            const issueObj = ds.find(i => i.code === selectedIssue);
             if (issueObj) {
                 icon.innerText = issueObj.stageKey === 'before' ? '1️⃣' : issueObj.stageKey === 'during' ? '2️⃣' : '3️⃣';
                 title.innerText = `${issueObj.code} (${stageMeta[issueObj.stageKey].short})៖ ${issueObj.problem}`;
-                desc.innerText = `ដំណោះស្រាយ៖ ${issueObj.solution}`;
+                desc.innerText = flowMode === 'kh24' ? `វិធានការកម្ពុជា៖ ${issueObj.measure}` : `ដំណោះស្រាយ៖ ${issueObj.solution}`;
             } else if (selectedStage) {
                 icon.innerText = selectedStage === 'before' ? '1️⃣' : selectedStage === 'during' ? '2️⃣' : '3️⃣';
                 title.innerText = stageMeta[selectedStage].label;
                 desc.innerText = 'ចុចលើប្រអប់បញ្ហាណាមួយនៅកម្រិតទី ៣ ដើម្បីពង្រីក ៤ មែកវិភាគលម្អិត';
             } else {
                 icon.innerText = '🧭';
-                title.innerText = 'លំហូរបញ្ហា SME ទាំង ១៦ (ចុចដើម្បីពង្រីកមែក)';
+                title.innerText = flowMode === 'kh24' ? 'លំហូរ ២៤ បញ្ហា SME កម្ពុជា vs អាស៊ាន ២០២៦' : 'លំហូរបញ្ហា SME ទាំង ១៦ (ចុចដើម្បីពង្រីកមែក)';
                 desc.innerText = 'ចុចលើដំណាក់កាល ➔ ជ្រើសបញ្ហា ➔ មើល ៤ ប្រអប់វិភាគ ➔ ចុចបើកតំណប្រភពឯកសារ';
             }
         }
@@ -2515,10 +2820,18 @@
             if (selectedStage) {
                 const stEl = document.getElementById('node_stage_' + selectedStage);
                 const sColor = stageMeta[selectedStage].color;
-                issuesData.filter(i => i.stageKey === selectedStage).forEach(item => {
-                    const pEl = document.getElementById('node_issue_' + item.code);
-                    drawCurve(svg, stEl, pEl, sColor, selectedIssue === item.code);
-                });
+                const stageList = getActiveDataset().filter(i => i.stageKey === selectedStage);
+                const isGrid2 = stageList.length > 6;
+                if (isGrid2 && selectedIssue) {
+                    const pEl = document.getElementById('node_issue_' + selectedIssue);
+                    drawCurve(svg, stEl, pEl, sColor, true);
+                } else {
+                    stageList.forEach((item, idx) => {
+                        if (isGrid2 && idx % 2 === 1) return; // keep 2-col grid neat before click
+                        const pEl = document.getElementById('node_issue_' + item.code);
+                        drawCurve(svg, stEl, pEl, sColor, selectedIssue === item.code);
+                    });
+                }
             }
 
             // Level 3 -> Level 4
@@ -2560,6 +2873,7 @@
 
         function startFlow() {
             if (isFlowRunning) return;
+            const ds = getActiveDataset();
             const resuming = isFlowPaused;
             isFlowRunning = true;
             isFlowPaused = false;
@@ -2567,7 +2881,7 @@
             document.getElementById('autoSeqBanner').classList.add('pinned');
 
             if (!resuming) {
-                if (seqIdx < 0 || seqIdx >= issuesData.length - 1) seqIdx = 0;
+                if (seqIdx < 0 || seqIdx >= ds.length - 1) seqIdx = 0;
                 showSequenceItem(seqIdx);
             } else {
                 nextSequenceStep(true);
@@ -2598,16 +2912,18 @@
         }
 
         function nextSequenceStep(isAuto = false) {
-            seqIdx = (seqIdx + 1) % issuesData.length;
+            const ds = getActiveDataset();
+            seqIdx = (seqIdx + 1) % ds.length;
             showSequenceItem(seqIdx);
         }
 
         function showSequenceItem(idx) {
-            const item = issuesData[idx];
+            const ds = getActiveDataset();
+            const item = ds[idx];
             if (!item) return;
             selectedStage = item.stageKey;
             selectedIssue = item.code;
-            selectedBranch = 2; // Highlight ASEAN example + Source link by default during autoplay
+            selectedBranch = flowMode === 'kh24' ? 3 : 2;
             renderTreeState(true, 'colLevel4');
         }
 
@@ -2650,6 +2966,7 @@
                 if (param && indicatorMeta[param]) activeIndicator = param;
                 renderIndicatorPills();
                 renderAseanChart();
+                renderAdbEriaPanel();
                 renderDataCountryFilters();
                 renderSmeDataTable();
             } else if (modalId === 'modalCases') {
@@ -2659,9 +2976,72 @@
             } else if (modalId === 'modalRefs') {
                 renderRefTypeFilters();
                 renderRefsTable();
+            } else if (modalId === 'modalGuide') {
+                renderGuideModal();
             }
             const m = document.getElementById(modalId);
             if (m) m.classList.add('open');
+        }
+
+        function renderAdbEriaPanel() {
+            const el = document.getElementById('adbEriaPanel');
+            if (!el || !adbEriaMetrics.length) return;
+            const rows = adbEriaMetrics.map(m => {
+                const sNum = parseFloat(String(m.small).replace(/[^\d.]/g, '')) || 0;
+                const mNum = parseFloat(String(m.medium).replace(/[^\d.]/g, '')) || 0;
+                const maxV = m.unit === '%' ? 100 : Math.max(60, sNum, mNum);
+                const sW = Math.min(100, (sNum / maxV) * 100);
+                const mW = Math.min(100, (mNum / maxV) * 100);
+                const isKh = m.country.includes('កម្ពុជា');
+                const url = m.source?.url || '';
+                return `
+                    <div class="bar-country-row ${isKh ? 'is-cambodia' : ''}" style="grid-template-columns: 270px 1fr 145px;">
+                        <div>
+                            <div class="bar-country-name">${m.code} • ${isKh ? '🇰🇭' : '🌏'} ${m.country} (${m.period})</div>
+                            <div class="bar-country-period" style="color:var(--text-body);font-size:0.55rem;">${m.indicator}</div>
+                            <div class="bar-country-period">${m.note}</div>
+                        </div>
+                        <div class="bar-tracks">
+                            <div class="bar-track" title="ធុនតូច: ${m.small}"><div class="bar-fill-small" style="width:${sW}%"></div></div>
+                            <div class="bar-track" title="ធុនមធ្យម: ${m.medium}"><div class="bar-fill-medium" style="width:${mW}%"></div></div>
+                        </div>
+                        <div class="bar-vals">
+                            <div>តូច៖ ${m.small}${m.unit === 'នាទី/ថ្ងៃ' ? ' នាទី' : ''}</div>
+                            <div>មធ្យម៖ ${m.medium}${m.unit === 'នាទី/ថ្ងៃ' ? ' នាទី' : ''}</div>
+                            ${url ? `<a href="${url}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-size:0.52rem;text-decoration:none;">${m.source?.code || 'PDF'} ↗</a>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            el.innerHTML = `
+                <div class="chart-title-row">
+                    <div>
+                        <div style="font-size:0.72rem; font-weight:800; color:var(--text-title);">💻 ទិន្នន័យឌីជីថល និងបណ្តុះបណ្តាល SME — ADB 2024 &amp; ERIA 2023 (O-D01–O-D05)</div>
+                        <div style="font-size:0.56rem; color:var(--text-muted); margin-top:2px;">ប្រភព៖ ADB Brief No. 370 (Nov 2025, ស្ទង់មតិកម្ពុជា 2024) និង ERIA The Digital Divide Amongst MSMEs in ASEAN (2023)</div>
+                    </div>
+                </div>
+                <div class="bar-rows">${rows}</div>
+            `;
+        }
+
+        function renderGuideModal() {
+            const el = document.getElementById('guideModalBody');
+            if (!el) return;
+            el.innerHTML = `
+                <div class="data-table-wrap">
+                    <table class="clean-table">
+                        <thead><tr><th style="width:22%;">ចំណុចសំខាន់</th><th>ការពន្យល់ និងការប្រុងប្រយ័ត្នវិធីសាស្ត្រ</th></tr></thead>
+                        <tbody>
+                            ${guideNotesData.map(g => `
+                                <tr class="${/សិទ្ធិ|បច្ចុប្បន្នភាព|វិស័យអាទិភាព/.test(g.topic) ? 'row-cambodia' : ''}">
+                                    <td style="font-weight:800; color:var(--text-title); white-space:nowrap;">${g.topic}</td>
+                                    <td>${g.detail}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
         }
 
         function closeAllModals() {
@@ -2770,12 +3150,16 @@
         }
 
         function renderRefTypeFilters() {
+            const cntKO = refsData.filter(r => r.type === 'K' || r.type === 'O').length;
+            const cntAP = refsData.filter(r => r.type === 'P' || r.type === 'A26').length;
+            const cntW  = refsData.filter(r => r.type === 'W').length;
+            const cntEX = refsData.filter(r => r.type === 'AS' || r.type === 'X' || r.type === 'WB').length;
             const types = [
                 { id:'ALL', label:`ទាំងអស់ (${refsData.length})` },
-                { id:'W', label:'📊 WB Surveys (៧)' },
-                { id:'P', label:'📄 អាស៊ាន ២០២៥–២៦ (១៥)' },
-                { id:'AS', label:'🌏 គំរូអាស៊ាន Excel (២០)' },
-                { id:'XWB', label:'🌐 អន្តរជាតិ & WB01 (១៤)' }
+                { id:'KO',  label:`🇰🇭 ច្បាប់ & យុទ្ធសាស្ត្រកម្ពុជា (${cntKO})` },
+                { id:'AP',  label:`🌏 អាស៊ាន ២០២៥–២៦ (${cntAP})` },
+                { id:'W',   label:`📊 WB Surveys (${cntW})` },
+                { id:'EX',  label:`🌐 គំរូ Excel AS/X/WB01 (${cntEX})` }
             ];
             document.getElementById('refTypeFilters').innerHTML = types.map(t => `<button class="filter-pill ${t.id === activeRefType ? 'active' : ''}" onclick="activeRefType='${t.id}'; renderRefTypeFilters(); renderRefsTable();">${t.label}</button>`).join('');
         }
@@ -2783,11 +3167,10 @@
         function renderRefsTable() {
             const q = (document.getElementById('refSearchInput').value || '').trim().toLowerCase();
             const list = refsData.filter(r => {
-                if (activeRefType === 'XWB') {
-                    if (r.type !== 'X' && r.type !== 'WB') return false;
-                } else if (activeRefType !== 'ALL' && r.type !== activeRefType) {
-                    return false;
-                }
+                if (activeRefType === 'KO' && r.type !== 'K' && r.type !== 'O') return false;
+                if (activeRefType === 'AP' && r.type !== 'P' && r.type !== 'A26') return false;
+                if (activeRefType === 'W'  && r.type !== 'W') return false;
+                if (activeRefType === 'EX' && r.type !== 'AS' && r.type !== 'X' && r.type !== 'WB') return false;
                 if (!q) return true;
                 return `${r.code} ${r.country} ${r.org} ${r.title} ${r.pages} ${r.note}`.toLowerCase().includes(q);
             });
@@ -2832,10 +3215,10 @@
             setTimeout(() => window.print(), 150);
         }
 
-        const MIN_SCALE = 0.4;
+        const MIN_SCALE = 0.35;
         const MAX_SCALE = 2.0;
-        const ART_W = 2560;
-        const ART_H = 1380;
+        const ART_W = 2820;
+        const ART_H = 1400;
 
         let scale = 1;
         let panX = 0;
@@ -3010,6 +3393,11 @@
             }).observe(viewport);
         }
         window.addEventListener('DOMContentLoaded', () => {
+            const refBtn = document.getElementById('btnTopRefs');
+            if (refBtn) refBtn.textContent = `📚 ប្រភព (${refsData.length})`;
+            const m3Title = document.querySelector('#modalRefs .modal-head h2');
+            if (m3Title) m3Title.textContent = `📚 ឯកសារយោង និងប្រភពទិន្នន័យផ្លូវការរួមទាំង ${refsData.length} (K, O, W, P, A, WB01, AS, X)`;
+            updateRootAndStageMeta();
             updateFlowButtonsUI('stopped');
             renderTreeState(false);
             zoomCanvas('fit');
