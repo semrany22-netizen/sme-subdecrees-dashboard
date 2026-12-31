@@ -1,0 +1,2503 @@
+<!DOCTYPE html>
+<html lang="km" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>លំហូរវិភាគបញ្ហាការចុះបញ្ជី និងអាជ្ញាបណ្ណ SME — អាស៊ាន ៧ ប្រទេស</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Moul&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-canvas: #f8fafc;
+            --bg-grid-dot: #cbd5e1;
+            --bg-card: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --text-title: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --stage-before: #1e40af;
+            --stage-before-bg: rgba(235, 243, 253, 0.92);
+            --stage-before-border: #93c5fd;
+            --stage-during: #70297a;
+            --stage-during-bg: rgba(245, 238, 252, 0.92);
+            --stage-during-border: #d8b4fe;
+            --stage-after: #15803d;
+            --stage-after-bg: rgba(236, 253, 245, 0.92);
+            --stage-after-border: #86efac;
+            --amber: #d97706;
+            --amber-bg: rgba(255, 247, 237, 0.94);
+            --amber-border: #fdba74;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 8px 22px rgba(15, 23, 42, 0.09);
+            --shadow-lg: 0 16px 38px rgba(15, 23, 42, 0.16);
+        }
+
+        [data-theme="dark"] {
+            --bg-canvas: #090e1a;
+            --bg-grid-dot: #1e293b;
+            --bg-card: #131c2e;
+            --bg-subtle: #1e293b;
+            --text-title: #f8fafc;
+            --text-body: #cbd5e1;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-dark: #60a5fa;
+            --stage-before-bg: rgba(23, 37, 84, 0.65);
+            --stage-before-border: #2563eb;
+            --stage-during-bg: rgba(59, 7, 100, 0.55);
+            --stage-during-border: #9333ea;
+            --stage-after-bg: rgba(6, 78, 59, 0.52);
+            --stage-after-border: #22c55e;
+            --amber-bg: rgba(67, 20, 7, 0.72);
+            --amber-border: #ea580c;
+            --border-color: #1e293b;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.65);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 20px;
+        }
+
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            background-color: var(--bg-canvas);
+            background-image: radial-gradient(var(--bg-grid-dot) 1px, transparent 1px);
+            background-size: 26px 26px;
+            color: var(--text-body);
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* ================= FLOATING HEADER + BREADCRUMB ================= */
+        .diagram-canva-title {
+            position: fixed;
+            top: 12px;
+            left: 16px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 7px 18px;
+            box-shadow: var(--shadow-md);
+            max-width: calc(100vw - 740px);
+        }
+
+        [data-theme="dark"] .diagram-canva-title {
+            background: rgba(19, 28, 46, 0.88);
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .diagram-canva-title h1 {
+            font-family: 'Moul', 'Kantumruy Pro', serif;
+            font-size: clamp(0.66rem, 0.92vw, 0.85rem);
+            color: var(--text-title);
+            font-weight: 400;
+            line-height: 1.5;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .breadcrumb-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 2px;
+            font-size: 0.58rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .crumb-btn {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 1px 6px;
+            border-radius: 6px;
+            transition: background 0.18s ease;
+        }
+
+        .crumb-btn:hover {
+            background: rgba(37, 99, 235, 0.12);
+        }
+
+        .crumb-current {
+            color: var(--text-title);
+            font-weight: 700;
+            padding: 1px 6px;
+        }
+
+        /* ================= TOP FLOATING BAR ================= */
+        .top-float-bar {
+            position: fixed;
+            top: 12px;
+            right: 16px;
+            z-index: 1050;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
+            padding: 5px 10px;
+            border-radius: 9999px;
+            box-shadow: var(--shadow-md);
+            flex-wrap: nowrap;
+        }
+
+        [data-theme="dark"] .top-float-bar {
+            background: rgba(19, 28, 46, 0.94);
+        }
+
+        @media (max-width: 1460px) {
+            .diagram-canva-title {
+                max-width: calc(100vw - 32px);
+            }
+            .top-float-bar {
+                top: 76px;
+            }
+        }
+
+        .top-bar-divider {
+            width: 1px;
+            height: 18px;
+            background: var(--border-color);
+            margin: 0 2px;
+        }
+
+        .float-btn {
+            background: transparent;
+            border: none;
+            outline: none;
+            font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+            font-size: 0.66rem;
+            font-weight: 600;
+            color: var(--text-body);
+            padding: 5px 9px;
+            border-radius: 9999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .float-btn:hover {
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--primary);
+        }
+
+        .float-btn.zoom-readout {
+            min-width: 44px;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            color: var(--text-title);
+        }
+
+        .float-btn.accent {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(37, 99, 235, 0.25);
+        }
+
+        .float-btn.accent:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .float-btn.primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .float-btn.primary:hover {
+            background: var(--primary-dark);
+            color: #ffffff;
+        }
+
+        /* ================= BOTTOM AUTO-SEQUENCE BANNER ================= */
+        .auto-seq-banner {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translate(-50%, calc(100% + 4px));
+            opacity: 0.2;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(14px);
+            color: #ffffff;
+            padding: 9px 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+
+        .auto-seq-banner::before {
+            content: '';
+            position: absolute;
+            top: -36px;
+            left: -24px;
+            right: -24px;
+            height: 42px;
+            background: transparent;
+        }
+
+        .auto-seq-banner:hover,
+        .auto-seq-banner.pinned {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+
+        .auto-seq-btn {
+            background: #ffffff;
+            color: #0f172a;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 9999px;
+            font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .auto-seq-btn:hover {
+            transform: scale(1.04);
+        }
+
+        .auto-seq-btn.success { background: #16a34a; color: #ffffff; }
+        .auto-seq-btn.warn { background: #f59e0b; color: #ffffff; }
+        .auto-seq-btn.danger { background: #dc2626; color: #ffffff; }
+
+        /* ================= VIEWPORT & PROGRESSIVE TREE CANVAS ================= */
+        .viewport {
+            width: 100vw;
+            height: 100vh;
+            overflow: auto;
+            position: relative;
+            cursor: grab;
+        }
+
+        .viewport.is-panning {
+            cursor: grabbing !important;
+        }
+
+        .canvas-outer-shell {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .canvas-scaler-wrapper {
+            position: relative;
+            transform-origin: 0 0;
+            width: 2420px;
+            height: 1120px;
+        }
+
+        .canvas-container {
+            width: 2420px;
+            height: 1120px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 20px 60px;
+        }
+
+        /* ================= SVG CONNECTORS LAYER ================= */
+        svg.connections {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 2420px;
+            height: 1120px;
+            pointer-events: none;
+            z-index: 10;
+            overflow: visible;
+        }
+
+        .tree-link {
+            fill: none;
+            stroke-width: 2.6;
+            stroke-linecap: round;
+            opacity: 0.42;
+            transition: opacity 0.28s ease, stroke-width 0.28s ease, filter 0.28s ease;
+        }
+
+        .tree-link.active {
+            opacity: 1 !important;
+            stroke-width: 4 !important;
+            filter: drop-shadow(0 0 7px rgba(37, 99, 235, 0.55));
+        }
+
+        .tree-link.dashed {
+            stroke-dasharray: 6 5;
+        }
+
+        .flow-particle {
+            pointer-events: none;
+            filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.8));
+        }
+
+        /* ================= 5-LEVEL HORIZONTAL TREE COLUMNS ================= */
+        .tree-board {
+            position: relative;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 88px;
+            width: 100%;
+            min-height: 980px;
+        }
+
+        .tree-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 16px;
+            flex-shrink: 0;
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+
+        .tree-col.col-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(-14px);
+            visibility: hidden;
+        }
+
+        .tree-col-header {
+            font-size: 0.58rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: var(--text-muted);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 9999px;
+            padding: 3px 12px;
+            align-self: flex-start;
+            margin-bottom: 2px;
+        }
+
+        .col-level-1 { width: 280px; }
+        .col-level-2 { width: 320px; gap: 28px; }
+        .col-level-3 { width: 390px; gap: 14px; }
+        .col-level-4 { width: 440px; gap: 14px; }
+        .col-level-5 { width: 420px; gap: 14px; }
+
+        /* ================= LEVEL 1: ROOT BOX ================= */
+        .root-box {
+            background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            border: 2px solid #60a5fa;
+            border-radius: 22px;
+            padding: 22px 20px;
+            box-shadow: 0 14px 34px rgba(30, 58, 138, 0.28);
+            cursor: pointer;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .root-box:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 18px 40px rgba(37, 99, 235, 0.38);
+        }
+
+        .root-pill {
+            display: inline-block;
+            font-size: 0.55rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 2px 10px;
+            border-radius: 9999px;
+            margin-bottom: 10px;
+        }
+
+        .root-title {
+            font-family: 'Moul', 'Kantumruy Pro', serif;
+            font-size: 0.92rem;
+            font-weight: 400;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .root-desc {
+            font-size: 0.62rem;
+            color: rgba(241, 245, 249, 0.88);
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+
+        .root-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            text-align: center;
+        }
+
+        .root-stat-chip {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 6px 4px;
+        }
+
+        .root-stat-chip strong {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.86rem;
+            color: #93c5fd;
+        }
+
+        .root-stat-chip span {
+            font-size: 0.52rem;
+            color: #e2e8f0;
+        }
+
+        /* ================= LEVEL 2: STAGE BOXES ================= */
+        .stage-box {
+            position: relative;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 18px;
+            padding: 16px 18px;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: all 0.24s ease;
+        }
+
+        .stage-box.stage-before { border-left: 6px solid var(--stage-before); }
+        .stage-box.stage-during { border-left: 6px solid var(--stage-during); }
+        .stage-box.stage-after  { border-left: 6px solid var(--stage-after); }
+
+        .stage-box:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stage-box.active.stage-before {
+            background: var(--stage-before-bg);
+            border-color: var(--stage-before);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22), var(--shadow-md);
+        }
+
+        .stage-box.active.stage-during {
+            background: var(--stage-during-bg);
+            border-color: var(--stage-during);
+            box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.22), var(--shadow-md);
+        }
+
+        .stage-box.active.stage-after {
+            background: var(--stage-after-bg);
+            border-color: var(--stage-after);
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22), var(--shadow-md);
+        }
+
+        .stage-box.dimmed {
+            opacity: 0.52;
+        }
+
+        .stage-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .stage-num {
+            font-size: 0.58rem;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 9999px;
+            color: #ffffff;
+        }
+
+        .stage-before .stage-num { background: var(--stage-before); }
+        .stage-during .stage-num { background: var(--stage-during); }
+        .stage-after  .stage-num { background: var(--stage-after); }
+
+        .stage-count {
+            font-size: 0.58rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .stage-title {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--text-title);
+            line-height: 1.4;
+            margin-bottom: 5px;
+        }
+
+        .stage-hint {
+            font-size: 0.58rem;
+            line-height: 1.48;
+            color: var(--text-body);
+        }
+
+        .stage-kpi-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 8px;
+            font-size: 0.55rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 9999px;
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-border);
+            color: #9a3412;
+        }
+
+        [data-theme="dark"] .stage-kpi-chip {
+            color: #fed7aa;
+        }
+
+        .expand-dot {
+            position: absolute;
+            right: -13px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-size: 0.65rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+        }
+
+        .stage-box.active .expand-dot,
+        .problem-box.active .expand-dot,
+        .detail-box.active .expand-dot {
+            background: var(--primary);
+            color: #ffffff;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* ================= LEVEL 3: PROBLEM BOXES ================= */
+        .problem-box {
+            position: relative;
+            background: var(--bg-card);
+            border: 1.8px solid var(--border-color);
+            border-radius: 15px;
+            padding: 13px 20px 13px 16px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: all 0.22s ease;
+            animation: slideInNode 0.26s ease both;
+        }
+
+        .problem-box:hover {
+            border-color: var(--primary);
+            transform: translateX(4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .problem-box.active {
+            border-color: var(--primary);
+            border-width: 2px;
+            background: var(--stage-before-bg);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22), var(--shadow-md);
+        }
+
+        .problem-box.dimmed {
+            opacity: 0.5;
+        }
+
+        .problem-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .problem-code {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 9999px;
+            color: #ffffff;
+            background: var(--primary);
+        }
+
+        .problem-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-title);
+            line-height: 1.48;
+        }
+
+        .problem-sub {
+            font-size: 0.56rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            line-height: 1.42;
+        }
+
+        /* ================= LEVEL 4: 4 DETAIL BRANCH BOXES ================= */
+        .detail-box {
+            position: relative;
+            background: var(--bg-card);
+            border: 1.8px solid var(--border-color);
+            border-radius: 16px;
+            padding: 13px 22px 13px 16px;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: all 0.22s ease;
+            animation: slideInNode 0.28s ease both;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .detail-box.branch-1 { border-left: 5px solid #16a34a; }
+        .detail-box.branch-2 { border-left: 5px solid #2563eb; }
+        .detail-box.branch-3 { border-left: 5px solid #d97706; }
+        .detail-box.branch-4 { border-left: 5px solid #7c3aed; }
+
+        .detail-box:hover {
+            transform: translateX(4px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .detail-box.active {
+            border-color: var(--primary);
+            border-width: 2px;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22), var(--shadow-lg);
+        }
+
+        .detail-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .detail-badge {
+            font-size: 0.62rem;
+            font-weight: 800;
+            color: var(--text-title);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .link-hint-pill {
+            font-size: 0.52rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--primary);
+            border: 1px solid rgba(37, 99, 235, 0.26);
+            white-space: nowrap;
+        }
+
+        .detail-text {
+            font-size: 0.61rem;
+            line-height: 1.54;
+            color: var(--text-body);
+        }
+
+        .detail-text strong {
+            color: var(--text-title);
+        }
+
+        .inst-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 6px;
+        }
+
+        .inst-tag {
+            font-size: 0.53rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 7px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-title);
+        }
+
+        /* ================= LEVEL 5: SOURCE / HYPERLINK BOXES ================= */
+        .source-box {
+            background: var(--bg-card);
+            border: 1.8px solid var(--primary);
+            border-radius: 15px;
+            padding: 10px 13px;
+            box-shadow: var(--shadow-md);
+            animation: slideInNode 0.26s ease both;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .source-box.is-wb {
+            border-color: #d97706;
+            background: var(--amber-bg);
+        }
+
+        .source-box.is-info {
+            border-color: #16a34a;
+            background: var(--stage-after-bg);
+        }
+
+        .source-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .source-code-badge {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 6px;
+            background: #0f172a;
+            color: #ffffff;
+        }
+
+        .source-title {
+            font-size: 0.64rem;
+            font-weight: 700;
+            color: var(--text-title);
+            line-height: 1.44;
+        }
+
+        .source-meta {
+            font-size: 0.56rem;
+            color: var(--text-body);
+            line-height: 1.48;
+        }
+
+        .source-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 3px;
+        }
+
+        .ext-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--primary);
+            text-decoration: none;
+            padding: 5px 11px;
+            border-radius: 9999px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .ext-link-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .ext-link-btn.secondary {
+            background: var(--bg-card);
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+        }
+
+        .ext-link-btn.secondary:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        @keyframes slideInNode {
+            from {
+                opacity: 0;
+                transform: translateX(-12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ================= FULL DATA MODALS (RETAINED FROM SHEETS 3, 4, 5) ================= */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-dialog {
+            width: min(1240px, 95vw);
+            max-height: 90vh;
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .modal-head {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .modal-head h2 {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: var(--text-title);
+        }
+
+        .modal-head p {
+            font-size: 0.58rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .drawer-close-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-body);
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .drawer-close-btn:hover {
+            background: #dc2626;
+            color: #ffffff;
+            border-color: #dc2626;
+        }
+
+        .modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-pill {
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-body);
+            font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-pill.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .search-input {
+            padding: 6px 12px;
+            border-radius: 9999px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-title);
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 0.63rem;
+            outline: none;
+            min-width: 240px;
+        }
+
+        .chart-panel {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px 16px;
+        }
+
+        .chart-title-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .chart-legend {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.58rem;
+            font-weight: 700;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+
+        .bar-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .bar-country-row {
+            display: grid;
+            grid-template-columns: 165px 1fr 125px;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 10px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+        }
+
+        .bar-country-row.is-cambodia {
+            border: 2px solid #d97706;
+            background: var(--amber-bg);
+        }
+
+        .bar-country-name { font-size: 0.64rem; font-weight: 700; color: var(--text-title); }
+        .bar-country-period { font-size: 0.51rem; color: var(--text-muted); }
+        .bar-tracks { display: flex; flex-direction: column; gap: 5px; }
+        .bar-track { height: 12px; background: var(--bg-subtle); border-radius: 9999px; overflow: hidden; }
+        .bar-fill-small { height: 100%; background: linear-gradient(90deg, #2563eb, #3b82f6); border-radius: 9999px; transition: width 0.35s ease; }
+        .bar-fill-medium { height: 100%; background: linear-gradient(90deg, #7c3aed, #a855f7); border-radius: 9999px; transition: width 0.35s ease; }
+        .bar-country-row.is-cambodia .bar-fill-small { background: linear-gradient(90deg, #d97706, #f59e0b); }
+        .bar-country-row.is-cambodia .bar-fill-medium { background: linear-gradient(90deg, #b91c1c, #ef4444); }
+        .bar-vals { text-align: right; font-family: 'Inter', 'Kantumruy Pro', sans-serif; font-size: 0.6rem; font-weight: 700; color: var(--text-title); line-height: 1.5; }
+
+        .data-table-wrap { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 12px; }
+        table.clean-table { width: 100%; border-collapse: collapse; font-size: 0.59rem; }
+        table.clean-table th { background: #1e293b; color: #ffffff; text-align: left; padding: 8px 10px; font-weight: 700; white-space: nowrap; }
+        table.clean-table td { padding: 7px 10px; border-top: 1px solid var(--border-color); color: var(--text-body); vertical-align: top; line-height: 1.48; }
+        table.clean-table tr:nth-child(even) td { background: var(--bg-subtle); }
+        table.clean-table tr.row-cambodia td { background: var(--amber-bg) !important; font-weight: 600; }
+
+        .case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; }
+        .case-card { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; }
+        .case-card.is-cambodia { border: 1.8px solid #d97706; background: var(--amber-bg); }
+        .case-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .case-code { font-family: 'Inter', sans-serif; font-size: 0.56rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: #1e293b; color: #ffffff; }
+        .case-text { font-size: 0.59rem; line-height: 1.5; color: var(--text-body); }
+        .case-text strong { color: var(--text-title); }
+
+        @page {
+            size: 2420px 1180px;
+            margin: 0;
+        }
+
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            html, body { width: 2420px !important; height: 1180px !important; overflow: hidden !important; background-image: none !important; }
+            .top-float-bar, .auto-seq-banner, .modal-backdrop, .flow-particle { display: none !important; }
+            .diagram-canva-title { position: fixed !important; top: 10px !important; left: 50% !important; transform: translateX(-50%) !important; max-width: 2280px !important; }
+            .viewport, .canvas-outer-shell { width: 2420px !important; height: 1180px !important; overflow: hidden !important; }
+            .canvas-scaler-wrapper { transform: translate(0px, 60px) scale(1) !important; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Header & Interactive Breadcrumb -->
+    <header class="diagram-canva-title">
+        <h1>លំហូរវិភាគបញ្ហាការចុះបញ្ជី និងការសុំអាជ្ញាបណ្ណសហគ្រាសធុនតូច និងមធ្យម</h1>
+        <nav class="breadcrumb-bar" id="breadcrumbBar" aria-label="ដានផ្លូវ"></nav>
+    </header>
+
+    <!-- Top Floating Controls Bar -->
+    <nav class="top-float-bar" id="topFloatBar" aria-label="ឧបករណ៍បញ្ជា">
+        <button class="float-btn" onclick="zoomStep(-0.15)" title="បង្រួម (Zoom Out)">➖</button>
+        <button class="float-btn zoom-readout" id="btnZoomLevel" onclick="zoomCanvas('fit')" title="សមនឹងអេក្រង់ (Fit)">100%</button>
+        <button class="float-btn" onclick="zoomStep(0.15)" title="ពង្រីក (Zoom In)">➕</button>
+        <button class="float-btn" onclick="zoomCanvas('fit')" title="សមនឹងអេក្រង់ (Fit View)">⤢ Fit</button>
+        <button class="float-btn" onclick="resetTree()" title="បង្រួមមកកម្រិតដំបូង (Reset)">↺ ដំបូង</button>
+        <span class="top-bar-divider"></span>
+        <button class="float-btn accent" onclick="openModal('modalAseanData', 'M02')" title="ក្រាបប្រៀបធៀប និងទិន្នន័យ SME ៧០ ជួរ">📊 ទិន្នន័យអាស៊ាន (៧០)</button>
+        <button class="float-btn accent" onclick="openModal('modalCases')" title="ការសិក្សាករណីអាស៊ាន ២១ ករណី">🌏 ករណីសិក្សា (២១)</button>
+        <button class="float-btn accent" onclick="openModal('modalRefs')" title="ឯកសារយោងផ្លូវការ ២២ ប្រភព">📚 ឯកសារយោង (២២)</button>
+        <span class="top-bar-divider"></span>
+        <button class="float-btn" id="btnThemeToggle" onclick="toggleTheme()" title="ប្តូរពណ៌ផ្ទៃ (Light / Dark Mode)">🌙</button>
+        <button class="float-btn" onclick="toggleFullScreen()" title="ពេញអេក្រង់ (Fullscreen)">⛶</button>
+        <button class="float-btn primary" onclick="exportStaticPdf()" title="បោះពុម្ព / រក្សាទុកជា PDF">🖨️ PDF</button>
+    </nav>
+
+    <!-- Bottom Auto-Sequence Controller -->
+    <div class="auto-seq-banner" id="autoSeqBanner">
+        <div style="font-size: 1.15rem;" id="autoSeqBannerIcon">🧭</div>
+        <div style="display: flex; flex-direction: column; gap: 2px; min-width: 340px; max-width: 540px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="font-weight: 800; font-size: 0.76rem;" id="autoSeqBannerTitle">លំហូរបញ្ហា SME ទាំង ១៦ (ចុចដើម្បីពង្រីកមែក)</span>
+                <span id="autoSeqStatusPill"
+                    style="font-size: 0.58rem; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.3);">
+                    <span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:#94a3b8; margin-right:5px;"></span>បានបញ្ឈប់ (Stopped)
+                </span>
+            </div>
+            <div style="font-size: 0.62rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="autoSeqBannerDesc">ចុចលើដំណាក់កាល ➔ ជ្រើសបញ្ហា ➔ មើល ៤ ប្រអប់វិភាគ ➔ ចុចបើកតំណប្រភពឯកសារ</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <button class="auto-seq-btn success" onclick="startFlow()" id="btnBottomStart">▶ Start</button>
+            <button class="auto-seq-btn warn" onclick="pauseFlow()" id="btnBottomPause">⏸ Pause</button>
+            <button class="auto-seq-btn danger" onclick="stopFlow()" id="btnBottomStop">⏹ Stop</button>
+            <button class="auto-seq-btn" style="background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.3);" onclick="nextSequenceStep(false)">⏭ Next</button>
+        </div>
+    </div>
+
+    <!-- Main Interactive Viewport -->
+    <main class="viewport" id="viewportMain">
+        <div class="canvas-outer-shell" id="canvasOuterShell">
+            <div class="canvas-scaler-wrapper" id="canvasScaler">
+                <div class="canvas-container" id="canvasContainer">
+
+                    <!-- Dynamic SVG Bézier Connectors -->
+                    <svg class="connections" id="svgCanvas"></svg>
+
+                    <!-- 5-Level Progressive Tree Flow -->
+                    <div class="tree-board" id="treeBoard">
+
+                        <!-- LEVEL 1: ROOT BOX (បញ្ហាទាំងអស់) -->
+                        <div class="tree-col col-level-1" id="colLevel1">
+                            <div class="tree-col-header">កម្រិតទី ១ • ចំណុចចាប់ផ្តើម</div>
+                            <div class="root-box" id="node_root" onclick="resetTree(event)" title="ចុចដើម្បីបង្រួមត្រឡប់មកដំបូង">
+                                <span class="root-pill">អ.ស.ត.ម. • គិតត្រឹម ៣១ ធ្នូ ២០២៦</span>
+                                <div class="root-title">បញ្ហាទាំងអស់នៃការចុះបញ្ជី និងអាជ្ញាបណ្ណ SME</div>
+                                <div class="root-desc">ប្រមូលផ្តុំបញ្ហាស្នូលទាំង ១៦ តាមវដ្តជីវិតសហគ្រាស ភ្ជាប់ជាមួយដំណោះស្រាយ គំរូអាស៊ាន ទិន្នន័យធនាគារពិភពលោក និងឯកសារយោងផ្លូវការ។</div>
+                                <div class="root-stats">
+                                    <div class="root-stat-chip"><strong>៥</strong><span>មុនចុះបញ្ជី</span></div>
+                                    <div class="root-stat-chip"><strong>៥</strong><span>អំឡុងពេល</span></div>
+                                    <div class="root-stat-chip"><strong>៦</strong><span>ក្រោយចុះបញ្ជី</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LEVEL 2: 3 STAGE BOXES -->
+                        <div class="tree-col col-level-2" id="colLevel2">
+                            <div class="tree-col-header">កម្រិតទី ២ • ដំណាក់កាលទាំង ៣ (ចុចជ្រើសរើស)</div>
+
+                            <div class="stage-box stage-before" id="node_stage_before" onclick="selectStage('before', event)">
+                                <div class="stage-head">
+                                    <span class="stage-num">ដំណាក់កាលទី ១</span>
+                                    <span class="stage-count">៥ បញ្ហា (B01–B05)</span>
+                                </div>
+                                <div class="stage-title">មុនពេលចុះបញ្ជី</div>
+                                <div class="stage-hint">ការយល់ដឹងអំពីនីតិវិធី ថ្លៃសេវា ការរៀបចំឯកសារ អត្ថប្រយោជន៍ និងការត្រៀមទីតាំង/គណនេយ្យ។</div>
+                                <div class="stage-kpi-chip">🇰🇭 ចុះបញ្ជីពីដំបូង៖ 73.4% / 83.7%</div>
+                                <div class="expand-dot">▸</div>
+                            </div>
+
+                            <div class="stage-box stage-during" id="node_stage_during" onclick="selectStage('during', event)">
+                                <div class="stage-head">
+                                    <span class="stage-num">ដំណាក់កាលទី ២</span>
+                                    <span class="stage-count">៥ បញ្ហា (D01–D05)</span>
+                                </div>
+                                <div class="stage-title">អំឡុងពេលចុះបញ្ជី និងសុំអាជ្ញាបណ្ណ</div>
+                                <div class="stage-hint">ការដាក់ឯកសារស្ទួន អាជ្ញាបណ្ណបន្ថែម ការប្រើប្រព័ន្ធអនឡាញ ភាពច្បាស់លាស់នៃថ្លៃ/ពេលរង់ចាំ និងការលើកទឹកចិត្ត។</div>
+                                <div class="stage-kpi-chip">🇰🇭 រង់ចាំអាជ្ញាបណ្ណ៖ 30.3 / 31.6 ថ្ងៃ (យូរជាងគេ)</div>
+                                <div class="expand-dot">▸</div>
+                            </div>
+
+                            <div class="stage-box stage-after" id="node_stage_after" onclick="selectStage('after', event)">
+                                <div class="stage-head">
+                                    <span class="stage-num">ដំណាក់កាលទី ៣</span>
+                                    <span class="stage-count">៦ បញ្ហា (A01–A06)</span>
+                                </div>
+                                <div class="stage-title">ក្រោយពេលចុះបញ្ជី ឬទទួលអាជ្ញាបណ្ណ</div>
+                                <div class="stage-hint">គណនេយ្យ/ពន្ធ ការប្រកួតក្រៅផ្លូវការ ទុនបង្វិល ការលក់ ការបន្តអាជ្ញាបណ្ណ និងការផុតកំណត់លើកទឹកចិត្ត។</div>
+                                <div class="stage-kpi-chip">🇰🇭 ប្រកួតក្រៅផ្លូវការ៖ 67.8% / 59.2%</div>
+                                <div class="expand-dot">▸</div>
+                            </div>
+                        </div>
+
+                        <!-- LEVEL 3: PROBLEMS IN SELECTED STAGE (1 BOX = 1 PROBLEM) -->
+                        <div class="tree-col col-level-3 col-hidden" id="colLevel3"></div>
+
+                        <!-- LEVEL 4: 4 ANALYSIS BRANCHES FOR SELECTED PROBLEM -->
+                        <div class="tree-col col-level-4 col-hidden" id="colLevel4"></div>
+
+                        <!-- LEVEL 5: LINKED OFFICIAL SOURCES / ACTIONS -->
+                        <div class="tree-col col-level-5 col-hidden" id="colLevel5"></div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal 1: ASEAN 7-Country Interactive Chart & 70-Row Dataset (Sheet 5) -->
+    <div class="modal-backdrop" id="modalAseanData" onclick="closeAllModals()">
+        <div class="modal-dialog" onclick="event.stopPropagation()">
+            <div class="modal-head">
+                <div>
+                    <h2>📊 ទិន្នន័យប្រៀបធៀបសហគ្រាសធុនតូច និងមធ្យម អាស៊ាន ៧ ប្រទេស (៧០ ជួរ)</h2>
+                    <p>ប្រភព៖ World Bank Enterprise Surveys (Small: 5–19 នាក់ / Medium: 20–99 នាក់) • ក្រឡាទទេ = n.a. • 0.0% = សូន្យ</p>
+                </div>
+                <button class="drawer-close-btn" onclick="closeAllModals()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="filter-bar" id="indicatorPills"></div>
+                <div class="chart-panel" id="aseanChartPanel"></div>
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                    <strong style="font-size:0.7rem; color:var(--text-title);">📋 តារាងទិន្នន័យដើមទាំង ៧០ ជួរ (ចុចតំណដើម្បីបើក PDF ត្រង់ទំព័រដើម)</strong>
+                    <div class="filter-bar" id="dataCountryFilters"></div>
+                </div>
+                <div class="data-table-wrap">
+                    <table class="clean-table">
+                        <thead>
+                            <tr>
+                                <th>កូដ</th>
+                                <th>ប្រទេស</th>
+                                <th>ពេលស្ទង់មតិ</th>
+                                <th>ដំណាក់កាល</th>
+                                <th>សូចនាករ</th>
+                                <th>ធុនតូច (5–19)</th>
+                                <th>ធុនមធ្យម (20–99)</th>
+                                <th>ប្រភព</th>
+                            </tr>
+                        </thead>
+                        <tbody id="smeDataTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: ASEAN 21 Case Studies (Sheet 4) -->
+    <div class="modal-backdrop" id="modalCases" onclick="closeAllModals()">
+        <div class="modal-dialog" onclick="event.stopPropagation()">
+            <div class="modal-head">
+                <div>
+                    <h2>🌏 ការសិក្សាករណីប្រទេសអាស៊ានទាំង ៧ តាមដំណាក់កាល (២១ ករណី)</h2>
+                    <p>តួលេខស្ទង់មតិធៀបនឹងវិធានការរដ្ឋ ដែនកំណត់នៃការបកស្រាយ និងអ្វីដែល អ.ស.ត.ម. អាចយកមកអនុវត្ត</p>
+                </div>
+                <button class="drawer-close-btn" onclick="closeAllModals()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+                    <div class="filter-bar" id="caseStageFilters"></div>
+                    <div class="filter-bar" id="caseCountryFilters"></div>
+                </div>
+                <div class="case-grid" id="casesGrid"></div>
+                <div style="font-size:0.58rem; color:var(--text-muted); padding:6px 10px; border-radius:10px; background:var(--bg-subtle); border:1px solid var(--border-color);">
+                    <strong>ចំណាំ៖</strong> តារាងនេះមាន ៧ ប្រទេស។ សម្រាប់ថៃ ប្រ៊ុយណេ និងប្រទេសផ្សេងទៀត មិនទាន់អាចផ្ទៀងផ្ទាត់តួលេខថ្មីដែលបែងចែកតាមទំហំសហគ្រាស និងមានលេខទំព័រយោងបានទេ។
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: 22 Official References (Sheet 3) -->
+    <div class="modal-backdrop" id="modalRefs" onclick="closeAllModals()">
+        <div class="modal-dialog" onclick="event.stopPropagation()">
+            <div class="modal-head">
+                <div>
+                    <h2>📚 ឯកសារយោង និងប្រភពទិន្នន័យផ្លូវការទាំង ២២ (W01–W07, P01–P15)</h2>
+                    <p>គ្រប់តួលេខ និងវិធានការគោលនយោបាយមានតំណភ្ជាប់ផ្ទាល់ទៅទំព័រ PDF ឬគេហទំព័រផ្លូវការ</p>
+                </div>
+                <button class="drawer-close-btn" onclick="closeAllModals()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+                    <div class="filter-bar" id="refTypeFilters"></div>
+                    <input type="text" class="search-input" id="refSearchInput" placeholder="🔍 ស្វែងរកតាមប្រទេស កូដ ឬឈ្មោះឯកសារ..." oninput="renderRefsTable()">
+                </div>
+                <div class="data-table-wrap">
+                    <table class="clean-table">
+                        <thead>
+                            <tr>
+                                <th>កូដ</th>
+                                <th>ប្រទេស</th>
+                                <th>ស្ថាប័ន</th>
+                                <th>ឈ្មោះឯកសារ ឬកម្មវិធី</th>
+                                <th>ទំព័រ ឬផ្នែកដែលត្រូវមើល</th>
+                                <th>ពេលស្ទង់មតិ / កំណត់សម្គាល់</th>
+                                <th>តំណដើម</th>
+                            </tr>
+                        </thead>
+                        <tbody id="refsTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================= 1. COMPLETE REFERENCE REGISTRY (22 OFFICIAL SOURCES) =================
+        const refsData = [
+            { code:'W01', type:'W', country:'ម៉ាឡេស៊ី', flag:'🇲🇾', org:'World Bank Group — Enterprise Surveys', title:'Malaysia 2024 Country Profile', url:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Malaysia-2024.pdf#page=12', pages:'ទំ. 3 (របៀប/ពេលស្ទង់មតិ) • ឧបសម្ព័ន្ធ ទំ. 12 (Small & Medium)', note:'មករា ២០២៤–មីនា ២០២៥។ ស្ទង់មតិសហគ្រាសដែលបានចុះបញ្ជី។' },
+            { code:'W02', type:'W', country:'វៀតណាម', flag:'🇻🇳', org:'World Bank Group — Enterprise Surveys', title:'Viet Nam 2023 Country Profile', url:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Viet-Nam-2023.pdf#page=12', pages:'ទំ. 3 (របៀប/ពេលស្ទង់មតិ) • ឧបសម្ព័ន្ធ ទំ. 12–13 (Small & Medium)', note:'មេសា–វិច្ឆិកា ២០២៣។ ស្ទង់មតិសហគ្រាសដែលបានចុះបញ្ជី។' },
+            { code:'W03', type:'W', country:'ឥណ្ឌូណេស៊ី', flag:'🇮🇩', org:'World Bank Group — Enterprise Surveys', title:'Indonesia 2023 Country Profile', url:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Indonesia-2023.pdf#page=12', pages:'ទំ. 3 (របៀប/ពេលស្ទង់មតិ) • ឧបសម្ព័ន្ធ ទំ. 12 (Small & Medium)', note:'ធ្នូ ២០២២–កញ្ញា ២០២៣។ ស្ទង់មតិសហគ្រាសដែលបានចុះបញ្ជី។' },
+            { code:'W04', type:'W', country:'ហ្វីលីពីន', flag:'🇵🇭', org:'World Bank Group — Enterprise Surveys', title:'Philippines 2023 Country Profile', url:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Philippines-2023.pdf#page=12', pages:'ទំ. 3 (របៀប/ពេលស្ទង់មតិ) • ឧបសម្ព័ន្ធ ទំ. 12 (Small & Medium)', note:'មេសា ២០២៣–កុម្ភៈ ២០២៤។ ស្ទង់មតិសហគ្រាសដែលបានចុះបញ្ជី។' },
+            { code:'W05', type:'W', country:'ឡាវ', flag:'🇱🇦', org:'World Bank Group — Enterprise Surveys', title:'Lao PDR 2024 Country Profile', url:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Lao-Pdr-2024.pdf#page=12', pages:'ទំ. 3 (របៀប/ពេលស្ទង់មតិ) • ឧបសម្ព័ន្ធ ទំ. 12 (Small & Medium)', note:'កក្កដា ២០២៤–កុម្ភៈ ២០២៥។ ស្ទង់មតិសហគ្រាសដែលបានចុះបញ្ជី។' },
+            { code:'W06', type:'W', country:'សិង្ហបុរី', flag:'🇸🇬', org:'World Bank Group — Enterprise Surveys', title:'Singapore 2023 Country Profile', url:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Singapore-2023.pdf#page=12', pages:'ទំ. 3 (របៀប/ពេលស្ទង់មតិ) • ឧបសម្ព័ន្ធ ទំ. 12 (Small & Medium)', note:'ឧសភា–តុលា ២០២៣។ ស្ទង់មតិសហគ្រាសដែលបានចុះបញ្ជី។' },
+            { code:'W07', type:'W', country:'កម្ពុជា (គោលប្រៀបធៀប)', flag:'🇰🇭', isCambodia:true, org:'World Bank Group — Enterprise Surveys', title:'Cambodia 2023 Country Profile', url:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Cambodia-2023.pdf#page=12', pages:'ទំ. 3 (របៀប/ពេលស្ទង់មតិ) • ឧបសម្ព័ន្ធ ទំ. 12 (Small & Medium)', note:'មេសា–តុលា ២០២៣។ ស្ទង់មតិសហគ្រាសដែលបានចុះបញ្ជី។' },
+            { code:'P01', type:'P', country:'ម៉ាឡេស៊ី', flag:'🇲🇾', org:'ASEAN / ERIA / OECD', title:'SME Policy Index: ASEAN 2024 — Malaysia, Dimension 2', url:'https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=379', pages:'ទំ. 338 (PDF 379) ស្តីពី MalaysiaBiz និង MyAssist', note:'២០២៤។ សេវាដែលសហគ្រាសអាចប្រើ (មិនបានវាស់លទ្ធផលសេវាទេ)។' },
+            { code:'P02', type:'P', country:'ម៉ាឡេស៊ី', flag:'🇲🇾', org:'OECD', title:'OECD Economic Surveys: Malaysia 2026 — Boosting productivity through openness, smarter regulation and digitalisation', url:'https://www.oecd.org/en/publications/oecd-economic-surveys-malaysia-2026_9ab6b826-en/full-report/boosting-productivity-through-openness-smarter-regulation-and-digitalisation_90193963.html', pages:'ផ្នែក 3.3 «Addressing domestic hurdles» ត្រង់ e-Lesen និង Government Service Efficiency Commitment Act 2025', note:'២៨/០៧/២០២៦។ វិធានការទូទៅដែល SME អាចប្រើបាន។' },
+            { code:'P03', type:'P', country:'ឥណ្ឌូណេស៊ី', flag:'🇮🇩', org:'Government / BKPM', title:'Government Regulation No. 28/2025 on Risk-Based Business Licensing', url:'https://jdih-storage.bkpm.go.id/jdih/jdih/2025PP28Eng-.pdf#page=50', pages:'PDF ទំ. 50–52 មាត្រា 130–134 និងទំ. 84 មាត្រា 220–221', note:'២០២៥។ លក្ខខណ្ឌសុំអាជ្ញាបណ្ណអាស្រ័យលើកម្រិតហានិភ័យនៃអាជីវកម្ម។' },
+            { code:'P04', type:'P', country:'ឥណ្ឌូណេស៊ី', flag:'🇮🇩', org:'BKPM', title:'Pemerintah Sesuaikan Sistem OSS dengan PP 28 Tahun 2025, Perkuat Kepastian dan Kemudahan Berusaha', url:'https://bkpm.go.id/index.php/id/info/siaran-pers/pemerintah-sesuaikan-sistem-oss-dengan-pp-28-tahun-2025-perkuat-kepastian-dan-kemudahan-berusaha', pages:'សេចក្តីប្រកាស 26/02/2026 កថាខណ្ឌ «Sejumlah penyesuaian…» និង «Kegiatan sosialisasi…»', note:'២៦/០២/២០២៦។ ការកែប្រព័ន្ធ OSS និងសេវាជួយអ្នកដាក់ពាក្យ។' },
+            { code:'P05', type:'P', country:'ហ្វីលីពីន', flag:'🇵🇭', org:'Republic of the Philippines / SEC', title:'Republic Act No. 11032, Ease of Doing Business and Efficient Government Service Delivery Act of 2018', url:'https://www.sec.gov.ph/wp-content/uploads/2020/01/ra_11032_2018.pdf#page=7', altUrl:'https://lawphil.net/statutes/repacts/ra2018/ra_11032_2018.html', altLabel:'ច្បាប់ដើម LawPhil (200 OK)', pages:'PDF ទំ. 7–8 មាត្រា 11(a), (b), (e), (f) ស្តីពីការសុំថ្មី និងបន្តអាជ្ញាបណ្ណ', note:'២០១៨។ ច្បាប់ស្តីពីសេវានៅកន្លែងតែមួយ (BOSS) និងពាក្យសុំរួម (UAF)។' },
+            { code:'P06', type:'P', country:'ហ្វីលីពីន', flag:'🇵🇭', org:'DILG / Philippine Information Agency', title:'DILG urges NorMin LGUs to expand electronic permit processing', url:'https://pia.gov.ph/news/dilg-urges-normin-lgus-to-expand-electronic-permit-processing/', pages:'អត្ថបទ 02/12/2026 កថាខណ្ឌទី 1–7 ស្តីពី UAF, eBOSS និងការដាក់ពាក្យជាក្រដាស', note:'២/១២/២០២៦។ មូលដ្ឋានខ្លះមិនទាន់អនុវត្តសេវាអនឡាញទេ។' },
+            { code:'P07', type:'P', country:'ហ្វីលីពីន', flag:'🇵🇭', org:'DILG / Philippine Information Agency', title:'DILG urges LGUs to establish dedicated business permit offices, permanent licensing positions', url:'https://pia.gov.ph/press-release/dilg-urges-lgus-to-establish-dedicated-business-permit-offices-permanent-licensing-positions/', pages:'អត្ថបទ 21/10/2026 កថាខណ្ឌទី 1–4 ស្តីពី MC 2026-055', note:'២១/១០/២០២៦។ តួនាទីការិយាល័យផ្តល់អាជ្ញាបណ្ណ (BPLO)។' },
+            { code:'P08', type:'P', country:'ឡាវ', flag:'🇱🇦', org:'World Bank / Independent Evaluation Group', title:'Lao PDR Competitiveness & Trade Project (P164813), ICR Review', url:'https://documents1.worldbank.org/curated/en/099011626165017142/pdf/P164813-ba10ba3e-31c6-4a39-ac96-1e5fb3938ba5.pdf#page=15', pages:'PDF ទំ. 15–16 ផ្នែក Outputs ស្តីពី ERC, TIN, eBRS និងបញ្ជីអាជ្ញាបណ្ណ', note:'២០២៦។ លទ្ធផលមិនបានបែងចែកតាមទំហំសហគ្រាសទេ។' },
+            { code:'P09', type:'P', country:'ឡាវ', flag:'🇱🇦', org:'Ministry of Industry and Commerce', title:'Lao PDR Launches Second Competitiveness and Trade Project to Boost Economic Growth and Trade Facilitation', url:'https://www.moic.gov.la/en/news/lao-pdr-launches-second-competitiveness-and-trade-project-to-boost-economic-grow-mvghtlrf', pages:'សេចក្តីប្រកាស 20/10/2026 ផ្នែក LCTP1 និង eBRS', note:'២០/១០/២០២៦។ គម្រោងទី ២ កំពុងអនុវត្ត មិនទាន់មានលទ្ធផល SME។' },
+            { code:'P10', type:'P', country:'វៀតណាម', flag:'🇻🇳', org:'Government of Viet Nam', title:'Decree 296/2026/NĐ-CP amending Decree 168/2025/NĐ-CP — official signed PDF', url:'https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/296_2026_nd-cp_23072026-signed.signed.pdf#page=1', pages:'PDF ទំ. 1 មាត្រា 1 ស្តីពីការដាក់ឯកសារ និងការប្រើព័ត៌មានដែលរដ្ឋមានរួច', note:'២៣/០៧/២០២៦។ បទប្បញ្ញត្តិចូលជាធរមាន គ្មានតួលេខលទ្ធផលសហគ្រាស។' },
+            { code:'P11', type:'P', country:'វៀតណាម', flag:'🇻🇳', org:'ASEAN / ERIA / OECD', title:'SME Policy Index: ASEAN 2024 — Viet Nam, Dimensions 2 and 3', url:'https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=488', pages:'ទំ. 447 (PDF 488) ស្តីពីការចុះបញ្ជី ប្រកាសពន្ធ សន្តិសុខសង្គម និង SME Development Fund', note:'២០២៤។ មានទាំងសេវាទូទៅ និងកម្មវិធីសម្រាប់ SME។' },
+            { code:'P12', type:'P', country:'សិង្ហបុរី', flag:'🇸🇬', org:'ASEAN / ERIA / OECD', title:'SME Policy Index: ASEAN 2024 — Singapore, Dimension 2', url:'https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=442', pages:'ទំ. 401 (PDF 442) ស្តីពី BizFile, Singpass, Corppass, myTax Portal និងកម្មវិធីពន្ធ', note:'២០២៤។ សេវាអនឡាញសម្រាប់ SME។' },
+            { code:'P13', type:'P', country:'សិង្ហបុរី', flag:'🇸🇬', org:'Singapore Government / GoBusiness', title:'SFA licences moved to GoBusiness Dashboard', url:'https://licence1.business.gov.sg/licence1/announcement/showNews.action?announcementID=2609091001004041', pages:'សេចក្តីជូនដំណឹង 09/09/2026 ត្រង់ «SFA licences are no longer available…»', note:'១២/០៩/២០២៦។ សេវានេះសម្រាប់តែអាជ្ញាបណ្ណរបស់ SFA។' },
+            { code:'P14', type:'P', country:'កម្ពុជា', flag:'🇰🇭', isCambodia:true, org:'ASEAN / ERIA / OECD', title:'SME Policy Index: ASEAN 2024 — Cambodia, Dimensions 2 and 3', url:'https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=316', pages:'ទំ. 275–276 (PDF 316–317) ស្តីពី KhmerSME ចុះបញ្ជីអនឡាញ ផ្លាស់ប្តូរព័ត៌មាន និងជួយសហគ្រាស', note:'២០២៤។ រៀបរាប់ពីសេវាដែលមាន គ្មានតួលេខលទ្ធផលចុងក្រោយ។' },
+            { code:'P15', type:'P', country:'កម្ពុជា', flag:'🇰🇭', isCambodia:true, org:'World Bank', title:'World Bank Enterprise Survey in Cambodia 2026', url:'https://www.enterprisesurveys.org/en/world-bank-enterprise-survey-in-cambodia', pages:'ផ្នែក «World Bank Enterprise Survey in Cambodia 2026» អំពីការប្រមូលទិន្នន័យ', note:'២០២៦។ ការស្ទង់មតិកំពុងដំណើរការ តារាងមិនប្រើលទ្ធផលដែលមិនទាន់ផ្សាយទេ។' }
+        ];
+        const refsMap = Object.fromEntries(refsData.map(r => [r.code, r]));
+
+        // ================= 2. 16 PROBLEMS & 4-BRANCH MAPPING =================
+        const stageMeta = {
+            before: { label: '១. មុនពេលចុះបញ្ជី', short: 'មុនពេលចុះបញ្ជី', color: '#1e40af', action: 'សួរម្ចាស់សហគ្រាសដែលមិនទាន់ចុះបញ្ជីពីមូលហេតុ ថ្លៃដែលត្រូវបង់ និងព័ត៌មានដែលពួកគាត់នៅខ្វះ។' },
+            during: { label: '២. អំឡុងពេលចុះបញ្ជី', short: 'អំឡុងពេលចុះបញ្ជី', color: '#70297a', action: 'កត់ថ្លៃ និងចំនួនថ្ងៃចាប់ពីពេលដាក់ឯកសារគ្រប់ រហូតដល់អាចបើកអាជីវកម្មបាន ដាច់ដោយឡែកតាមប្រភេទអាជ្ញាបណ្ណ។' },
+            after:  { label: '៣. ក្រោយពេលចុះបញ្ជី', short: 'ក្រោយពេលចុះបញ្ជី', color: '#15803d', action: 'នៅខែទី ៣, ៦ និង ១២ សួរអំពីពន្ធ ពេលចំណាយលើការអនុវត្តតាមច្បាប់ ការបន្តអាជ្ញាបណ្ណ និងការលើកទឹកចិត្ត។' }
+        };
+
+        const issuesData = [
+            {
+                code:'B01', stageKey:'before', defaultIndicator:'M01',
+                problem:'មិនដឹងថាត្រូវចុះបញ្ជីបែបណា ឬសុំអាជ្ញាបណ្ណអ្វីខ្លះ។',
+                solution:'ប្រាប់ម្ចាស់អាជីវកម្មពីឯកសារ ថ្លៃសេវា និងលក្ខខណ្ឌតាមមុខរបរ។',
+                implementation:'រៀបបញ្ជីឯកសារតាមមុខរបរ ហើយឱ្យមន្ត្រីឆ្លើយសំណួរមុនដាក់ពាក្យ។',
+                question:'តើម្ចាស់អាជីវកម្មពន្យារពេលដាក់ពាក្យ ព្រោះមិនដឹងថាត្រូវរៀបចំអ្វីខ្លះឬទេ?',
+                aseanExample:'ម៉ាឡេស៊ីផ្តល់ព័ត៌មានតាម MalaysiaBiz និង MyAssist [P01, PDF 379]។',
+                aseanRefs:['P01'],
+                wbDetail:'ចុះបញ្ជីតាំងពីបើកអាជីវកម្ម៖ ឥណ្ឌូណេស៊ី 60.1% / 76.8%, ឡាវ 64.4% / 70.3%, កម្ពុជា 73.4% / 83.7% [W03, W05, W07 ទំ. 12, M01]។ ទិន្នន័យមិនប្រាប់ពីមូលហេតុទេ។',
+                sufficiency:'មានទិន្នន័យខ្លះតាមទំហំសហគ្រាស។ ត្រូវសួរបន្ថែមពីមូលហេតុ។',
+                dataToCollect:'អ្វីដែលម្ចាស់អាជីវកម្មដឹង ថ្លៃដែលគាត់គិតថាត្រូវបង់ និងមូលហេតុដែលគាត់មិនទាន់ចុះបញ្ជី។',
+                wbRefs:['W03','W05','W07'],
+                institutions:['អ.ស.ត.ម.','ក្រសួងពាណិជ្ជកម្ម','អគ្គនាយកដ្ឋានពន្ធដារ'],
+                intlSummary:'របាយការណ៍ ASEAN / ERIA / OECD SME Policy Index 2024 (Malaysia & Cambodia Dimension 2) លើកកម្ពស់ច្រកព័ត៌មានអាជីវកម្មតែមួយ។',
+                intlRefs:['P01','P14']
+            },
+            {
+                code:'B02', stageKey:'before', defaultIndicator:'M01',
+                problem:'ខ្វះប្រាក់សម្រាប់បង់ថ្លៃចុះបញ្ជី និងចាប់ផ្តើមអាជីវកម្ម។',
+                solution:'បង្ហាញថ្លៃសេវានីមួយៗ និងប្រាក់សរុបដែលត្រូវបង់។ សួរថាម្ចាស់អាជីវកម្មអាចបង់បានប៉ុន្មាន មុនស្នើវិធានការលើកទឹកចិត្ត។',
+                implementation:'សួរថាម្ចាស់អាជីវកម្មអាចបង់បានប៉ុន្មាន មុនស្នើវិធានការលើកទឹកចិត្ត និងកត់ថ្លៃចុះបញ្ជី/អាជ្ញាបណ្ណដាច់ពីគ្នា។',
+                question:'តើម្ចាស់អាជីវកម្មអាចបង់ថ្លៃចុះបញ្ជី ហើយនៅសល់ទុនគ្រប់គ្រាន់ដើម្បីបើកអាជីវកម្មឬទេ?',
+                aseanExample:'ម៉ាឡេស៊ីសម្រួលនីតិវិធីតាមរបាយការណ៍ OECD [P02, §3.3]។',
+                aseanRefs:['P02'],
+                wbDetail:'M01 បង្ហាញថាសហគ្រាសបានចុះបញ្ជីនៅពេលណា។ ប្រភពទាំងនេះគ្មានតួលេខថ្លៃចុះបញ្ជីតាមទំហំសហគ្រាសទេ។',
+                sufficiency:'ត្រូវសួរសហគ្រាសបន្ថែម។',
+                dataToCollect:'ចំណូល ប្រាក់ចំណេញ ទុនបង្វិល ថ្លៃចុះបញ្ជី ថ្លៃសេវា និងពេលដែលចំណាយ។',
+                wbRefs:['W07','W01'],
+                institutions:['អ.ស.ត.ម.','ក្រសួងពាណិជ្ជកម្ម','អគ្គនាយកដ្ឋានពន្ធដារ','សាជីវកម្មធានាឥណទានកម្ពុជា'],
+                intlSummary:'OECD Economic Surveys: Malaysia 2026 (§3.3) ណែនាំការសម្រួលបទប្បញ្ញត្តិ និងឌីជីថលភាវូបនីយកម្ម ដើម្បីកាត់បន្ថយបន្ទុកថ្លៃដើមដំបូង។',
+                intlRefs:['P02','P14']
+            },
+            {
+                code:'B03', stageKey:'before', defaultIndicator:'M01',
+                problem:'រៀបចំឯកសារមិនគ្រប់ ឬមិនចេះដាក់ពាក្យតាមអនឡាញ។',
+                solution:'ផ្តល់បញ្ជីឯកសារ និងជួយអ្នកដែលមិនចេះដាក់ពាក្យតាមអនឡាញ។',
+                implementation:'ឱ្យមន្ត្រីពិនិត្យឯកសារជាមួយអ្នកដាក់ពាក្យម្តងមួយមុខ។',
+                question:'តើឯកសារអ្វីខ្លះដែលអ្នកដាក់ពាក្យតែងតែខ្វះ ឬបំពេញខុស?',
+                aseanExample:'ឥណ្ឌូណេស៊ីមានមន្ត្រីជួយអ្នកដាក់ពាក្យតាម BKPM Coaching Clinic [P04, 26/02/2026]។',
+                aseanRefs:['P04'],
+                wbDetail:'គ្មានតួលេខតាមទំហំសហគ្រាសអំពីកំហុសឯកសារ ឬជំនាញប្រើប្រព័ន្ធអនឡាញទេ។',
+                sufficiency:'ត្រូវសួរសហគ្រាសបន្ថែម។',
+                dataToCollect:'មូលហេតុដែលពាក្យលើកដំបូងត្រូវគេបដិសេធ។ បែងចែកតាមខេត្ត ភេទ និងទំហំសហគ្រាស។',
+                wbRefs:['W03','W07'],
+                institutions:['អ.ស.ត.ម.','ក្រសួងពាណិជ្ជកម្ម'],
+                intlSummary:'គំរូសេវាណែនាំផ្ទាល់ (Coaching Clinic ឥណ្ឌូណេស៊ី) និងរបាយការណ៍ World Bank IEG ស្តីពីការគាំទ្រការប្រើប្រព័ន្ធអនឡាញ។',
+                intlRefs:['P04','P08']
+            },
+            {
+                code:'B04', stageKey:'before', defaultIndicator:'M01',
+                problem:'មិនដឹងថាចុះបញ្ជីរួច អាចទទួលបានអត្ថប្រយោជន៍អ្វីខ្លះ។',
+                solution:'ពន្យល់ថាសហគ្រាសអាចសុំជំនួយអ្វីខ្លះ និងត្រូវបំពេញលក្ខខណ្ឌអ្វីខ្លះ។',
+                implementation:'ជួយម្ចាស់អាជីវកម្មពិនិត្យមើលថាសេវាណាខ្លះដែលគាត់អាចស្នើសុំបាន។',
+                question:'តើម្ចាស់អាជីវកម្មរំពឹងថានឹងបានអ្វីក្រោយចុះបញ្ជី? ហេតុអ្វីបានជាគាត់មិនទាន់ចុះបញ្ជី?',
+                aseanExample:'កម្ពុជាផ្តល់ព័ត៌មានតាម KhmerSME [P14, PDF 316]។',
+                aseanRefs:['P14'],
+                wbDetail:'ទិន្នន័យពីឥណ្ឌូណេស៊ី និងឡាវបង្ហាញអត្រាចុះបញ្ជីពេលបើកអាជីវកម្ម។ តួលេខនេះមិនប្រាប់ពីមូលហេតុទេ [W03, W05 ទំ. 12, M01]។',
+                sufficiency:'មានទិន្នន័យខ្លះតាមទំហំសហគ្រាស។ ត្រូវសួរបន្ថែមពីមូលហេតុ។',
+                dataToCollect:'កិច្ចសន្យា ឬកម្ចីដែលសហគ្រាសខកខានទទួល។ ប្រៀបធៀបថ្លៃដើមនឹងតម្លៃលក់។',
+                wbRefs:['W03','W05','W07'],
+                institutions:['អ.ស.ត.ម.','ក្រសួងពាណិជ្ជកម្ម','អគ្គនាយកដ្ឋានពន្ធដារ'],
+                intlSummary:'ASEAN / ERIA / OECD SME Policy Index 2024 (Dimensions 2 & 3) វាយតម្លៃភាពងាយស្រួលទទួលព័ត៌មានអត្ថប្រយោជន៍ និងសេវាគាំទ្រ SME។',
+                intlRefs:['P14','P01']
+            },
+            {
+                code:'B05', stageKey:'before', defaultIndicator:'M01',
+                problem:'មិនទាន់ត្រៀមទីតាំង សុវត្ថិភាព បញ្ជីគណនេយ្យ ឬផែនការអាជីវកម្ម។',
+                solution:'ប្រាប់ម្ចាស់អាជីវកម្មពីអ្វីដែលត្រូវត្រៀម តាមកម្រិតហានិភ័យនៃមុខរបរ។',
+                implementation:'ឱ្យមន្ត្រីជួយពិនិត្យបញ្ជីលក្ខខណ្ឌ និងប្រាប់អ្វីដែលនៅខ្វះ។',
+                question:'តើអាជីវកម្មនីមួយៗត្រូវត្រៀមអ្វីខ្លះមុនដាក់ពាក្យ?',
+                aseanExample:'ឥណ្ឌូណេស៊ីកំណត់លក្ខខណ្ឌតាមហានិភ័យក្នុង PP 28/2025 [P03, PDF 50–52]។',
+                aseanRefs:['P03'],
+                wbDetail:'គ្មានតួលេខពីចំនួនសហគ្រាសដែលត្រៀមទីតាំងរួចមុនចុះបញ្ជីទេ។',
+                sufficiency:'ត្រូវសួរសហគ្រាសបន្ថែម។',
+                dataToCollect:'អ្វីដែលបានត្រៀមរួច និងអ្វីដែលនៅខ្វះតាមមុខរបរ។',
+                wbRefs:['W03','W07'],
+                institutions:['អ.ស.ត.ម.','ក្រសួងឧស្សាហកម្ម វិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងនវានុវត្តន៍','ក្រសួងពាក់ព័ន្ធ'],
+                intlSummary:'គោលការណ៍ផ្តល់អាជ្ញាបណ្ណផ្អែកលើហានិភ័យ (Risk-Based Licensing) តាម PP 28/2025 និងស្តង់ដារ OECD Smarter Regulation។',
+                intlRefs:['P03','P02']
+            },
+            {
+                code:'D01', stageKey:'during', defaultIndicator:'M02',
+                problem:'ត្រូវបំពេញព័ត៌មានដដែល ឬដាក់ឯកសារដដែលច្រើនដង។',
+                solution:'ប្រើពាក្យសុំរួមមួយ ហើយឱ្យស្ថាប័នពាក់ព័ន្ធប្រើព័ត៌មានរួមគ្នាតាមសិទ្ធិ។',
+                implementation:'រកមើលព័ត៌មានដែលត្រូវបំពេញស្ទួន ហើយឱ្យអ្នកដាក់ពាក្យបំពេញតែម្តង។',
+                question:'តើស្ថាប័នណាខ្លះសុំឯកសារដែលសហគ្រាសបានដាក់រួចហើយ?',
+                aseanExample:'ហ្វីលីពីនប្រើពាក្យសុំរួម និងសេវាអនឡាញ UAF និង eBOSS [P06, 02/12/2026] និងច្បាប់ RA 11032 [P05]។',
+                aseanRefs:['P06','P05'],
+                wbDetail:'M02–M04 បង្ហាញចំនួនថ្ងៃរង់ចាំអាជ្ញាបណ្ណ។ គ្មានតួលេខពីចំនួនដងដែលដាក់ឯកសារស្ទួនទេ។',
+                sufficiency:'មានទិន្នន័យខ្លះតាមទំហំសហគ្រាស។ ត្រូវសួរបន្ថែមពីមូលហេតុ។',
+                dataToCollect:'ចំនួនដងដែលដាក់ពាក្យ និងចំនួនព័ត៌មានដែលត្រូវបំពេញឡើងវិញ។',
+                wbRefs:['W04','W07'],
+                institutions:['អ.ស.ត.ម.','ក្រសួងពាក់ព័ន្ធ'],
+                intlSummary:'គំរូពាក្យសុំរួមតែមួយ (Unified Application Form — RA 11032) និងការភ្ជាប់ប្រព័ន្ធផ្លាស់ប្តូរទិន្នន័យអន្តរស្ថាប័ន (World Bank IEG eBRS / CamDX)។',
+                intlRefs:['P05','P08','P14']
+            },
+            {
+                code:'D02', stageKey:'during', defaultIndicator:'M02',
+                problem:'ចុះបញ្ជីរួចហើយ តែនៅត្រូវសុំអាជ្ញាបណ្ណបន្ថែម។',
+                solution:'បង្ហាញអាជ្ញាបណ្ណដែលត្រូវសុំតាមមុខរបរ និងកម្រិតហានិភ័យ។',
+                implementation:'កត់ថ្ងៃដាក់ពាក្យ ថ្ងៃទទួលអាជ្ញាបណ្ណនីមួយៗ និងថ្ងៃដែលអាចបើកអាជីវកម្មបាន។',
+                question:'តើអាជ្ញាបណ្ណនីមួយៗត្រូវរង់ចាំប៉ុន្មានថ្ងៃ? តើសហគ្រាសតូច និងមធ្យមរង់ចាំខុសគ្នាប៉ុន្មានថ្ងៃ?',
+                aseanExample:'ឥណ្ឌូណេស៊ីប្រើលេខសម្គាល់អាជីវកម្ម (NIB) និងកំណត់លក្ខខណ្ឌតាមហានិភ័យ [P03, PDF 50–52]។',
+                aseanRefs:['P03'],
+                wbDetail:'ពេលរង់ចាំអាជ្ញាបណ្ណអាជីវកម្មនៅម៉ាឡេស៊ី 15.7 / 9.8 ថ្ងៃ និងកម្ពុជា 30.3 / 31.6 ថ្ងៃ (យូរជាងគេក្នុងអាស៊ាន ៧) [W01, W07 ទំ. 12, M02]។',
+                sufficiency:'មានទិន្នន័យខ្លះតាមទំហំសហគ្រាស។ ត្រូវសួរបន្ថែមពីមូលហេតុ។',
+                dataToCollect:'ចំនួនថ្ងៃពីពេលដាក់ពាក្យរហូតដល់អាចបើកអាជីវកម្មស្របច្បាប់។',
+                wbRefs:['W07','W01','W02','W05'],
+                institutions:['អ.ស.ត.ម.','ក្រសួងឧស្សាហកម្ម វិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងនវានុវត្តន៍','ក្រសួងពាក់ព័ន្ធ'],
+                intlSummary:'គំរូ Risk-Based Licensing (NIB — ឥណ្ឌូណេស៊ី) និងការភ្ជាប់ចុះបញ្ជីអនឡាញ CamDX (ERIA/ASEAN/OECD 2024)។',
+                intlRefs:['P03','P14']
+            },
+            {
+                code:'D03', stageKey:'during', defaultIndicator:'M02',
+                problem:'ពិបាកប្រើប្រព័ន្ធអនឡាញ ឬបំពេញពាក្យខុស។',
+                solution:'ជួយពិនិត្យពាក្យមុនបញ្ជូន។ បើពាក្យត្រូវបដិសេធ ត្រូវប្រាប់មូលហេតុ។',
+                implementation:'ឱ្យមន្ត្រីចង្អុលបង្ហាញកន្លែងដែលត្រូវកែ និងរបៀបដាក់ពាក្យឡើងវិញ។',
+                question:'តើអ្នកដាក់ពាក្យតែងតែបំពេញខុសត្រង់ណា? តើជំហានណាពិបាកជាងគេ?',
+                aseanExample:'វៀតណាមប្រើព័ត៌មានដែលរដ្ឋមានរួច តាមអនុក្រឹត្យ 296/2026 [P10, PDF 1]។',
+                aseanRefs:['P10'],
+                wbDetail:'ឧបសម្ព័ន្ធគ្មានតួលេខពីកំហុសពេលដាក់ពាក្យ ដោយបែងចែកតាមទំហំសហគ្រាសទេ។',
+                sufficiency:'ត្រូវសួរសហគ្រាសបន្ថែម។',
+                dataToCollect:'ភាគរយនៃពាក្យដែលមានឯកសារគ្រប់តាំងពីលើកដំបូង មូលហេតុបដិសេធ និងចំនួនដងដែលដាក់ឡើងវិញ។',
+                wbRefs:['W02','W07'],
+                institutions:['អ.ស.ត.ម.','ក្រសួងពាក់ព័ន្ធ'],
+                intlSummary:'គោលការណ៍ Once-Only Data Reuse (វៀតណាម Decree 296/2026) និងជំនួយបច្ចេកទេសផ្ទាល់ដល់អ្នកប្រើប្រាស់ (BKPM Coaching Clinic)។',
+                intlRefs:['P10','P04']
+            },
+            {
+                code:'D04', stageKey:'during', defaultIndicator:'M03',
+                problem:'មិនដឹងថាត្រូវបង់ប៉ុន្មាន និងរង់ចាំប៉ុន្មានថ្ងៃ។',
+                solution:'ផ្សាយថ្លៃសេវាផ្លូវការ និងរយៈពេលរង់ចាំ។ ចេញបង្កាន់ដៃរាល់ពេលបង់ប្រាក់។',
+                implementation:'ប្រៀបធៀបថ្លៃដែលបានបង់ និងថ្ងៃដែលបានរង់ចាំ ជាមួយថ្លៃនិងពេលដែលបានប្រកាស។',
+                question:'តើអ្នកដាក់ពាក្យដឹងថ្លៃសេវា និងថ្ងៃទទួលអាជ្ញាបណ្ណជាមុនឬទេ?',
+                aseanExample:'ម៉ាឡេស៊ីប្រើប្រព័ន្ធអាជ្ញាបណ្ណអនឡាញ e-Lesen [P02, §3.3]។',
+                aseanRefs:['P02'],
+                wbDetail:'នៅឡាវ អាជ្ញាបណ្ណអាជីវកម្មចំណាយពេល 18.4 / 26.7 ថ្ងៃ។ នៅហ្វីលីពីន លិខិតអនុញ្ញាតសំណង់ 46.6 / 16.0 ថ្ងៃ [W05, W04 ទំ. 12, M02–M04]។',
+                sufficiency:'មានទិន្នន័យខ្លះតាមទំហំសហគ្រាស។ ត្រូវសួរបន្ថែមពីមូលហេតុ។',
+                dataToCollect:'ថ្លៃផ្លូវការ ប្រាក់ដែលបានបង់ពិតប្រាកដ បង្កាន់ដៃ និងពាក្យបណ្តឹង។',
+                wbRefs:['W05','W04','W07'],
+                institutions:['អ.ស.ត.ម.','ក្រសួងពាក់ព័ន្ធ'],
+                intlSummary:'OECD Economic Surveys: Malaysia 2026 (Government Service Efficiency Commitment Act 2025) និង World Bank IEG ស្តីពីតម្លាភាពបញ្ជីអាជ្ញាបណ្ណ។',
+                intlRefs:['P02','P08']
+            },
+            {
+                code:'D05', stageKey:'during', defaultIndicator:'M02',
+                problem:'ជ្រើសប្រភេទសហគ្រាសខុស ឬខកខានស្នើសុំការលើកទឹកចិត្ត។',
+                solution:'ជួយពិនិត្យប្រភេទសហគ្រាស និងលក្ខខណ្ឌទទួលការលើកទឹកចិត្តមុនដាក់ពាក្យ។',
+                implementation:'ឱ្យមន្ត្រីផ្ទៀងផ្ទាត់ព័ត៌មានរបស់សហគ្រាសជាមួយលក្ខខណ្ឌនៃកម្មវិធីនីមួយៗ។',
+                question:'តើមានសហគ្រាសប៉ុន្មានដែលជ្រើសប្រភេទខុស ឬមានសិទ្ធិតែមិនបានស្នើសុំ?',
+                aseanExample:'វៀតណាមប្រើទិន្នន័យរដ្ឋ [P10, PDF 1]។ ឥណ្ឌូណេស៊ីកំណត់លក្ខខណ្ឌតាមហានិភ័យ [P03, PDF 50–52]។',
+                aseanRefs:['P10','P03'],
+                wbDetail:'គ្មានតួលេខតាមទំហំសហគ្រាសស្តីពីការជ្រើសប្រភេទខុស ឬសិទ្ធិទទួលការលើកទឹកចិត្តទេ។',
+                sufficiency:'ត្រូវសួរសហគ្រាសបន្ថែម។',
+                dataToCollect:'ចំនួនសហគ្រាសដែលមានសិទ្ធិ ភាគរយដែលបានដាក់ពាក្យ និងភាគរយដែលទទួលបានការអនុម័ត។',
+                wbRefs:['W02','W03','W07'],
+                institutions:['អគ្គនាយកដ្ឋានពន្ធដារ','អគ្គនាយកដ្ឋានគយ និងរដ្ឋាករកម្ពុជា','អ.ស.ត.ម.'],
+                intlSummary:'ការផ្ទៀងផ្ទាត់លក្ខខណ្ឌស្វ័យប្រវត្តិដោយប្រើទិន្នន័យរដ្ឋ (វៀតណាម Decree 296/2026) និងចំណាត់ថ្នាក់តាមហានិភ័យ (ឥណ្ឌូណេស៊ី PP 28/2025)។',
+                intlRefs:['P10','P03']
+            },
+            {
+                code:'A01', stageKey:'after', defaultIndicator:'M06',
+                problem:'ពិបាកកត់ត្រាចំណូល ចំណាយ និងដាក់ប្រកាសពន្ធ។',
+                solution:'បង្រៀនម្ចាស់អាជីវកម្មឱ្យចេះកត់ត្រាចំណូល ចំណាយ និងដាក់ប្រកាសពន្ធ។',
+                implementation:'ឱ្យម្ចាស់អាជីវកម្មកត់ពេល និងថ្លៃដែលចំណាយលើការងារទាំងនេះ។',
+                question:'តើការធ្វើបញ្ជីគណនេយ្យ និងការបំពេញកាតព្វកិច្ចពន្ធចំណាយពេល និងប្រាក់ប៉ុន្មាន?',
+                aseanExample:'សិង្ហបុរីមានសេវាពន្ធអនឡាញ myTax Portal [P12, PDF 442]។',
+                aseanRefs:['P12'],
+                wbDetail:'នៅឡាវ អ្នកគ្រប់គ្រងចំណាយពេល 19.9% / 21.0% លើបទប្បញ្ញត្តិរដ្ឋ និង 92.5% / 93.6% ជួបមន្ត្រីពន្ធ (កម្ពុជា 5.5%/8.7% និង 54.3%/76.0%) [W05, W07 ទំ. 12, M06–M07]។',
+                sufficiency:'មានទិន្នន័យខ្លះតាមទំហំសហគ្រាស។ ត្រូវសួរបន្ថែមពីមូលហេតុ។',
+                dataToCollect:'ថ្លៃគណនេយ្យ និងថ្លៃរៀបចំឯកសារពន្ធធៀបនឹងចំណូល។ ចំនួនករណីយឺតយ៉ាវ ផាកពិន័យ និងត្រួតពិនិត្យពន្ធ។',
+                wbRefs:['W05','W04','W07'],
+                institutions:['អគ្គនាយកដ្ឋានពន្ធដារ','ក្រសួងឧស្សាហកម្ម វិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងនវានុវត្តន៍','ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ'],
+                intlSummary:'ASEAN / ERIA / OECD SME Policy Index 2024 (Singapore myTax Portal & Vietnam e-filing) បង្ហាញពីការកាត់បន្ថយបន្ទុកប្រកាសពន្ធតាមប្រព័ន្ធឌីជីថល។',
+                intlRefs:['P12','P11']
+            },
+            {
+                code:'A02', stageKey:'after', defaultIndicator:'M08',
+                problem:'ពិបាកប្រកួតជាមួយអាជីវកម្មដែលមិនបានចុះបញ្ជី។',
+                solution:'ផ្តោតការត្រួតពិនិត្យលើអាជីវកម្មដែលមានហានិភ័យខ្ពស់ និងជួយសហគ្រាសដែលចុះបញ្ជីរួចរកទីផ្សារ។',
+                implementation:'ប្រៀបធៀបអាជីវកម្មដែលលក់ទំនិញដូចគ្នា ដើម្បីរកបញ្ហាដែលត្រូវដោះស្រាយ។',
+                question:'តើថ្លៃដើម និងតម្លៃលក់ខុសគ្នាប៉ុន្មាន រវាងអាជីវកម្មដែលបានចុះបញ្ជី និងមិនទាន់ចុះបញ្ជី?',
+                aseanExample:'ឡាវកំពុងអនុវត្តគម្រោងលើកកម្ពស់ការប្រកួតប្រជែង និងពាណិជ្ជកម្ម LCTP2 [P09, 20/10/2026]។',
+                aseanRefs:['P09'],
+                wbDetail:'សហគ្រាសប្រកួតជាមួយអាជីវកម្មក្រៅផ្លូវការ៖ កម្ពុជា 67.8% / 59.2% (ធុនតូចខ្ពស់ជាងគេ) និងឥណ្ឌូណេស៊ី 53.1% / 64.0% [W03, W07 ទំ. 12, M08]។',
+                sufficiency:'មានទិន្នន័យខ្លះតាមទំហំសហគ្រាស។ ត្រូវសួរបន្ថែមពីមូលហេតុ។',
+                dataToCollect:'តម្លៃលក់ ថ្លៃដើម និងរបៀបអនុវត្តច្បាប់របស់អាជីវកម្មទាំងពីរក្រុម។',
+                wbRefs:['W07','W03','W05'],
+                institutions:['អគ្គនាយកដ្ឋានពន្ធដារ','អគ្គនាយកដ្ឋានគយ និងរដ្ឋាករកម្ពុជា','ក្រសួងពាណិជ្ជកម្ម'],
+                intlSummary:'កម្មវិធីលើកកម្ពស់ការប្រកួតប្រជែងគាំទ្រដោយធនាគារពិភពលោក (World Bank IEG LCTP1 & MOIC LCTP2)។',
+                intlRefs:['P08','P09']
+            },
+            {
+                code:'A03', stageKey:'after', defaultIndicator:'M09',
+                problem:'ខ្វះទុនបង្វិល និងពិបាករកប្រាក់សម្រាប់អាជីវកម្ម។',
+                solution:'ជួយសហគ្រាសរកប្រភពទុន និងកម្ចីដែលសមនឹងលក្ខខណ្ឌរបស់ខ្លួន។',
+                implementation:'ជួយពិនិត្យលក្ខខណ្ឌកម្ចី ហើយណែនាំសហគ្រាសទៅស្ថាប័នដែលផ្តល់សេវាសមស្រប។',
+                question:'តើសហគ្រាសពិបាករកទុនដោយសារអ្វី? តើលក្ខខណ្ឌកម្ចីណាខ្លះដែលសហគ្រាសពិបាកបំពេញ?',
+                aseanExample:'វៀតណាមមានមូលនិធិអភិវឌ្ឍន៍សហគ្រាសធុនតូច និងមធ្យម [P11, PDF 488]។',
+                aseanRefs:['P11'],
+                wbDetail:'សហគ្រាសចាត់ទុកការរកទុនជាបញ្ហាធំបំផុត៖ ឥណ្ឌូណេស៊ី 32.3% / 22.5% [W03 ទំ. 12] និងវៀតណាម 17.8% / 30.7% [W02 ទំ. 13, M09]។ កម្ពុជា 0.0% / 0.0% (ជ្រើសបញ្ហាផ្សេងជាលេខ ១)។',
+                sufficiency:'មានទិន្នន័យខ្លះតាមទំហំសហគ្រាស។ ត្រូវសួរបន្ថែមពីមូលហេតុ។',
+                dataToCollect:'ចំនួនពាក្យសុំកម្ចី ចំនួនពាក្យដែលត្រូវបដិសេធ លក្ខខណ្ឌកម្ចី និងពេលទទួលឬចំណាយប្រាក់។',
+                wbRefs:['W03','W02','W07'],
+                institutions:['សាជីវកម្មធានាឥណទានកម្ពុជា','ធនាគារ','អ.ស.ត.ម.'],
+                intlSummary:'ASEAN / ERIA / OECD SME Policy Index 2024 (Dimension 3: Access to Finance) ប្រៀបធៀបមូលនិធិអភិវឌ្ឍន៍ និងយន្តការធានាឥណទាន SME។',
+                intlRefs:['P11','P14']
+            },
+            {
+                code:'A04', stageKey:'after', defaultIndicator:'M06',
+                problem:'លក់មិនសូវដាច់ ផលិតបានតិច និងចំណាយថ្លៃដើមខ្ពស់។',
+                solution:'តាមដានការលក់ ផលិតភាព និងថ្លៃដើម។ ផ្តល់យោបល់តាមប្រភេទអាជីវកម្ម។',
+                implementation:'សួរសហគ្រាសម្តងទៀតនៅខែទី 3 ទី 6 និងទី 12 ក្រោយទទួលអាជ្ញាបណ្ណ។',
+                question:'តើការលក់ និងការផលិតប្រែប្រួលដោយសារអ្វីខ្លះ ក្រោយទទួលអាជ្ញាបណ្ណ?',
+                aseanExample:'ម៉ាឡេស៊ីផ្តល់សេវាប្រឹក្សាអាជីវកម្មតាម MyAssist [P01, PDF 379]។',
+                aseanRefs:['P01'],
+                wbDetail:'ទិន្នន័យនេះមិនអាចប្រាប់ថាការទទួលអាជ្ញាបណ្ណធ្វើឱ្យការលក់ ឬផលិតភាពប្រែប្រួលប៉ុន្មានទេ។',
+                sufficiency:'ត្រូវសួរសហគ្រាសបន្ថែម។',
+                dataToCollect:'ការលក់ បរិមាណផលិតធៀបនឹងធនធានដែលប្រើ ផលិតផលដែលមិនជាប់តេស្ត កិច្ចសន្យា ថ្លៃថាមពល និងដឹកជញ្ជូន។',
+                wbRefs:['W01','W07'],
+                institutions:['សហគ្រិនខ្មែរ','មូលនិធិអភិវឌ្ឍន៍ជំនាញ','ក្រសួងឧស្សាហកម្ម វិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងនវានុវត្តន៍','អ.ស.ត.ម.'],
+                intlSummary:'OECD Economic Surveys: Malaysia 2026 និង ERIA/ASEAN/OECD 2024 ផ្តោតលើសេវាប្រឹក្សា និងការលើកកម្ពស់ផលិតភាព SME។',
+                intlRefs:['P01','P02']
+            },
+            {
+                code:'A05', stageKey:'after', defaultIndicator:'M07',
+                problem:'ពិបាកបន្តអាជ្ញាបណ្ណ និងត្រូវគេត្រួតពិនិត្យរឿងដដែលច្រើនដង។',
+                solution:'រំលឹកម្ចាស់អាជ្ញាបណ្ណមុនផុតកំណត់។ សម្របសម្រួលការត្រួតពិនិត្យតាមហានិភ័យ។',
+                implementation:'ប្រើប្រព័ន្ធអនឡាញរំលឹកថ្ងៃបន្តអាជ្ញាបណ្ណ និងឱ្យស្ថាប័នពាក់ព័ន្ធរៀបចំកាលវិភាគរួម។',
+                question:'តើការបន្តអាជ្ញាបណ្ណចំណាយពេលប៉ុន្មានថ្ងៃ? តើមានការត្រួតពិនិត្យស្ទួនប៉ុន្មានដង?',
+                aseanExample:'សិង្ហបុរីប្រើ GoBusiness Dashboard [P13, 09/09/2026]។ ហ្វីលីពីនមានការិយាល័យអាជ្ញាបណ្ណ BPLO [P07, 21/10/2026]។',
+                aseanRefs:['P13','P07'],
+                wbDetail:'M06 និង M07 បង្ហាញពេលអនុវត្តតាមបទប្បញ្ញត្តិ និងការជួបមន្ត្រីពន្ធ។ គ្មានតួលេខពីពេលបន្តអាជ្ញាបណ្ណទេ។',
+                sufficiency:'មានទិន្នន័យខ្លះតាមទំហំសហគ្រាស។ ត្រូវសួរបន្ថែមពីមូលហេតុ។',
+                dataToCollect:'ពេល និងថ្លៃបន្តអាជ្ញាបណ្ណ ចំនួនដងត្រួតពិនិត្យ ពាក្យបណ្តឹង និងចំនួនកម្មករដែលទទួលបានការគាំពារ។',
+                wbRefs:['W06','W04','W07'],
+                institutions:['អ.ស.ត.ម.','ក្រសួងឧស្សាហកម្ម វិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងនវានុវត្តន៍','ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ','ប.ស.ស.'],
+                intlSummary:'GoBusiness Dashboard (សិង្ហបុរី), DILG BPLO MC 2026-055 (ហ្វីលីពីន) និង OECD Government Service Efficiency Commitment Act 2025។',
+                intlRefs:['P13','P07','P02']
+            },
+            {
+                code:'A06', stageKey:'after', defaultIndicator:'M10',
+                problem:'ពន្ធដែលត្រូវបង់អាចកើនឡើងពេលការលើកទឹកចិត្តផុតកំណត់។',
+                solution:'រំលឹកសហគ្រាសមុនថ្ងៃផុតកំណត់ និងជួយពិនិត្យថានៅមានសិទ្ធិអ្វីខ្លះ។',
+                implementation:'ប្រៀបធៀបប្រាក់ពន្ធដែលបានបង់មុន និងក្រោយការលើកទឹកចិត្តផុតកំណត់។',
+                question:'តើសហគ្រាសបង់ពន្ធច្រើនជាងមុនប៉ុន្មាន ពេលការលើកទឹកចិត្តផុតកំណត់?',
+                aseanExample:'សិង្ហបុរីមានសេវាពន្ធអនឡាញ [P12, PDF 442]។',
+                aseanRefs:['P12'],
+                wbDetail:'គ្មានតួលេខប្រៀបធៀបពន្ធដែលសហគ្រាសបង់មុន និងក្រោយការលើកទឹកចិត្តផុតកំណត់ទេ (កម្ពុជាកំពុងស្ទង់មតិ WB 2026 [P15])។',
+                sufficiency:'ត្រូវសួរសហគ្រាសបន្ថែម។',
+                dataToCollect:'ថ្ងៃផុតកំណត់ ភាគរយនៃសហគ្រាសដែលនៅបន្តអាជីវកម្ម និងករណីកំណត់ពន្ធឡើងវិញ។',
+                wbRefs:['W06','W07','P15'],
+                institutions:['អគ្គនាយកដ្ឋានពន្ធដារ','អគ្គនាយកដ្ឋានគយ និងរដ្ឋាករកម្ពុជា','អ.ស.ត.ម.'],
+                intlSummary:'ASEAN / ERIA / OECD SME Policy Index 2024 (Singapore Tax Portal) និង World Bank Enterprise Survey Cambodia 2026។',
+                intlRefs:['P12','P15']
+            }
+        ];
+
+        // ================= 3. SHEET 5 DATA (70 ROWS) & SHEET 4 CASES (21 CASES) =================
+        const indicatorMeta = {
+            M01: { label:'សហគ្រាសដែលបានចុះបញ្ជីតាំងពីចាប់ផ្តើមអាជីវកម្ម', en:'Firms formally registered when they started operations in the country', stage:'មុនចុះបញ្ជី', unit:'%', note:'គេសួរសហគ្រាសដែលចុះបញ្ជីរួចថា ពេលបើកអាជីវកម្មដំបូងបានចុះបញ្ជីហើយឬនៅ។ តួលេខនេះមិនប្រាប់ពីមូលហេតុទេ។' },
+            M02: { label:'ចំនួនថ្ងៃរង់ចាំអាជ្ញាបណ្ណអាជីវកម្ម', en:'Days to obtain an operating license', stage:'ពេលស្នើសុំ', unit:'ថ្ងៃ', note:'ចំនួនថ្ងៃជាមធ្យមដែលអ្នកសុំអាជ្ញាបណ្ណត្រូវរង់ចាំ។ ពេលចុះបញ្ជីក្រុមហ៊ុនគិតដោយឡែក។' },
+            M03: { label:'ចំនួនថ្ងៃរង់ចាំលិខិតអនុញ្ញាតសំណង់', en:'Days to obtain a construction-related permit', stage:'ពេលស្នើសុំ', unit:'ថ្ងៃ', note:'ចំនួនថ្ងៃជាមធ្យមសម្រាប់សហគ្រាសដែលបានសុំលិខិតអនុញ្ញាតសំណង់។' },
+            M04: { label:'ចំនួនថ្ងៃរង់ចាំអាជ្ញាបណ្ណនាំចូល', en:'Days to obtain an import license', stage:'ពេលស្នើសុំ', unit:'ថ្ងៃ', note:'ចំនួនថ្ងៃជាមធ្យមសម្រាប់សហគ្រាសដែលបានសុំអាជ្ញាបណ្ណនាំចូល។' },
+            M05: { label:'សហគ្រាសដែលរំពឹងថាត្រូវផ្តល់អំណោយដើម្បីបានលិខិតអនុញ្ញាតសំណង់', en:'Firms expected to give gifts to get a construction permit', stage:'ពេលស្នើសុំ', unit:'%', note:'តួលេខនេះបង្ហាញពីការរំពឹងទុក។ គេមិនអាចដឹងថាមានប៉ុន្មានបានផ្តល់អំណោយពិតប្រាកដទេ។' },
+            M06: { label:'ពេលដែលអ្នកគ្រប់គ្រងជាន់ខ្ពស់ចំណាយដើម្បីអនុវត្តតាមបទប្បញ្ញត្តិរដ្ឋ', en:'Senior management time spent dealing with government regulation', stage:'ក្រោយចុះបញ្ជី', unit:'%', note:'ភាគរយនេះគិតធៀបនឹងពេលធ្វើការសរុបរបស់អ្នកគ្រប់គ្រងជាន់ខ្ពស់។' },
+            M07: { label:'សហគ្រាសដែលមន្ត្រីពន្ធចុះជួប ឬដែលត្រូវទៅជួបមន្ត្រីពន្ធ', en:'Firms visited or required to meet with tax officials', stage:'ក្រោយចុះបញ្ជី', unit:'%', note:'តួលេខនេះមិនបង្ហាញចំនួនដងត្រួតពិនិត្យ ឬបញ្ជាក់ថាសហគ្រាសបានធ្វើខុសច្បាប់ទេ។' },
+            M08: { label:'សហគ្រាសដែលប្រកួតជាមួយអាជីវកម្មមិនចុះបញ្ជី ឬក្រៅផ្លូវការ', en:'Firms competing against unregistered or informal firms', stage:'ក្រោយចុះបញ្ជី', unit:'%', note:'គេរាប់សហគ្រាសដែលបានចុះបញ្ជី ហើយឆ្លើយថាមានដៃគូប្រកួតក្រៅផ្លូវការ។' },
+            M09: { label:'សហគ្រាសដែលចាត់ទុកការរកទុនជាបញ្ហាធំបំផុត', en:'Access to finance (Biggest Obstacle)', stage:'ក្រោយចុះបញ្ជី', unit:'%', note:'នេះជាបញ្ហាដែលសហគ្រាសបានជ្រើសរើស។ គេមិនអាចសន្និដ្ឋានថាបញ្ហានេះកើតពីការចុះបញ្ជីទេ។' },
+            M10: { label:'សហគ្រាសដែលរំពឹងថាត្រូវផ្តល់អំណោយពេលជួបមន្ត្រីពន្ធ', en:'Firms expected to give gifts in meetings with tax officials', stage:'ក្រោយចុះបញ្ជី', unit:'%', note:'តួលេខនេះបង្ហាញពីការរំពឹងទុកពេលជួបមន្ត្រីពន្ធ។ គេមិនបានរាប់ករណីអំពើពុករលួយទាំងអស់ទេ។' }
+        };
+
+        const countriesWB = [
+            { wCode:'W01', name:'ម៉ាឡេស៊ី', flag:'🇲🇾', period:'មករា ២០២៤–មីនា ២០២៥', url12:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Malaysia-2024.pdf#page=12', vals:{ M01:[95.2,97.9], M02:[15.7,9.8], M03:[22.2,144.8], M04:[79.5,18.4], M05:[12.0,32.4], M06:[2.5,6.7], M07:[19.0,33.1], M08:[40.4,18.1], M09:[18.7,11.1], M10:[1.5,0.7] } },
+            { wCode:'W02', name:'វៀតណាម', flag:'🇻🇳', period:'មេសា–វិច្ឆិកា ២០២៣', url12:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Viet-Nam-2023.pdf#page=12', url13:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Viet-Nam-2023.pdf#page=13', page13Keys:['M02','M03','M04','M05','M07','M09','M10'], vals:{ M01:[97.9,95.2], M02:[18.8,11.9], M03:[13.7,25.8], M04:[10.0,8.5], M05:[26.2,27.8], M06:[4.5,4.4], M07:[20.3,26.8], M08:[39.6,34.2], M09:[17.8,30.7], M10:[24.4,40.4] } },
+            { wCode:'W03', name:'ឥណ្ឌូណេស៊ី', flag:'🇮🇩', period:'ធ្នូ ២០២២–កញ្ញា ២០២៣', url12:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Indonesia-2023.pdf#page=12', vals:{ M01:[60.1,76.8], M02:[7.1,2.0], M03:[7.8,4.7], M04:[5.4,3.9], M05:[16.3,39.4], M06:[1.0,1.6], M07:[3.7,16.7], M08:[53.1,64.0], M09:[32.3,22.5], M10:[7.1,17.2] } },
+            { wCode:'W04', name:'ហ្វីលីពីន', flag:'🇵🇭', period:'មេសា ២០២៣–កុម្ភៈ ២០២៤', url12:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Philippines-2023.pdf#page=12', vals:{ M01:[90.2,85.8], M02:[8.5,12.5], M03:[46.6,16.0], M04:[6.2,35.7], M05:[11.8,0.7], M06:[6.8,8.4], M07:[69.1,81.0], M08:[36.4,30.5], M09:[13.9,9.1], M10:[5.7,5.4] } },
+            { wCode:'W05', name:'ឡាវ', flag:'🇱🇦', period:'កក្កដា ២០២៤–កុម្ភៈ ២០២៥', url12:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Lao-Pdr-2024.pdf#page=12', vals:{ M01:[64.4,70.3], M02:[18.4,26.7], M03:[30.9,49.4], M04:[3.7,14.7], M05:[68.9,43.2], M06:[19.9,21.0], M07:[92.5,93.6], M08:[48.2,59.5], M09:[15.3,11.5], M10:[20.6,35.6] } },
+            { wCode:'W06', name:'សិង្ហបុរី', flag:'🇸🇬', period:'ឧសភា–តុលា ២០២៣', url12:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Singapore-2023.pdf#page=12', vals:{ M01:[97.5,95.5], M02:[15.8,18.7], M03:[11.7,9.3], M04:[7.3,5.5], M05:[0.0,3.5], M06:[5.8,7.5], M07:[1.4,5.0], M08:[14.9,12.9], M09:[2.6,2.9], M10:[null,0.0] } },
+            { wCode:'W07', name:'កម្ពុជា (គោលប្រៀបធៀប)', flag:'🇰🇭', isCambodia:true, period:'មេសា–តុលា ២០២៣', url12:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Cambodia-2023.pdf#page=12', vals:{ M01:[73.4,83.7], M02:[30.3,31.6], M03:[null,null], M04:[null,null], M05:[null,null], M06:[5.5,8.7], M07:[54.3,76.0], M08:[67.8,59.2], M09:[0.0,0.0], M10:[29.6,36.8] } }
+        ];
+
+        const aseanCases = [
+            { code:'AS-P01', stage:'before', stageLabel:'១. មុនចុះបញ្ជី', country:'ម៉ាឡេស៊ី', survey:'ពេលចាប់ផ្តើមអាជីវកម្ម ធុនតូច 95.2% / ធុនមធ្យម 97.9% បានចុះបញ្ជីរួចហើយ [W01 ទំ. 12, M01]', policy:'MalaysiaBiz និង MyAssist ផ្តល់ព័ត៌មាន និងជួយឆ្លើយសំណួរអំពីការចុះបញ្ជី និងអាជ្ញាបណ្ណ [P01, PDF 379]', caveat:'ទិន្នន័យមិនបង្ហាញថ្លៃ ឬមូលហេតុដែលមិនបានចុះបញ្ជីពីដំបូងទេ។', action:'រាយឯកសារ និងថ្លៃសេវាតាមមុខរបរ។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Malaysia-2024.pdf#page=12', policyUrl:'https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=379' },
+            { code:'AS-P02', stage:'before', stageLabel:'១. មុនចុះបញ្ជី', country:'វៀតណាម', survey:'ពេលចាប់ផ្តើមអាជីវកម្ម ធុនតូច 97.9% / ធុនមធ្យម 95.2% បានចុះបញ្ជីរួចហើយ [W02 ទំ. 12, M01]', policy:'ម្ចាស់អាជីវកម្មនៅទូទាំងប្រទេសអាចចុះបញ្ជីតាមអនឡាញបាន [P11, PDF 488]', caveat:'ទិន្នន័យមិនបង្ហាញថ្លៃ ឬមូលហេតុទេ។', action:'ឆ្លើយសំណួរ និងជួយពិនិត្យព័ត៌មានមុនបញ្ជូនពាក្យតាមអនឡាញ។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Viet-Nam-2023.pdf#page=12', policyUrl:'https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=488' },
+            { code:'AS-P03', stage:'before', stageLabel:'១. មុនចុះបញ្ជី', country:'ឥណ្ឌូណេស៊ី', survey:'ពេលចាប់ផ្តើមអាជីវកម្ម ធុនតូច 60.1% / ធុនមធ្យម 76.8% បានចុះបញ្ជីរួចហើយ [W03 ទំ. 12, M01]', policy:'BKPM បង្ហាញរបៀបប្រើប្រព័ន្ធ OSS និងមានសេវា Coaching Clinic [P04, 26/02/2026]', caveat:'គ្មានតួលេខលទ្ធផលតាមទំហំសហគ្រាសទេ។', action:'ឱ្យមន្ត្រីពន្យល់ពីកម្រិតហានិភ័យ និងលក្ខខណ្ឌអាជ្ញាបណ្ណ មុនបើកអាជីវកម្ម។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Indonesia-2023.pdf#page=12', policyUrl:'https://bkpm.go.id/index.php/id/info/siaran-pers/pemerintah-sesuaikan-sistem-oss-dengan-pp-28-tahun-2025-perkuat-kepastian-dan-kemudahan-berusaha' },
+            { code:'AS-P04', stage:'before', stageLabel:'១. មុនចុះបញ្ជី', country:'ហ្វីលីពីន', survey:'ពេលចាប់ផ្តើមអាជីវកម្ម ធុនតូច 90.2% / ធុនមធ្យម 85.8% បានចុះបញ្ជីរួចហើយ [W04 ទំ. 12, M01]', policy:'ច្បាប់ RA 11032 កំណត់ឱ្យមានពាក្យសុំរួម (UAF) និង BOSS នៅ Negosyo Center [P05, PDF 7]', caveat:'ទិន្នន័យមិនបង្ហាញថ្លៃ ឬមូលហេតុទេ។', action:'រៀបចំពាក្យសុំរួម និងឱ្យមន្ត្រីមូលដ្ឋានណែនាំអ្នកដាក់ពាក្យជាមុន។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Philippines-2023.pdf#page=12', policyUrl:'https://www.sec.gov.ph/wp-content/uploads/2020/01/ra_11032_2018.pdf#page=7' },
+            { code:'AS-P05', stage:'before', stageLabel:'១. មុនចុះបញ្ជី', country:'ឡាវ', survey:'ពេលចាប់ផ្តើមអាជីវកម្ម ធុនតូច 64.4% / ធុនមធ្យម 70.3% បានចុះបញ្ជីរួចហើយ [W05 ទំ. 12, M01]', policy:'គម្រោង LCTP1 ផ្សាយបញ្ជីអាជ្ញាបណ្ណ និងបង្កើតប្រព័ន្ធចុះបញ្ជីអនឡាញ eBRS [P08, PDF 15]', caveat:'លទ្ធផលគម្រោងមិនបានបែងចែកតាមទំហំសហគ្រាសទេ។', action:'ផ្សាយបញ្ជីអាជ្ញាបណ្ណតាមមុខរបរ និងទីតាំង ព្រមទាំងរបៀបចុះបញ្ជីអនឡាញ។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Lao-Pdr-2024.pdf#page=12', policyUrl:'https://documents1.worldbank.org/curated/en/099011626165017142/pdf/P164813-ba10ba3e-31c6-4a39-ac96-1e5fb3938ba5.pdf#page=15' },
+            { code:'AS-P06', stage:'before', stageLabel:'១. មុនចុះបញ្ជី', country:'សិង្ហបុរី', survey:'ពេលចាប់ផ្តើមអាជីវកម្ម ធុនតូច 97.5% / ធុនមធ្យម 95.5% បានចុះបញ្ជីរួចហើយ [W06 ទំ. 12, M01]', policy:'ម្ចាស់អាជីវកម្មអាចចុះបញ្ជីក្រុមហ៊ុន និងបង់ថ្លៃតាម BizFile [P12, PDF 442]', caveat:'ទិន្នន័យមិនបង្ហាញថ្លៃ ឬមូលហេតុទេ។', action:'ដាក់បញ្ជីថ្លៃសេវា និងព័ត៌មានចុះបញ្ជីនៅកន្លែងតែមួយ។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Singapore-2023.pdf#page=12', policyUrl:'https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=442' },
+            { code:'AS-P07', stage:'before', stageLabel:'១. មុនចុះបញ្ជី', country:'កម្ពុជា (គោលប្រៀបធៀប)', isCambodia:true, survey:'ពេលចាប់ផ្តើមអាជីវកម្ម ធុនតូច 73.4% / ធុនមធ្យម 83.7% បានចុះបញ្ជីរួចហើយ [W07 ទំ. 12, M01]', policy:'KhmerSME ផ្តល់ព័ត៌មានអំពីការបើក និងពង្រីកអាជីវកម្ម ច្បាប់ និងសេវាហិរញ្ញវត្ថុ [P14, PDF 316]', caveat:'គ្មានតួលេខអំពីលទ្ធផលចុងក្រោយ។', action:'សួរម្ចាស់សហគ្រាសដែលមិនទាន់ចុះបញ្ជីថា តើមានអ្វីរារាំងពួកគាត់។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Cambodia-2023.pdf#page=12', policyUrl:'https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=316' },
+            { code:'AS-D01', stage:'during', stageLabel:'២. ពេលដាក់ពាក្យ', country:'ម៉ាឡេស៊ី', survey:'អាជីវកម្ម 15.7/9.8 ថ្ងៃ • សំណង់ 22.2/144.8 ថ្ងៃ • នាំចូល 79.5/18.4 ថ្ងៃ • អំណោយសំណង់ 12.0%/32.4% [W01]', policy:'OECD រៀបរាប់ពី e-Lesen និងច្បាប់ឆ្នាំ ២០២៥ សម្រួលនីតិវិធី [P02, §3.3]', caveat:'មិនទាន់ដឹងថាវិធានការថ្មីកាត់ពេលរង់ចាំបានប៉ុន្មានទេ។', action:'បង្ហាញជំហាន និងរយៈពេលផ្លូវការតាមមុខរបរ។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Malaysia-2024.pdf#page=12', policyUrl:'https://www.oecd.org/en/publications/oecd-economic-surveys-malaysia-2026_9ab6b826-en/full-report/boosting-productivity-through-openness-smarter-regulation-and-digitalisation_90193963.html' },
+            { code:'AS-D02', stage:'during', stageLabel:'២. ពេលដាក់ពាក្យ', country:'វៀតណាម', survey:'អាជីវកម្ម 18.8/11.9 ថ្ងៃ • សំណង់ 13.7/25.8 ថ្ងៃ • នាំចូល 10.0/8.5 ថ្ងៃ • អំណោយសំណង់ 26.2%/27.8% [W02]', policy:'អនុក្រឹត្យ 296/2026 ជំរុញឱ្យស្ថាប័នប្រើព័ត៌មានដែលរដ្ឋមានរួច [P10, PDF 1]', caveat:'មិនទាន់មានតួលេខលទ្ធផលសម្រាប់សហគ្រាស។', action:'ប្រើព័ត៌មានដែលរដ្ឋមានស្រាប់ កុំឱ្យអ្នកដាក់ពាក្យផ្តល់ឯកសារស្ទួន។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Viet-Nam-2023.pdf#page=13', policyUrl:'https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/296_2026_nd-cp_23072026-signed.signed.pdf#page=1' },
+            { code:'AS-D03', stage:'during', stageLabel:'២. ពេលដាក់ពាក្យ', country:'ឥណ្ឌូណេស៊ី', survey:'អាជីវកម្ម 7.1/2.0 ថ្ងៃ • សំណង់ 7.8/4.7 ថ្ងៃ • នាំចូល 5.4/3.9 ថ្ងៃ • អំណោយសំណង់ 16.3%/39.4% [W03]', policy:'PP 28/2025៖ ហានិភ័យទាបប្រើ NIB; ហានិភ័យខ្ពស់សុំអាជ្ញាបណ្ណបន្ថែម [P03, PDF 50–52]', caveat:'មិនទាន់ដឹងថា PP 28/2025 កាត់ពេលបន្ថែមបានប៉ុន្មាន។', action:'ប្រាប់ច្បាស់ថាមុខរបរណាប្រើតែលេខសម្គាល់ និងមុខរបរណាត្រូវសុំអាជ្ញាបណ្ណបន្ថែម។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Indonesia-2023.pdf#page=12', policyUrl:'https://jdih-storage.bkpm.go.id/jdih/jdih/2025PP28Eng-.pdf#page=50' },
+            { code:'AS-D04', stage:'during', stageLabel:'២. ពេលដាក់ពាក្យ', country:'ហ្វីលីពីន', survey:'អាជីវកម្ម 8.5/12.5 ថ្ងៃ • សំណង់ 46.6/16.0 ថ្ងៃ • នាំចូល 6.2/35.7 ថ្ងៃ • អំណោយសំណង់ 11.8%/0.7% [W04]', policy:'DILG ជំរុញឱ្យប្រើ UAF និង eBOSS ចែករំលែកព័ត៌មាន បង់ថ្លៃ និងទទួលលិខិត [P06, 02/12/2026]', caveat:'មូលដ្ឋានខ្លះមិនទាន់អនុវត្តសេវាអនឡាញទេ។', action:'សាកល្បងឱ្យបំពេញទម្រង់តែមួយនៅមូលដ្ឋាន។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Philippines-2023.pdf#page=12', policyUrl:'https://pia.gov.ph/news/dilg-urges-normin-lgus-to-expand-electronic-permit-processing/' },
+            { code:'AS-D05', stage:'during', stageLabel:'២. ពេលដាក់ពាក្យ', country:'ឡាវ', survey:'អាជីវកម្ម 18.4/26.7 ថ្ងៃ • សំណង់ 30.9/49.4 ថ្ងៃ • នាំចូល 3.7/14.7 ថ្ងៃ • អំណោយសំណង់ 68.9%/43.2% [W05]', policy:'ភ្ជាប់ ERC + TIN ប្រើ eBRS និងចាប់ផ្តើម LCTP2 [P08, P09]', caveat:'លទ្ធផលមិនបានបែងចែកតាមទំហំសហគ្រាសទេ។', action:'កត់ពេលទទួលវិញ្ញាបនបត្រ និងអាជ្ញាបណ្ណចុងក្រោយដាច់ពីគ្នា។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Lao-Pdr-2024.pdf#page=12', policyUrl:'https://documents1.worldbank.org/curated/en/099011626165017142/pdf/P164813-ba10ba3e-31c6-4a39-ac96-1e5fb3938ba5.pdf#page=15' },
+            { code:'AS-D06', stage:'during', stageLabel:'២. ពេលដាក់ពាក្យ', country:'សិង្ហបុរី', survey:'អាជីវកម្ម 15.8/18.7 ថ្ងៃ • សំណង់ 11.7/9.3 ថ្ងៃ • នាំចូល 7.3/5.5 ថ្ងៃ • អំណោយសំណង់ 0.0%/3.5% [W06]', policy:'អាជ្ញាបណ្ណ SFA ដាក់ពាក្យតាម GoBusiness Dashboard [P13]', caveat:'សេវាថ្មីសម្រាប់តែអាជ្ញាបណ្ណ SFA។', action:'ឱ្យអ្នកដាក់ពាក្យពិនិត្យលក្ខខណ្ឌតាមមុខរបរ និងតាមដានវឌ្ឍនភាព។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Singapore-2023.pdf#page=12', policyUrl:'https://licence1.business.gov.sg/licence1/announcement/showNews.action?announcementID=2609091001004041' },
+            { code:'AS-D07', stage:'during', stageLabel:'២. ពេលដាក់ពាក្យ', country:'កម្ពុជា (គោលប្រៀបធៀប)', isCambodia:true, survey:'អាជ្ញាបណ្ណអាជីវកម្ម 30.3 / 31.6 ថ្ងៃ (គ្មានតួលេខ M03–M05) [W07 ទំ. 12]', policy:'សេវាចុះបញ្ជីអនឡាញ និងប្រព័ន្ធ CamDX ផ្លាស់ប្តូរព័ត៌មានរវាងស្ថាប័ន [P14, PDF 316]', caveat:'មិនទាន់ដឹងថាវិធានការថ្មីកាត់ពេលរង់ចាំបានប៉ុន្មានទេ។', action:'កត់ចំនួនថ្ងៃពីពេលដាក់ពាក្យដល់ទទួលអាជ្ញាបណ្ណ និងមូលហេតុយឺត តាមទំហំ។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Cambodia-2023.pdf#page=12', policyUrl:'https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=316' },
+            { code:'AS-A01', stage:'after', stageLabel:'៣. ក្រោយចុះបញ្ជី', country:'ម៉ាឡេស៊ី', survey:'ពេលលើបទប្បញ្ញត្តិ 2.5%/6.7% • ជួបពន្ធ 19.0%/33.1% • ក្រៅផ្លូវការ 40.4%/18.1% • រកទុន 18.7%/11.1% [W01]', policy:'ច្បាប់ Government Service Efficiency Commitment Act 2025 ពិនិត្យបទប្បញ្ញត្តិឡើងវិញ [P02, §3.3]', caveat:'គ្មានតួលេខបន្តអាជ្ញាបណ្ណតាមទំហំសហគ្រាស។', action:'កាត់បន្ថយការសុំឯកសារដដែល និងរំលឹកមុនដល់ថ្ងៃកំណត់។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Malaysia-2024.pdf#page=12', policyUrl:'https://www.oecd.org/en/publications/oecd-economic-surveys-malaysia-2026_9ab6b826-en/full-report/boosting-productivity-through-openness-smarter-regulation-and-digitalisation_90193963.html' },
+            { code:'AS-A02', stage:'after', stageLabel:'៣. ក្រោយចុះបញ្ជី', country:'វៀតណាម', survey:'ពេលលើបទប្បញ្ញត្តិ 4.5%/4.4% • ជួបពន្ធ 20.3%/26.8% • ក្រៅផ្លូវការ 39.6%/34.2% • រកទុន 17.8%/30.7% [W02]', policy:'ប្រកាសពន្ធ/សន្តិសុខសង្គមអនឡាញ និង SME Development Fund [P11, PDF 488]', caveat:'មិនអាចសន្និដ្ឋានថាបញ្ហាទាំងនេះកើតពីការទទួលអាជ្ញាបណ្ណទេ។', action:'ជួយធ្វើគណនេយ្យ ប្រកាសពន្ធអនឡាញ និងណែនាំទៅប្រភពទុន។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Viet-Nam-2023.pdf#page=12', policyUrl:'https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=488' },
+            { code:'AS-A03', stage:'after', stageLabel:'៣. ក្រោយចុះបញ្ជី', country:'ឥណ្ឌូណេស៊ី', survey:'ពេលលើបទប្បញ្ញត្តិ 1.0%/1.6% • ជួបពន្ធ 3.7%/16.7% • ក្រៅផ្លូវការ 53.1%/64.0% • រកទុន 32.3%/22.5% [W03]', policy:'ត្រួតពិនិត្យតាមស្តង់ដារពេលអាជីវកម្មដំណើរការ [P03, មាត្រា 131]', caveat:'គ្មានតួលេខបន្តអាជ្ញាបណ្ណ ឬផុតសិទ្ធិលើកទឹកចិត្តទេ។', action:'រៀបចំការត្រួតពិនិត្យតាមកម្រិតហានិភ័យ និងផ្តល់ប្រឹក្សាពន្ធ។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Indonesia-2023.pdf#page=12', policyUrl:'https://jdih-storage.bkpm.go.id/jdih/jdih/2025PP28Eng-.pdf#page=50' },
+            { code:'AS-A04', stage:'after', stageLabel:'៣. ក្រោយចុះបញ្ជី', country:'ហ្វីលីពីន', survey:'ពេលលើបទប្បញ្ញត្តិ 6.8%/8.4% • ជួបពន្ធ 69.1%/81.0% • ក្រៅផ្លូវការ 36.4%/30.5% • រកទុន 13.9%/9.1% [W04]', policy:'សារាចរ MC 2026-055 ជំរុញឱ្យមានការិយាល័យ BPLO [P07, 21/10/2026]', caveat:'គ្មានតួលេខបន្តអាជ្ញាបណ្ណតាមទំហំសហគ្រាស។', action:'កំណត់មន្ត្រីទទួលបន្ទុក និងឱ្យបន្តអាជ្ញាបណ្ណតាមអនឡាញ។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Philippines-2023.pdf#page=12', policyUrl:'https://pia.gov.ph/press-release/dilg-urges-lgus-to-establish-dedicated-business-permit-offices-permanent-licensing-positions/' },
+            { code:'AS-A05', stage:'after', stageLabel:'៣. ក្រោយចុះបញ្ជី', country:'ឡាវ', survey:'ពេលលើបទប្បញ្ញត្តិ 19.9%/21.0% • ជួបពន្ធ 92.5%/93.6% • ក្រៅផ្លូវការ 48.2%/59.5% • រកទុន 15.3%/11.5% [W05]', policy:'ជំហានខ្លះអាចធ្វើក្រោយចុះបញ្ជី តែលក្ខខណ្ឌសុវត្ថិភាពនៅតែត្រួតពិនិត្យ [P08, PDF 15]', caveat:'គ្មានតួលេខបន្តអាជ្ញាបណ្ណតាមទំហំសហគ្រាស។', action:'កាត់បន្ថយការត្រួតពិនិត្យស្ទួន តាមដានពន្ធ និងការប្រកួតប្រជែង។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Lao-Pdr-2024.pdf#page=12', policyUrl:'https://documents1.worldbank.org/curated/en/099011626165017142/pdf/P164813-ba10ba3e-31c6-4a39-ac96-1e5fb3938ba5.pdf#page=15' },
+            { code:'AS-A06', stage:'after', stageLabel:'៣. ក្រោយចុះបញ្ជី', country:'សិង្ហបុរី', survey:'ពេលលើបទប្បញ្ញត្តិ 5.8%/7.5% • ជួបពន្ធ 1.4%/5.0% • ក្រៅផ្លូវការ 14.9%/12.9% • រកទុន 2.6%/2.9% [W06]', policy:'បន្ត/កែ/លុបអាជ្ញាបណ្ណ SFA តាម GoBusiness Dashboard និងប្រើ myTax Portal [P13, P12]', caveat:'សេវា GoBusiness ថ្មីសម្រាប់តែ SFA។', action:'បង្កើតកន្លែងបន្ត/កែអាជ្ញាបណ្ណអនឡាញ និងណែនាំកម្មវិធីគណនេយ្យ។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Singapore-2023.pdf#page=12', policyUrl:'https://licence1.business.gov.sg/licence1/announcement/showNews.action?announcementID=2609091001004041' },
+            { code:'AS-A07', stage:'after', stageLabel:'៣. ក្រោយចុះបញ្ជី', country:'កម្ពុជា (គោលប្រៀបធៀប)', isCambodia:true, survey:'ពេលលើបទប្បញ្ញត្តិ 5.5%/8.7% • ជួបពន្ធ 54.3%/76.0% • ក្រៅផ្លូវការ 67.8%/59.2% • រកទុន 0.0%/0.0% [W07]', policy:'ប្រកាសពន្ធ/សន្តិសុខសង្គមអនឡាញ និងសេវាហិរញ្ញវត្ថុ SME [P14, PDF 316–317]', caveat:'គ្មានតួលេខបន្តអាជ្ញាបណ្ណ ឬការផុតសិទ្ធិលើកទឹកចិត្តទេ។', action:'នៅខែទី 3, 6 និង 12 សួរពីពេលអនុវត្តច្បាប់ ពន្ធ ការបន្តអាជ្ញាបណ្ណ និងការលើកទឹកចិត្ត។', wbUrl:'https://www.enterprisesurveys.org/content/dam/enterprisesurveys/documents/country/Cambodia-2023.pdf#page=12', policyUrl:'https://www.eria.org/uploads/ASPI_2024-Full_report-upload-25Sep.pdf#page=316' }
+        ];
+
+        // ================= 4. PROGRESSIVE TREE STATE (SINGLE-PATH AUTO-COLLAPSE) =================
+        let selectedStage = null;   // 'before' | 'during' | 'after'
+        let selectedIssue = null;   // 'B01' .. 'A06'
+        let selectedBranch = null;  // 1 | 2 | 3 | 4
+
+        function resetTree(event) {
+            if (event) event.stopPropagation();
+            selectedStage = null;
+            selectedIssue = null;
+            selectedBranch = null;
+            renderTreeState(false);
+            zoomCanvas('fit');
+        }
+
+        function selectStage(stageKey, event) {
+            if (event) event.stopPropagation();
+            if (selectedStage === stageKey) {
+                selectedStage = null;
+                selectedIssue = null;
+                selectedBranch = null;
+            } else {
+                selectedStage = stageKey;
+                selectedIssue = null;
+                selectedBranch = null;
+            }
+            renderTreeState(true, selectedStage ? 'colLevel3' : 'colLevel2');
+        }
+
+        function selectIssue(code, event) {
+            if (event) event.stopPropagation();
+            if (selectedIssue === code) {
+                selectedIssue = null;
+                selectedBranch = null;
+            } else {
+                selectedIssue = code;
+                selectedBranch = null;
+            }
+            renderTreeState(true, selectedIssue ? 'colLevel4' : 'colLevel3');
+        }
+
+        function selectBranch(branchNum, event) {
+            if (event) event.stopPropagation();
+            selectedBranch = (selectedBranch === branchNum) ? null : branchNum;
+            renderTreeState(true, selectedBranch ? 'colLevel5' : 'colLevel4');
+        }
+
+        function renderTreeState(shouldPan = true, focusColId = null) {
+            // Update Level 2 stage states
+            ['before', 'during', 'after'].forEach(k => {
+                const el = document.getElementById('node_stage_' + k);
+                if (!el) return;
+                el.classList.toggle('active', selectedStage === k);
+                el.classList.toggle('dimmed', Boolean(selectedStage && selectedStage !== k));
+            });
+
+            const col3 = document.getElementById('colLevel3');
+            const col4 = document.getElementById('colLevel4');
+            const col5 = document.getElementById('colLevel5');
+
+            // Render Level 3 (Problems in selected stage)
+            if (!selectedStage) {
+                col3.classList.add('col-hidden');
+                col3.innerHTML = '';
+            } else {
+                const stageIssues = issuesData.filter(i => i.stageKey === selectedStage);
+                const sColor = stageMeta[selectedStage].color;
+                col3.classList.remove('col-hidden');
+                col3.innerHTML = `
+                    <div class="tree-col-header">កម្រិតទី ៣ • បញ្ហាក្នុងដំណាក់កាល (${stageIssues.length} ប្រអប់)</div>
+                    ${stageIssues.map(item => `
+                        <div class="problem-box ${selectedIssue === item.code ? 'active' : (selectedIssue ? 'dimmed' : '')}"
+                             id="node_issue_${item.code}"
+                             onclick="selectIssue('${item.code}', event)">
+                            <div class="problem-top">
+                                <span class="problem-code" style="background:${sColor};">${item.code}</span>
+                                <span style="font-size:0.54rem; font-weight:700; color:var(--text-muted);">${selectedIssue === item.code ? 'កំពុងបើក ▸' : 'ចុចមើល ៤ មែក ▸'}</span>
+                            </div>
+                            <div class="problem-title">${item.problem}</div>
+                            <div class="problem-sub">✔ ${item.solution.length > 72 ? item.solution.substring(0, 72) + '…' : item.solution}</div>
+                            <div class="expand-dot">▸</div>
+                        </div>
+                    `).join('')}
+                `;
+            }
+
+            // Render Level 4 (4 Analysis Branches for selected problem)
+            const issueObj = issuesData.find(i => i.code === selectedIssue);
+            if (!issueObj) {
+                col4.classList.add('col-hidden');
+                col4.innerHTML = '';
+            } else {
+                col4.classList.remove('col-hidden');
+                const instTags = issueObj.institutions.map(n => `<span class="inst-tag">🏛️ ${n}</span>`).join('');
+                col4.innerHTML = `
+                    <div class="tree-col-header">កម្រិតទី ៤ • ការវិភាគលម្អិត ${issueObj.code} (ចុចប្រអប់ដើម្បីបើកប្រភព)</div>
+
+                    <div class="detail-box branch-1 ${selectedBranch === 1 ? 'active' : ''}" id="node_branch_1" onclick="selectBranch(1, event)">
+                        <div class="detail-head">
+                            <span class="detail-badge">១. ដំណោះស្រាយសម្រាប់កម្ពុជា</span>
+                            <span class="link-hint-pill">📋 សំណួរ & អនុវត្ត ▸</span>
+                        </div>
+                        <div class="detail-text">
+                            <strong>ដំណោះស្រាយ៖</strong> ${issueObj.solution}<br>
+                            <strong>វិធីអនុវត្ត៖</strong> ${issueObj.implementation}
+                        </div>
+                        <div class="expand-dot">▸</div>
+                    </div>
+
+                    <div class="detail-box branch-2 ${selectedBranch === 2 ? 'active' : ''}" id="node_branch_2" onclick="selectBranch(2, event)">
+                        <div class="detail-head">
+                            <span class="detail-badge">២. គំរូអាស៊ាន</span>
+                            <span class="link-hint-pill">🔗 ប្រភព ${issueObj.aseanRefs.join(', ')} ▸</span>
+                        </div>
+                        <div class="detail-text">${issueObj.aseanExample}</div>
+                        <div class="expand-dot">▸</div>
+                    </div>
+
+                    <div class="detail-box branch-3 ${selectedBranch === 3 ? 'active' : ''}" id="node_branch_3" onclick="selectBranch(3, event)">
+                        <div class="detail-head">
+                            <span class="detail-badge">៣. ទិន្នន័យ និងសំណើតាមដាន WB</span>
+                            <span class="link-hint-pill">📈 ប្រភព ${issueObj.wbRefs.join(', ')} ▸</span>
+                        </div>
+                        <div class="detail-text">
+                            ${issueObj.wbDetail}<br>
+                            <span style="color:var(--text-muted);"><strong>ភាពគ្រប់គ្រាន់៖</strong> ${issueObj.sufficiency}</span>
+                        </div>
+                        <div class="expand-dot">▸</div>
+                    </div>
+
+                    <div class="detail-box branch-4 ${selectedBranch === 4 ? 'active' : ''}" id="node_branch_4" onclick="selectBranch(4, event)">
+                        <div class="detail-head">
+                            <span class="detail-badge">៤. គំរូអន្តរជាតិ និងស្ថាប័ន</span>
+                            <span class="link-hint-pill">🌐 ឯកសារ ${issueObj.intlRefs.join(', ')} ▸</span>
+                        </div>
+                        <div class="detail-text">${issueObj.intlSummary}</div>
+                        <div class="inst-tags">${instTags}</div>
+                        <div class="expand-dot">▸</div>
+                    </div>
+                `;
+            }
+
+            // Render Level 5 (Linked Sources / Action Details for selected branch)
+            if (!issueObj || !selectedBranch) {
+                col5.classList.add('col-hidden');
+                col5.innerHTML = '';
+            } else {
+                col5.classList.remove('col-hidden');
+                if (selectedBranch === 1) {
+                    col5.innerHTML = `
+                        <div class="tree-col-header">កម្រិតទី ៥ • ចំណុចត្រូវសួរ & ប្រមូលសម្រាប់ អ.ស.ត.ម.</div>
+                        <div class="source-box is-info" id="node_source_0">
+                            <div class="source-top">
+                                <span class="source-code-badge" style="background:#15803d;">❓ សំណួរត្រូវសួរបន្ថែម</span>
+                                <span style="font-size:0.56rem; font-weight:700; color:var(--text-muted);">${issueObj.code}</span>
+                            </div>
+                            <div class="source-title">${issueObj.question}</div>
+                            <div class="source-meta"><strong>📋 ព័ត៌មានត្រូវប្រមូល៖</strong> ${issueObj.dataToCollect}</div>
+                            <div class="source-meta"><strong>🎯 សំណើដំណាក់កាល៖</strong> ${stageMeta[issueObj.stageKey].action}</div>
+                        </div>
+                    `;
+                } else {
+                    const codes = selectedBranch === 2 ? issueObj.aseanRefs
+                        : selectedBranch === 3 ? issueObj.wbRefs
+                        : issueObj.intlRefs;
+                    const isWbBranch = selectedBranch === 3;
+                    const headerTxt = selectedBranch === 2 ? 'កម្រិតទី ៥ • តំណឯកសារគំរូអាស៊ាន'
+                        : selectedBranch === 3 ? 'កម្រិតទី ៥ • តំណរបាយការណ៍ WB & ក្រាប'
+                        : 'កម្រិតទី ៥ • តំណឯកសារអន្តរជាតិ (OECD/ERIA/WB)';
+
+                    const cardsHtml = codes.map((c, idx) => {
+                        const r = refsMap[c];
+                        if (!r) return '';
+                        return `
+                            <div class="source-box ${r.type === 'W' ? 'is-wb' : ''}" id="node_source_${idx}">
+                                <div class="source-top">
+                                    <span class="source-code-badge">${r.code} • ${r.flag || ''} ${r.country}</span>
+                                    <span style="font-size:0.53rem; font-weight:700; color:var(--text-muted);">${r.org}</span>
+                                </div>
+                                <div class="source-title">${r.title}</div>
+                                <div class="source-meta"><strong>📍 ទំព័រ/ផ្នែក៖</strong> ${r.pages}<br>${r.note}</div>
+                                <div class="source-actions">
+                                    <a class="ext-link-btn" href="${r.url}" target="_blank" rel="noopener noreferrer">🔗 បើកឯកសារដើម ↗</a>
+                                    ${r.altUrl ? `<a class="ext-link-btn secondary" href="${r.altUrl}" target="_blank" rel="noopener noreferrer">📄 ${r.altLabel || 'តំណជំនួស'} ↗</a>` : ''}
+                                    ${r.type === 'W' ? `<button class="ext-link-btn secondary" onclick="openModal('modalAseanData', '${issueObj.defaultIndicator}')">📊 មើលក្រាប ${issueObj.defaultIndicator}</button>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    const extraChartCard = isWbBranch ? `
+                        <div class="source-box is-wb" id="node_source_${codes.length}">
+                            <div class="source-top">
+                                <span class="source-code-badge" style="background:#b45309;">📊 ប្រៀបធៀបអាស៊ាន ៧ ប្រទេស</span>
+                                <span style="font-size:0.55rem; font-weight:700;">${issueObj.defaultIndicator}</span>
+                            </div>
+                            <div class="source-meta"><strong>📋 ព័ត៌មានត្រូវប្រមូលបន្ថែម៖</strong> ${issueObj.dataToCollect}</div>
+                            <div class="source-actions">
+                                <button class="ext-link-btn" style="background:#d97706;" onclick="openModal('modalAseanData', '${issueObj.defaultIndicator}')">📊 បើកក្រាបប្រៀបធៀប ${issueObj.defaultIndicator} ↗</button>
+                                <button class="ext-link-btn secondary" onclick="openModal('modalCases', '${issueObj.stageKey}')">🌏 មើលករណីអាស៊ាន ៧</button>
+                            </div>
+                        </div>
+                    ` : '';
+
+                    col5.innerHTML = `<div class="tree-col-header">${headerTxt}</div>${cardsHtml}${extraChartCard}`;
+                }
+            }
+
+            renderBreadcrumbs();
+            updateBannerFromSelection();
+
+            requestAnimationFrame(() => {
+                redrawConnectors();
+                if (shouldPan && focusColId) panToColumn(focusColId);
+            });
+        }
+
+        function renderBreadcrumbs() {
+            const bar = document.getElementById('breadcrumbBar');
+            const parts = [];
+            parts.push(`<button class="crumb-btn" onclick="resetTree(event)">🏠 បញ្ហាទាំងអស់ (១៦)</button>`);
+            if (selectedStage) {
+                parts.push(`<span>›</span>`);
+                parts.push(`<button class="crumb-btn" onclick="selectedIssue=null; selectedBranch=null; renderTreeState(true,'colLevel3');">${stageMeta[selectedStage].label}</button>`);
+            }
+            if (selectedIssue) {
+                parts.push(`<span>›</span>`);
+                parts.push(`<button class="crumb-btn" onclick="selectedBranch=null; renderTreeState(true,'colLevel4');">${selectedIssue}</button>`);
+            }
+            if (selectedBranch) {
+                const bNames = { 1:'១. ដំណោះស្រាយកម្ពុជា', 2:'២. គំរូអាស៊ាន', 3:'៣. ទិន្នន័យ WB', 4:'៤. អន្តរជាតិ និងស្ថាប័ន' };
+                parts.push(`<span>›</span>`);
+                parts.push(`<span class="crumb-current">${bNames[selectedBranch]}</span>`);
+            }
+            bar.innerHTML = parts.join('');
+        }
+
+        function updateBannerFromSelection() {
+            const icon = document.getElementById('autoSeqBannerIcon');
+            const title = document.getElementById('autoSeqBannerTitle');
+            const desc = document.getElementById('autoSeqBannerDesc');
+            const issueObj = issuesData.find(i => i.code === selectedIssue);
+            if (issueObj) {
+                icon.innerText = issueObj.stageKey === 'before' ? '1️⃣' : issueObj.stageKey === 'during' ? '2️⃣' : '3️⃣';
+                title.innerText = `${issueObj.code} (${stageMeta[issueObj.stageKey].short})៖ ${issueObj.problem}`;
+                desc.innerText = `ដំណោះស្រាយ៖ ${issueObj.solution}`;
+            } else if (selectedStage) {
+                icon.innerText = selectedStage === 'before' ? '1️⃣' : selectedStage === 'during' ? '2️⃣' : '3️⃣';
+                title.innerText = stageMeta[selectedStage].label;
+                desc.innerText = 'ចុចលើប្រអប់បញ្ហាណាមួយនៅកម្រិតទី ៣ ដើម្បីពង្រីក ៤ មែកវិភាគលម្អិត';
+            } else {
+                icon.innerText = '🧭';
+                title.innerText = 'លំហូរបញ្ហា SME ទាំង ១៦ (ចុចដើម្បីពង្រីកមែក)';
+                desc.innerText = 'ចុចលើដំណាក់កាល ➔ ជ្រើសបញ្ហា ➔ មើល ៤ ប្រអប់វិភាគ ➔ ចុចបើកតំណប្រភពឯកសារ';
+            }
+        }
+
+        // ================= 5. DYNAMIC SVG BÉZIER CONNECTORS & PARTICLES =================
+        let particleTimers = [];
+
+        function clearSvgState() {
+            particleTimers.forEach(t => clearInterval(t));
+            particleTimers = [];
+            document.getElementById('svgCanvas').innerHTML = '';
+        }
+
+        function getAnchor(el, side) {
+            const cRect = document.getElementById('canvasContainer').getBoundingClientRect();
+            const r = el.getBoundingClientRect();
+            const x = ((side === 'right' ? r.right : r.left) - cRect.left) / scale;
+            const y = (r.top + r.height / 2 - cRect.top) / scale;
+            return { x, y };
+        }
+
+        function drawCurve(svg, fromEl, toEl, color, isActive, isDashed = false) {
+            if (!fromEl || !toEl) return null;
+            const p1 = getAnchor(fromEl, 'right');
+            const p2 = getAnchor(toEl, 'left');
+            const dx = Math.max(40, (p2.x - p1.x) * 0.52);
+            const d = `M ${p1.x} ${p1.y} C ${p1.x + dx} ${p1.y}, ${p2.x - dx} ${p2.y}, ${p2.x} ${p2.y}`;
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', d);
+            path.setAttribute('stroke', color);
+            path.setAttribute('class', `tree-link ${isActive ? 'active' : ''} ${isDashed ? 'dashed' : ''}`);
+            svg.appendChild(path);
+
+            if (isActive) {
+                const len = path.getTotalLength();
+                if (!isDashed) {
+                    path.style.strokeDasharray = `${len}`;
+                    path.style.strokeDashoffset = `${len}`;
+                    path.getBoundingClientRect();
+                    path.style.transition = 'stroke-dashoffset 0.55s ease-out';
+                    path.style.strokeDashoffset = '0';
+                }
+                spawnParticle(svg, path, color);
+                const t = setInterval(() => {
+                    if (!document.body.contains(path)) { clearInterval(t); return; }
+                    spawnParticle(svg, path, color);
+                }, 1700);
+                particleTimers.push(t);
+            }
+            return path;
+        }
+
+        function spawnParticle(svg, path, color) {
+            if (!path || !path.getTotalLength) return;
+            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            circle.setAttribute('r', '5');
+            circle.setAttribute('class', 'flow-particle');
+            circle.setAttribute('fill', '#ffffff');
+            circle.setAttribute('stroke', color);
+            circle.setAttribute('stroke-width', '2.5');
+            svg.appendChild(circle);
+
+            const length = path.getTotalLength();
+            let start = null;
+            const duration = 1250;
+            function step(ts) {
+                if (!start) start = ts;
+                const progress = (ts - start) / duration;
+                if (progress < 1 && document.body.contains(circle)) {
+                    const pt = path.getPointAtLength(progress * length);
+                    circle.setAttribute('cx', pt.x);
+                    circle.setAttribute('cy', pt.y);
+                    requestAnimationFrame(step);
+                } else {
+                    circle.remove();
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        function redrawConnectors() {
+            clearSvgState();
+            const svg = document.getElementById('svgCanvas');
+            const rootEl = document.getElementById('node_root');
+
+            // Level 1 -> Level 2
+            ['before', 'during', 'after'].forEach(k => {
+                const stEl = document.getElementById('node_stage_' + k);
+                drawCurve(svg, rootEl, stEl, stageMeta[k].color, selectedStage === k);
+            });
+
+            // Level 2 -> Level 3
+            if (selectedStage) {
+                const stEl = document.getElementById('node_stage_' + selectedStage);
+                const sColor = stageMeta[selectedStage].color;
+                issuesData.filter(i => i.stageKey === selectedStage).forEach(item => {
+                    const pEl = document.getElementById('node_issue_' + item.code);
+                    drawCurve(svg, stEl, pEl, sColor, selectedIssue === item.code);
+                });
+            }
+
+            // Level 3 -> Level 4
+            if (selectedIssue) {
+                const pEl = document.getElementById('node_issue_' + selectedIssue);
+                const branchColors = { 1:'#16a34a', 2:'#2563eb', 3:'#d97706', 4:'#7c3aed' };
+                [1, 2, 3, 4].forEach(b => {
+                    const bEl = document.getElementById('node_branch_' + b);
+                    drawCurve(svg, pEl, bEl, branchColors[b], selectedBranch === b || !selectedBranch);
+                });
+            }
+
+            // Level 4 -> Level 5
+            if (selectedIssue && selectedBranch) {
+                const bEl = document.getElementById('node_branch_' + selectedBranch);
+                const branchColors = { 1:'#16a34a', 2:'#2563eb', 3:'#d97706', 4:'#7c3aed' };
+                document.querySelectorAll('#colLevel5 .source-box').forEach(srcEl => {
+                    drawCurve(svg, bEl, srcEl, branchColors[selectedBranch], true, true);
+                });
+            }
+        }
+
+        function panToColumn(colId) {
+            const colEl = document.getElementById(colId);
+            if (!colEl) return;
+            const vpRect = viewport.getBoundingClientRect();
+            const r = colEl.getBoundingClientRect();
+            // Center the newly opened column + a bit of its parent column on the left
+            const targetCenterX = viewport.scrollLeft + (r.left - vpRect.left) + r.width * 0.35;
+            const targetScrollLeft = Math.max(0, targetCenterX - viewport.clientWidth / 2);
+            viewport.scrollTo({ left: targetScrollLeft, behavior: 'smooth' });
+        }
+
+        // ================= 6. AUTO-SEQUENCE PRESENTATION MODE =================
+        let flowTimer = null;
+        let isFlowRunning = false;
+        let isFlowPaused = false;
+        let seqIdx = -1;
+
+        function startFlow() {
+            if (isFlowRunning) return;
+            const resuming = isFlowPaused;
+            isFlowRunning = true;
+            isFlowPaused = false;
+            updateFlowButtonsUI('running');
+            document.getElementById('autoSeqBanner').classList.add('pinned');
+
+            if (!resuming) {
+                if (seqIdx < 0 || seqIdx >= issuesData.length - 1) seqIdx = 0;
+                showSequenceItem(seqIdx);
+            } else {
+                nextSequenceStep(true);
+            }
+
+            clearInterval(flowTimer);
+            flowTimer = setInterval(() => nextSequenceStep(true), 6500);
+        }
+
+        function pauseFlow() {
+            if (!isFlowRunning) return;
+            isFlowRunning = false;
+            isFlowPaused = true;
+            clearInterval(flowTimer);
+            flowTimer = null;
+            updateFlowButtonsUI('paused');
+        }
+
+        function stopFlow() {
+            isFlowRunning = false;
+            isFlowPaused = false;
+            clearInterval(flowTimer);
+            flowTimer = null;
+            seqIdx = -1;
+            document.getElementById('autoSeqBanner').classList.remove('pinned');
+            updateFlowButtonsUI('stopped');
+            resetTree();
+        }
+
+        function nextSequenceStep(isAuto = false) {
+            seqIdx = (seqIdx + 1) % issuesData.length;
+            showSequenceItem(seqIdx);
+        }
+
+        function showSequenceItem(idx) {
+            const item = issuesData[idx];
+            if (!item) return;
+            selectedStage = item.stageKey;
+            selectedIssue = item.code;
+            selectedBranch = 2; // Highlight ASEAN example + Source link by default during autoplay
+            renderTreeState(true, 'colLevel4');
+        }
+
+        function updateFlowButtonsUI(mode) {
+            const startBtn = document.getElementById('btnBottomStart');
+            const pauseBtn = document.getElementById('btnBottomPause');
+            const stopBtn = document.getElementById('btnBottomStop');
+            const pill = document.getElementById('autoSeqStatusPill');
+            if (mode === 'running') {
+                startBtn.innerText = '▶ Start'; startBtn.style.opacity = '0.5'; startBtn.style.pointerEvents = 'none';
+                pauseBtn.style.opacity = '1'; pauseBtn.style.pointerEvents = 'auto';
+                stopBtn.style.opacity = '1'; stopBtn.style.pointerEvents = 'auto';
+                pill.innerHTML = '<span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:#22c55e; margin-right:5px; box-shadow:0 0 6px #22c55e;"></span>កំពុងដំណើរការ (Running)';
+                pill.style.color = '#86efac'; pill.style.background = 'rgba(34, 197, 94, 0.18)'; pill.style.borderColor = 'rgba(34, 197, 94, 0.35)';
+            } else if (mode === 'paused') {
+                startBtn.innerText = '▶ Resume'; startBtn.style.opacity = '1'; startBtn.style.pointerEvents = 'auto';
+                pauseBtn.style.opacity = '0.5'; pauseBtn.style.pointerEvents = 'none';
+                stopBtn.style.opacity = '1'; stopBtn.style.pointerEvents = 'auto';
+                pill.innerHTML = '<span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:#f59e0b; margin-right:5px; box-shadow:0 0 6px #f59e0b;"></span>បានផ្អាក (Paused)';
+                pill.style.color = '#fcd34d'; pill.style.background = 'rgba(245, 158, 11, 0.18)'; pill.style.borderColor = 'rgba(245, 158, 11, 0.35)';
+            } else {
+                startBtn.innerText = '▶ Start'; startBtn.style.opacity = '1'; startBtn.style.pointerEvents = 'auto';
+                pauseBtn.style.opacity = '0.5'; pauseBtn.style.pointerEvents = 'none';
+                stopBtn.style.opacity = '0.5'; stopBtn.style.pointerEvents = 'none';
+                pill.innerHTML = '<span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:#94a3b8; margin-right:5px;"></span>បានបញ្ឈប់ (Stopped)';
+                pill.style.color = '#94a3b8'; pill.style.background = 'rgba(148, 163, 184, 0.15)'; pill.style.borderColor = 'rgba(148, 163, 184, 0.3)';
+            }
+        }
+
+        // ================= 7. MODALS: ASEAN DATA (70), CASES (21), REFS (22) =================
+        let activeIndicator = 'M02';
+        let activeDataCountry = 'ALL';
+        let activeCaseStage = 'ALL';
+        let activeCaseCountry = 'ALL';
+        let activeRefType = 'ALL';
+
+        function openModal(modalId, param) {
+            closeAllModals();
+            if (modalId === 'modalAseanData') {
+                if (param && indicatorMeta[param]) activeIndicator = param;
+                renderIndicatorPills();
+                renderAseanChart();
+                renderDataCountryFilters();
+                renderSmeDataTable();
+            } else if (modalId === 'modalCases') {
+                activeCaseStage = (param && ['before','during','after'].includes(param)) ? param : 'ALL';
+                renderCaseFilters();
+                renderCasesGrid();
+            } else if (modalId === 'modalRefs') {
+                renderRefTypeFilters();
+                renderRefsTable();
+            }
+            const m = document.getElementById(modalId);
+            if (m) m.classList.add('open');
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+        }
+
+        function fmtVal(v, unit) {
+            if (v === null || v === undefined) return 'n.a.';
+            return unit === '%' ? v.toFixed(1) + '%' : v.toFixed(1) + ' ថ្ងៃ';
+        }
+
+        function renderIndicatorPills() {
+            document.getElementById('indicatorPills').innerHTML = Object.keys(indicatorMeta).map(k => {
+                const m = indicatorMeta[k];
+                return `<button class="filter-pill ${k === activeIndicator ? 'active' : ''}" onclick="activeIndicator='${k}'; renderIndicatorPills(); renderAseanChart();">${k}: ${m.label.substring(0, 26)}${m.label.length > 26 ? '…' : ''}</button>`;
+            }).join('');
+        }
+
+        function renderAseanChart() {
+            const meta = indicatorMeta[activeIndicator];
+            const maxVal = Math.max(meta.unit === '%' ? 100 : 10, ...countriesWB.flatMap(c => c.vals[activeIndicator].filter(v => v !== null)));
+            const rowsHtml = countriesWB.map(c => {
+                const [s, m] = c.vals[activeIndicator];
+                const sW = s === null ? 0 : Math.min(100, (s / maxVal) * 100);
+                const mW = m === null ? 0 : Math.min(100, (m / maxVal) * 100);
+                return `
+                    <div class="bar-country-row ${c.isCambodia ? 'is-cambodia' : ''}">
+                        <div><div class="bar-country-name">${c.flag} ${c.name}</div><div class="bar-country-period">${c.period}</div></div>
+                        <div class="bar-tracks">
+                            <div class="bar-track" title="ធុនតូច: ${fmtVal(s, meta.unit)}"><div class="bar-fill-small" style="width:${sW}%"></div></div>
+                            <div class="bar-track" title="ធុនមធ្យម: ${fmtVal(m, meta.unit)}"><div class="bar-fill-medium" style="width:${mW}%"></div></div>
+                        </div>
+                        <div class="bar-vals"><div>តូច៖ ${fmtVal(s, meta.unit)}</div><div>មធ្យម៖ ${fmtVal(m, meta.unit)}</div></div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('aseanChartPanel').innerHTML = `
+                <div class="chart-title-row">
+                    <div>
+                        <div style="font-size:0.72rem; font-weight:800; color:var(--text-title);">${activeIndicator} — ${meta.label} (${meta.stage})</div>
+                        <div style="font-size:0.56rem; color:var(--text-muted); margin-top:2px;">${meta.en} • ${meta.note}</div>
+                    </div>
+                    <div class="chart-legend">
+                        <span><span class="legend-dot" style="background:#2563eb;"></span>ធុនតូច (5–19)</span>
+                        <span><span class="legend-dot" style="background:#7c3aed;"></span>ធុនមធ្យម (20–99)</span>
+                        <span><span class="legend-dot" style="background:#d97706;"></span>កម្ពុជា</span>
+                    </div>
+                </div>
+                <div class="bar-rows">${rowsHtml}</div>
+            `;
+        }
+
+        function renderDataCountryFilters() {
+            const opts = [{ id:'ALL', label:'ទាំង ៧ ប្រទេស (៧០)' }, ...countriesWB.map(c => ({ id:c.wCode, label:`${c.flag} ${c.name.replace(' (គោលប្រៀបធៀប)', '')}` }))];
+            document.getElementById('dataCountryFilters').innerHTML = opts.map(o => `<button class="filter-pill ${o.id === activeDataCountry ? 'active' : ''}" onclick="activeDataCountry='${o.id}'; renderDataCountryFilters(); renderSmeDataTable();">${o.label}</button>`).join('');
+        }
+
+        function renderSmeDataTable() {
+            const rows = [];
+            countriesWB.forEach(c => {
+                if (activeDataCountry !== 'ALL' && c.wCode !== activeDataCountry) return;
+                Object.keys(indicatorMeta).forEach(mKey => {
+                    const meta = indicatorMeta[mKey];
+                    const [s, m] = c.vals[mKey];
+                    const isP13 = c.page13Keys && c.page13Keys.includes(mKey);
+                    const pdfUrl = isP13 ? c.url13 : c.url12;
+                    rows.push(`
+                        <tr class="${c.isCambodia ? 'row-cambodia' : ''}">
+                            <td style="font-family:'Inter',sans-serif; font-weight:700; white-space:nowrap;">${c.wCode}-${mKey}</td>
+                            <td style="white-space:nowrap;">${c.flag} ${c.name}</td>
+                            <td style="white-space:nowrap;">${c.period}</td>
+                            <td style="white-space:nowrap;">${meta.stage}</td>
+                            <td>${meta.label}</td>
+                            <td style="font-family:'Inter',sans-serif; font-weight:700; white-space:nowrap;">${fmtVal(s, meta.unit)}</td>
+                            <td style="font-family:'Inter',sans-serif; font-weight:700; white-space:nowrap;">${fmtVal(m, meta.unit)}</td>
+                            <td style="white-space:nowrap;"><a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:none;">${c.wCode} (ទំ.${isP13 ? 13 : 12}) ↗</a></td>
+                        </tr>
+                    `);
+                });
+            });
+            document.getElementById('smeDataTbody').innerHTML = rows.join('');
+        }
+
+        function renderCaseFilters() {
+            const stages = [{ id:'ALL', label:'គ្រប់ដំណាក់កាល (២១)' }, { id:'before', label:'១. មុនចុះបញ្ជី (៧)' }, { id:'during', label:'២. ពេលដាក់ពាក្យ (៧)' }, { id:'after', label:'៣. ក្រោយចុះបញ្ជី (៧)' }];
+            document.getElementById('caseStageFilters').innerHTML = stages.map(s => `<button class="filter-pill ${s.id === activeCaseStage ? 'active' : ''}" onclick="activeCaseStage='${s.id}'; renderCaseFilters(); renderCasesGrid();">${s.label}</button>`).join('');
+            const cNames = ['ALL', ...countriesWB.map(c => c.name)];
+            document.getElementById('caseCountryFilters').innerHTML = cNames.map(n => `<button class="filter-pill ${n === activeCaseCountry ? 'active' : ''}" onclick="activeCaseCountry='${n}'; renderCaseFilters(); renderCasesGrid();">${n === 'ALL' ? 'ទាំង ៧ ប្រទេស' : n.replace(' (គោលប្រៀបធៀប)', '')}</button>`).join('');
+        }
+
+        function renderCasesGrid() {
+            const list = aseanCases.filter(c => (activeCaseStage === 'ALL' || c.stage === activeCaseStage) && (activeCaseCountry === 'ALL' || c.country === activeCaseCountry));
+            document.getElementById('casesGrid').innerHTML = list.map(c => `
+                <div class="case-card ${c.isCambodia ? 'is-cambodia' : ''}">
+                    <div class="case-card-head"><span class="case-code">${c.code} • ${c.stageLabel}</span><strong style="font-size:0.66rem; color:var(--text-title);">${c.country}</strong></div>
+                    <div class="case-text"><strong>📊 លទ្ធផលស្ទង់មតិ៖</strong> ${c.survey}</div>
+                    <div class="case-text"><strong>🏛️ វិធានការរដ្ឋ៖</strong> ${c.policy}</div>
+                    <div class="case-text"><strong>🎯 អ្វីដែល អ.ស.ត.ម. អាចធ្វើ៖</strong> ${c.action}</div>
+                    <div class="case-text" style="color:var(--text-muted);"><strong>⚠️ ចំណាំបកស្រាយ៖</strong> ${c.caveat}</div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:auto; padding-top:4px;">
+                        <a class="ext-link-btn" href="${c.wbUrl}" target="_blank" rel="noopener noreferrer">📈 World Bank PDF ↗</a>
+                        <a class="ext-link-btn secondary" href="${c.policyUrl}" target="_blank" rel="noopener noreferrer">📄 ឯកសារគោលនយោបាយ ↗</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderRefTypeFilters() {
+            const types = [{ id:'ALL', label:'ទាំងអស់ (២២)' }, { id:'W', label:'📊 World Bank (W01–W07)' }, { id:'P', label:'📄 គោលនយោបាយ (P01–P15)' }];
+            document.getElementById('refTypeFilters').innerHTML = types.map(t => `<button class="filter-pill ${t.id === activeRefType ? 'active' : ''}" onclick="activeRefType='${t.id}'; renderRefTypeFilters(); renderRefsTable();">${t.label}</button>`).join('');
+        }
+
+        function renderRefsTable() {
+            const q = (document.getElementById('refSearchInput').value || '').trim().toLowerCase();
+            const list = refsData.filter(r => {
+                if (activeRefType !== 'ALL' && r.type !== activeRefType) return false;
+                if (!q) return true;
+                return `${r.code} ${r.country} ${r.org} ${r.title} ${r.pages} ${r.note}`.toLowerCase().includes(q);
+            });
+            document.getElementById('refsTbody').innerHTML = list.map(r => `
+                <tr class="${r.isCambodia ? 'row-cambodia' : ''}">
+                    <td style="font-family:'Inter',sans-serif; font-weight:800; white-space:nowrap;">${r.code}</td>
+                    <td style="white-space:nowrap;">${r.flag || ''} ${r.country}</td>
+                    <td>${r.org}</td>
+                    <td style="font-weight:600;">${r.title}</td>
+                    <td>${r.pages}</td>
+                    <td>${r.note}</td>
+                    <td style="white-space:nowrap;">
+                        <a href="${r.url}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:none;">បើកឯកសារ ↗</a>
+                        ${r.altUrl ? `<br><a href="${r.altUrl}" target="_blank" rel="noopener noreferrer" style="color:#0f766e; font-size:0.53rem; font-weight:700; text-decoration:none;">តំណជំនួស ↗</a>` : ''}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ================= 8. THEME, FULLSCREEN, PDF, ZOOM & DRAG-TO-PAN =================
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.getAttribute('data-theme') === 'dark';
+            html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('btnThemeToggle').innerHTML = isDark ? '🌙' : '☀️';
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+            else if (document.exitFullscreen) document.exitFullscreen();
+        }
+
+        function exportStaticPdf() {
+            closeAllModals();
+            const restore = () => {
+                window.removeEventListener('afterprint', restore);
+                setTimeout(() => { zoomCanvas('fit'); redrawConnectors(); }, 150);
+            };
+            window.addEventListener('afterprint', restore);
+            setTimeout(() => window.print(), 150);
+        }
+
+        const MIN_SCALE = 0.4;
+        const MAX_SCALE = 2.0;
+        const ART_W = 2420;
+        const ART_H = 1120;
+
+        let scale = 1;
+        let panX = 0;
+        let panY = 0;
+        let isPanning = false;
+        let hasDragged = false;
+        let justDragged = false;
+        let panStartX = 0;
+        let panStartY = 0;
+        let startScrollLeft = 0;
+        let startScrollTop = 0;
+
+        const viewport = document.getElementById('viewportMain');
+        const outerShell = document.getElementById('canvasOuterShell');
+        const scaler = document.getElementById('canvasScaler');
+
+        function getHeaderClearance() {
+            return window.innerWidth <= 1460 ? 124 : 78;
+        }
+
+        function updateTransform() {
+            if (scaler) scaler.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+            const lbl = document.getElementById('btnZoomLevel');
+            if (lbl) lbl.innerText = Math.round(scale * 100) + '%';
+        }
+
+        function applyCanvasLayout(preserveAnchor) {
+            const vw = viewport.clientWidth;
+            const vh = viewport.clientHeight;
+            const headerH = getHeaderClearance();
+            const prevScale = preserveAnchor ? preserveAnchor.prevScale : scale;
+            const prevPanX = panX;
+            const prevPanY = panY;
+
+            panX = 36;
+            panY = Math.max(headerH + 8, Math.round(headerH + (vh - headerH - 24 - ART_H * scale) / 2));
+
+            const totalW = Math.max(vw, Math.ceil(panX + ART_W * scale + 80));
+            const totalH = Math.max(vh, Math.ceil(panY + ART_H * scale + 80));
+            outerShell.style.width = totalW + 'px';
+            outerShell.style.height = totalH + 'px';
+            updateTransform();
+
+            if (preserveAnchor) {
+                const artX = (viewport.scrollLeft + preserveAnchor.vpX - prevPanX) / prevScale;
+                const artY = (viewport.scrollTop + preserveAnchor.vpY - prevPanY) / prevScale;
+                viewport.scrollLeft = Math.max(0, panX + artX * scale - preserveAnchor.vpX);
+                viewport.scrollTop = Math.max(0, panY + artY * scale - preserveAnchor.vpY);
+            } else {
+                // On initial fit, keep Level 1 & Level 2 cleanly in view on the left
+                viewport.scrollLeft = 0;
+                viewport.scrollTop = Math.max(0, Math.round((totalH - vh) / 2));
+            }
+        }
+
+        function zoomCanvas(mode) {
+            const vw = viewport.clientWidth;
+            const vh = viewport.clientHeight;
+            const headerH = getHeaderClearance();
+            if (mode === 'fit') {
+                // Fit comfortably so user sees active columns at readable size
+                const visibleWidth = selectedBranch ? 2360 : selectedIssue ? 1860 : selectedStage ? 1280 : 900;
+                const fitX = (vw - 60) / visibleWidth;
+                const fitY = (vh - headerH - 40) / ART_H;
+                scale = Math.max(MIN_SCALE, Math.min(fitX, fitY, 1.05));
+                applyCanvasLayout(null);
+            } else if (typeof mode === 'number') {
+                const prevScale = scale;
+                scale = Math.max(MIN_SCALE, Math.min(mode, MAX_SCALE));
+                applyCanvasLayout({ prevScale, vpX: vw / 2, vpY: vh / 2 });
+            }
+            requestAnimationFrame(redrawConnectors);
+        }
+
+        function zoomStep(delta, anchorX, anchorY) {
+            const prevScale = scale;
+            const nextScale = Math.max(MIN_SCALE, Math.min(Math.round((scale + delta) * 100) / 100, MAX_SCALE));
+            if (nextScale === prevScale) return;
+            scale = nextScale;
+            applyCanvasLayout({
+                prevScale,
+                vpX: typeof anchorX === 'number' ? anchorX : viewport.clientWidth / 2,
+                vpY: typeof anchorY === 'number' ? anchorY : viewport.clientHeight / 2
+            });
+            requestAnimationFrame(redrawConnectors);
+        }
+
+        viewport.addEventListener('mousedown', (e) => {
+            if (e.button !== 0) return;
+            if (e.target.closest('button, a, .top-float-bar, .auto-seq-banner, .modal-backdrop')) return;
+            isPanning = true;
+            hasDragged = false;
+            panStartX = e.clientX;
+            panStartY = e.clientY;
+            startScrollLeft = viewport.scrollLeft;
+            startScrollTop = viewport.scrollTop;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isPanning) return;
+            const dx = e.clientX - panStartX;
+            const dy = e.clientY - panStartY;
+            if (!hasDragged && Math.hypot(dx, dy) > 5) {
+                hasDragged = true;
+                viewport.classList.add('is-panning');
+            }
+            if (hasDragged) {
+                viewport.scrollLeft = startScrollLeft - dx;
+                viewport.scrollTop = startScrollTop - dy;
+            }
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (!isPanning) return;
+            isPanning = false;
+            viewport.classList.remove('is-panning');
+            if (hasDragged) {
+                justDragged = true;
+                setTimeout(() => { justDragged = false; }, 80);
+            }
+            hasDragged = false;
+        });
+
+        document.addEventListener('click', (e) => {
+            if (justDragged) {
+                e.stopPropagation();
+                e.preventDefault();
+            }
+        }, true);
+
+        viewport.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const rect = viewport.getBoundingClientRect();
+            const delta = e.deltaY < 0 ? 0.1 : -0.1;
+            zoomStep(delta, e.clientX - rect.left, e.clientY - rect.top);
+        }, { passive: false });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            const openModalEl = document.querySelector('.modal-backdrop.open');
+            if (openModalEl) {
+                closeAllModals();
+            } else if (selectedBranch) {
+                selectedBranch = null;
+                renderTreeState(true, 'colLevel4');
+            } else if (selectedIssue) {
+                selectedIssue = null;
+                renderTreeState(true, 'colLevel3');
+            } else if (selectedStage) {
+                resetTree();
+            }
+        });
+
+        window.addEventListener('message', (e) => {
+            if (!e.data || e.data.type !== 'selectIssue' || !e.data.code) return;
+            const found = issuesData.find(i => i.code === e.data.code);
+            if (!found) return;
+            selectedStage = found.stageKey;
+            selectedIssue = found.code;
+            selectedBranch = null;
+            renderTreeState(true, 'colLevel4');
+        });
+
+        window.addEventListener('resize', () => { zoomCanvas('fit'); });
+        if (typeof ResizeObserver !== 'undefined') {
+            let lastVpW = 0;
+            new ResizeObserver(() => {
+                if (viewport.clientWidth > 60 && Math.abs(viewport.clientWidth - lastVpW) > 10) {
+                    lastVpW = viewport.clientWidth;
+                    zoomCanvas('fit');
+                }
+            }).observe(viewport);
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            updateFlowButtonsUI('stopped');
+            renderTreeState(false);
+            zoomCanvas('fit');
+            setTimeout(redrawConnectors, 250);
+        });
+    </script>
+</body>
+
+</html>
