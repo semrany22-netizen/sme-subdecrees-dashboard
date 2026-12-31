@@ -2072,583 +2072,83 @@
     }
 
     /* ================================================================
-       INTERACTIVE 5-LEVEL ANIMATED ISSUE EXPLORATION FLOW TREE (CU-v5 Style)
+       EMBEDDED INTERACTIVE 5-LEVEL ASEAN FLOW CANVAS (asean-flow.html)
        ================================================================ */
-    .lct-wrap {
+    .lcf-embed-wrap {
       border: 1.5px solid #CBD5E1;
       border-radius: 14px;
-      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
       overflow: hidden;
-      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.05);
+      background: #F8FAFC;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
-    .lct-bar {
+    .lcf-embed-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
+      padding: 9px 14px;
       background: linear-gradient(90deg, #0F254A 0%, #1E3A8A 58%, #0F766E 100%);
       color: #FFFFFF;
     }
-    .lct-bar-left {
+    .lcf-embed-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: #E2E8F0;
       display: flex;
       align-items: center;
+      gap: 7px;
       flex-wrap: wrap;
-      gap: 8px;
     }
-    .lct-bar-title {
-      font-size: 13px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .lct-crumb {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      font-size: 11.2px;
-      font-weight: 700;
-      color: #F8FAFC;
-    }
-    .lct-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #60A5FA;
-      display: inline-block;
-    }
-    .lct-crumb.playing .lct-dot {
-      background: #34D399;
-      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.35);
-      animation: lctPulse 1.05s infinite;
-    }
-    @keyframes lctPulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.38); opacity: 0.65; }
-    }
-    .lct-ctrl {
+    .lcf-embed-hint strong { color: #FFFFFF; }
+    .lcf-embed-actions {
       display: flex;
       align-items: center;
+      gap: 7px;
       flex-wrap: wrap;
-      gap: 6px;
     }
-    .lct-btn {
+    .lcf-embed-btn {
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11.6px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.28);
       background: rgba(255, 255, 255, 0.14);
       color: #FFFFFF;
+      text-decoration: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       transition: all 0.15s ease;
     }
-    .lct-btn:hover { background: rgba(255, 255, 255, 0.26); transform: translateY(-1px); }
-    .lct-btn.demo { background: #10B981; border-color: #059669; }
-    .lct-btn.demo:hover { background: #059669; }
-    .lct-btn.pause { background: #F59E0B; border-color: #D97706; }
-    .lct-btn.pause:hover { background: #D97706; }
-    .lct-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-
-    .lct-canvas {
-      position: relative;
-      padding: 18px 16px 20px;
-      background: radial-gradient(circle at 18% 8%, rgba(254, 243, 199, 0.24), transparent 36%),
-                  radial-gradient(circle at 50% 18%, rgba(219, 234, 254, 0.26), transparent 42%),
-                  radial-gradient(circle at 84% 88%, rgba(209, 250, 229, 0.24), transparent 40%);
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-    .lct-svg {
-      position: absolute;
-      inset: 0;
+    .lcf-embed-btn:hover { background: rgba(255, 255, 255, 0.26); transform: translateY(-1px); }
+    .lcf-embed-btn.primary { background: #10B981; border-color: #059669; }
+    .lcf-embed-btn.primary:hover { background: #059669; }
+    .lcf-embed-frame {
+      display: block;
       width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 4;
-      overflow: visible;
-    }
-    .lct-lvl {
-      position: relative;
-      z-index: 3;
-    }
-    .lct-lvl-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--slate-500);
-      margin-bottom: 8px;
-      text-transform: none;
-    }
-    .lct-lvl-tag span {
-      background: var(--slate-100);
-      border: 1px solid var(--slate-200);
-      color: var(--navy-800);
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 10.4px;
-    }
-
-    /* Level 1: Root Box */
-    .lct-l1-wrap { display: flex; justify-content: center; }
-    .lct-root-box {
-      font-family: inherit;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 12px 22px;
-      border-radius: 13px;
-      border: 2px solid #1E3A8A;
-      background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%);
-      color: var(--navy-900);
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.11);
-      transition: all 0.18s ease;
-      max-width: 680px;
-      width: 100%;
-      text-align: center;
-    }
-    .lct-root-box:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.18);
-    }
-    .lct-root-box.active {
-      background: linear-gradient(135deg, #1E3A8A 0%, #0F254A 100%);
-      color: #FFFFFF;
-      border-color: #0F254A;
-      box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.2), 0 10px 22px rgba(15, 37, 74, 0.25);
-    }
-    .lct-root-title { font-size: 14px; font-weight: 800; }
-    .lct-root-sub { font-size: 11.4px; opacity: 0.85; width: 100%; margin-top: -6px; }
-    .lct-root-pill {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #1E3A8A;
-      color: #FFFFFF;
-    }
-    .lct-root-box.active .lct-root-pill { background: #F59E0B; color: #0F172A; }
-
-    /* Level 2: 3 Stage Boxes */
-    .lct-l2-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .lct-stage-box {
-      font-family: inherit;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1.8px solid #CBD5E1;
-      background: #FFFFFF;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      text-align: left;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-    .lct-stage-box:hover { transform: translateY(-2px); box-shadow: 0 7px 16px rgba(15, 23, 42, 0.09); }
-    .lct-stage-box.before { border-color: #FCD34D; background: linear-gradient(180deg, #FFFDF5 0%, #FEF3C7 100%); }
-    .lct-stage-box.during { border-color: #93C5FD; background: linear-gradient(180deg, #F5FAFF 0%, #DBEAFE 100%); }
-    .lct-stage-box.after  { border-color: #6EE7B7; background: linear-gradient(180deg, #F2FDF8 0%, #D1FAE5 100%); }
-    .lct-stage-box.before.active {
-      background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
-      border-color: #92400E; color: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.24), 0 8px 18px rgba(180, 83, 9, 0.22);
-    }
-    .lct-stage-box.during.active {
-      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
-      border-color: #1E40AF; color: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.24), 0 8px 18px rgba(29, 78, 216, 0.22);
-    }
-    .lct-stage-box.after.active {
-      background: linear-gradient(135deg, #059669 0%, #047857 100%);
-      border-color: #065F46; color: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.24), 0 8px 18px rgba(4, 120, 87, 0.22);
-    }
-    .lct-stage-top {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .lct-stage-name { font-size: 13px; font-weight: 800; }
-    .lct-stage-box.before:not(.active) .lct-stage-name { color: #92400E; }
-    .lct-stage-box.during:not(.active) .lct-stage-name { color: #1E40AF; }
-    .lct-stage-box.after:not(.active)  .lct-stage-name { color: #065F46; }
-    .lct-stage-cnt {
-      font-size: 10.6px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--slate-800);
-    }
-    .lct-stage-box.active .lct-stage-cnt { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; }
-    .lct-stage-sub { font-size: 11.2px; opacity: 0.86; }
-
-    /* Level 3: Issue Boxes (1 box = 1 issue) */
-    .lct-l3-grid {
-      display: grid;
-      gap: 10px;
-    }
-    .lct-l3-grid.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .lct-l3-grid.cols-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .lct-l3-grid.cols-16 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .lct-issue-box {
-      font-family: inherit;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 9px 11px;
-      border-radius: 10px;
-      border: 1.5px solid #CBD5E1;
-      background: #FFFFFF;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.16s ease;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
-    }
-    .lct-issue-box:hover {
-      transform: translateY(-2px);
-      border-color: var(--navy-600);
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.09);
-    }
-    .lct-issue-box.before { border-top: 3px solid #D97706; }
-    .lct-issue-box.during { border-top: 3px solid #2563EB; }
-    .lct-issue-box.after  { border-top: 3px solid #059669; }
-    .lct-issue-box.before.active {
-      border-color: #D97706; background: #FFFBEB;
-      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.22), 0 8px 18px rgba(217, 119, 6, 0.16);
-      transform: translateY(-2px);
-    }
-    .lct-issue-box.during.active {
-      border-color: #2563EB; background: #EFF6FF;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22), 0 8px 18px rgba(37, 99, 235, 0.16);
-      transform: translateY(-2px);
-    }
-    .lct-issue-box.after.active {
-      border-color: #059669; background: #ECFDF5;
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22), 0 8px 18px rgba(5, 150, 105, 0.16);
-      transform: translateY(-2px);
-    }
-    .lct-issue-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 5px;
-    }
-    .lct-issue-code {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      color: #FFFFFF;
-    }
-    .lct-issue-box.before .lct-issue-code { background: #D97706; }
-    .lct-issue-box.during .lct-issue-code { background: #2563EB; }
-    .lct-issue-box.after  .lct-issue-code { background: #059669; }
-    .lct-issue-title {
-      font-size: 11.7px;
-      font-weight: 700;
-      color: var(--navy-900);
-      line-height: 1.38;
-    }
-
-    /* Cause Compact Click-to-Expand Bridge Banner (L3 -> L4) */
-    .lct-cause-wrap { display: flex; justify-content: center; }
-    .lct-cause-box {
-      font-family: inherit;
-      max-width: 860px;
-      width: 100%;
-      padding: 9px 14px;
-      border-radius: 11px;
-      background: #FFFDF5;
-      border: 1.5px solid #F59E0B;
-      border-left: 4px solid #D97706;
-      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.08);
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.16s ease;
-    }
-    .lct-cause-box:hover {
-      background: #FEF9C3;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.14);
-    }
-    .lct-cause-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 7px;
-      font-size: 12.4px;
-      font-weight: 800;
-      color: var(--navy-900);
-    }
-    .lct-cause-head-l {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-    .lct-cause-pill {
-      font-size: 10.6px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #FEF3C7;
-      border: 1px solid #FCD34D;
-      color: #92400E;
-      white-space: nowrap;
-    }
-    .lct-cause-body {
-      margin-top: 7px;
-      padding-top: 7px;
-      border-top: 1px dashed #FCD34D;
-      font-size: 12.1px;
-      color: var(--slate-700);
-      line-height: 1.56;
-      animation: lctPopIn 0.2s ease;
-    }
-
-    @keyframes lctPopIn {
-      from { opacity: 0; transform: translateY(-5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .lct-lvl.pop { animation: lctPopIn 0.24s ease; }
-
-    /* Level 4 + Level 5: 4 Compact Icon+Title Cards -> Inline Expand + Shoot Arrow to L5 */
-    .lct-l45-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .lct-mini-toggle {
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1px solid #CBD5E1;
-      background: #FFFFFF;
-      color: var(--navy-800);
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-    .lct-mini-toggle:hover { background: var(--navy-800); color: #FFFFFF; border-color: var(--navy-800); }
-
-    .lct-l45-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      align-items: start;
-    }
-    .lct-col {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-      min-width: 0;
-    }
-    .lct-sol-box {
-      font-family: inherit;
-      width: 100%;
-      border-radius: 12px;
-      padding: 12px 13px;
-      border: 1.6px solid #CBD5E1;
-      border-top-width: 4px;
-      background: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-    }
-    .lct-sol-box:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
-    }
-    .lct-sol-box.kh    { background: #F0FDF4; border-color: #86EFAC; border-top-color: #15803D; }
-    .lct-sol-box.asean { background: #F0FDF9; border-color: #99F6E4; border-top-color: #0D9488; }
-    .lct-sol-box.wb    { background: #FFFDF5; border-color: #FDE68A; border-top-color: #D97706; }
-    .lct-sol-box.intl  { background: #F0F7FF; border-color: #BFDBFE; border-top-color: #2563EB; }
-    .lct-sol-box.kh.open    { box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.18), 0 8px 18px rgba(21, 128, 61, 0.12); border-color: #15803D; }
-    .lct-sol-box.asean.open { box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18), 0 8px 18px rgba(13, 148, 136, 0.12); border-color: #0D9488; }
-    .lct-sol-box.wb.open    { box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18), 0 8px 18px rgba(217, 119, 6, 0.12); border-color: #D97706; }
-    .lct-sol-box.intl.open  { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18), 0 8px 18px rgba(37, 99, 235, 0.12); border-color: #2563EB; }
-
-    .lct-sol-compact {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-    }
-    .lct-sol-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-      background: #FFFFFF;
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
-    }
-    .lct-sol-meta {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .lct-sol-head {
-      font-size: 12.2px;
-      font-weight: 800;
-      line-height: 1.3;
-    }
-    .lct-sol-hint {
-      font-size: 10.6px;
-      font-weight: 700;
-      color: var(--slate-500);
-    }
-    .lct-sol-box.kh .lct-sol-head    { color: #166534; }
-    .lct-sol-box.asean .lct-sol-head { color: #0F766E; }
-    .lct-sol-box.wb .lct-sol-head    { color: #92400E; }
-    .lct-sol-box.intl .lct-sol-head  { color: #1E40AF; }
-    .lct-sol-detail {
-      padding-top: 8px;
-      border-top: 1px dashed rgba(15, 23, 42, 0.14);
-      animation: lctPopIn 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .lct-sol-text {
-      font-size: 12.1px;
-      line-height: 1.58;
-      color: var(--slate-800);
-    }
-    .lct-inst-pill {
-      padding-top: 6px;
-      border-top: 1px dashed rgba(37, 99, 235, 0.25);
-      font-size: 11.4px;
-      font-weight: 700;
-      color: var(--navy-800);
-    }
-
-    /* Level 5: Connected Source / Reference / M&E Boxes */
-    .lct-src-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .lct-src-card {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      padding: 9px 11px;
-      border-radius: 10px;
-      border: 1.5px solid #CBD5E1;
-      background: #FFFFFF;
-      text-decoration: none;
-      color: var(--slate-800);
-      font-family: inherit;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      box-shadow: 0 2px 7px rgba(15, 23, 42, 0.04);
-      width: 100%;
-    }
-    .lct-src-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--navy-800);
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.11);
-    }
-    .lct-src-card.kh-me {
+      height: 760px;
+      border: none;
       background: #F8FAFC;
-      border-color: #86EFAC;
-      border-left: 3.5px solid #15803D;
-      cursor: default;
     }
-    .lct-src-card.kh-me:hover { transform: none; border-color: #86EFAC; box-shadow: 0 2px 7px rgba(15, 23, 42, 0.04); }
-    .lct-src-card.asean { border-color: #5EEAD4; border-left: 3.5px solid #0D9488; }
-    .lct-src-card.wb    { border-color: #FCD34D; border-left: 3.5px solid #D97706; }
-    .lct-src-card.intl  { border-color: #93C5FD; border-left: 3.5px solid #2563EB; }
-    .lct-src-card.brief {
-      background: #FFFDF5;
-      border-color: #F59E0B;
-      border-left: 3.5px solid #D97706;
-    }
-    .lct-src-top {
+    .lcf-embed-wrap:fullscreen,
+    .lcf-embed-wrap:-webkit-full-screen {
+      border-radius: 0;
+      border: none;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 11.4px;
-      font-weight: 800;
-      color: var(--navy-900);
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
     }
-    .lct-src-card.brief .lct-src-top { color: #92400E; }
-    .lct-src-loc {
-      font-size: 11px;
-      font-weight: 700;
-      color: #0F766E;
+    .lcf-embed-wrap:fullscreen .lcf-embed-frame,
+    .lcf-embed-wrap:-webkit-full-screen .lcf-embed-frame {
+      flex: 1;
+      height: auto;
     }
-    .lct-src-card.wb .lct-src-loc { color: #B45309; }
-    .lct-src-card.intl .lct-src-loc { color: #1D4ED8; }
-    .lct-src-title {
-      font-size: 11px;
-      color: var(--slate-600);
-      line-height: 1.4;
-    }
-    .lct-src-cta {
-      font-size: 10.6px;
-      font-weight: 800;
-      color: var(--navy-700);
-      margin-top: 2px;
-    }
-    .lct-src-card.brief .lct-src-cta { color: #B45309; }
-
-    /* SVG animated flow paths */
-    .lct-path-base {
-      fill: none;
-      stroke: #94A3B8;
-      stroke-width: 1.8;
-      stroke-opacity: 0.36;
-      stroke-linecap: round;
-    }
-    .lct-path-anim {
-      fill: none;
-      stroke-width: 2.8;
-      stroke-linecap: round;
-      filter: drop-shadow(0 0 3.5px rgba(37, 99, 235, 0.38));
+    @media (max-width: 820px) {
+      .lcf-embed-frame { height: 600px; }
     }
 
     .print-meta-bar { display: none; }
@@ -2663,13 +2163,6 @@
       .two-col, .toolkit-grid, .ref-grid, .pareto-grid, .flow-l3-cols.both, .sim-layout { grid-template-columns: 1fr; }
       .tows-grid, .flow-gate-grid, .sim-kpi-grid, .lc-stage-bar { grid-template-columns: repeat(2, 1fr); }
       .fid-grid, .sim-charts-grid, .sim-compare-grid, .lc-bench-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 1060px) {
-      .lct-l3-grid.cols-5, .lct-l3-grid.cols-16 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .lct-l45-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 720px) {
-      .lct-l2-grid, .lct-l3-grid.cols-5, .lct-l3-grid.cols-6, .lct-l3-grid.cols-16, .lct-l45-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 820px) {
       .hero { padding: 14px 14px 10px; }
@@ -2771,21 +2264,10 @@
       .measure-item { padding: 5px 8px !important; break-inside: avoid !important; }
       .form-control { border: 1px solid #CBD5E1 !important; background: #F8FAFC !important; padding: 4px 7px !important; font-size: 8.2pt !important; }
       .pareto-chart-wrap, .rc-bars, .budget-box, .sim-disclaimer { break-inside: avoid !important; }
-      .tk-quick-nav, .sim-top-controls .btn, .tab4-subnav, .lc-stage-bar, .lct-ctrl { display: none !important; }
+      .tk-quick-nav, .sim-top-controls .btn, .tab4-subnav, .lc-stage-bar, .lcf-embed-bar { display: none !important; }
       body:not(.print-mode-tab):not(.print-mode-card) .tab4-subpanel { display: block !important; }
       body.print-mode-card .tab4-subpanel:has(.print-target-card) { display: block !important; }
-      .lct-wrap { border: 1px solid #CBD5E1 !important; box-shadow: none !important; }
-      .lct-bar { padding: 6px 10px !important; background: #1E3A8A !important; }
-      .lct-canvas { padding: 10px !important; gap: 16px !important; }
-      .lct-l2-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
-      .lct-l3-grid.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 6px !important; }
-      .lct-l3-grid.cols-6 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
-      .lct-l3-grid.cols-16 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; }
-      .lct-l45-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
-      .lct-col { gap: 14px !important; break-inside: avoid !important; }
-      .lct-sol-box, .lct-src-card, .lct-cause-box { padding: 6px 8px !important; font-size: 7.5pt !important; box-shadow: none !important; }
-      .lct-issue-box { padding: 5px 7px !important; box-shadow: none !important; }
-      .lct-issue-title { font-size: 7.4pt !important; }
+      .lcf-embed-frame { height: 640px !important; }
       .lc-bench-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 7px !important; margin-top: 6px !important; }
       .lc-bench-box { padding: 6px 8px !important; font-size: 7.6pt !important; break-inside: avoid !important; }
       .lc-ref-pill { font-size: 7pt !important; padding: 1px 5px !important; }
@@ -4831,11 +4313,6 @@
       if (panel) panel.classList.add('active');
       if (btn) btn.classList.add('active');
       updateBottomPrintLabel(tabId);
-      if (tabId === 'tab-issues' && tab4Sub === 'lifecycle' && lcView === 'flow') {
-        scheduleLcTreeRedraw(false);
-      } else if (typeof lctDemoPause === 'function' && lctDemoPlaying) {
-        lctDemoPause();
-      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -4884,18 +4361,10 @@
       switchTab('tab-issues');
       switchTab4Sub('lifecycle');
       if (lcView === 'flow') {
-        const item = LC_ISSUES_DATA.find(x => x.code === code);
-        if (item) {
-          lctDemoPause();
-          lctStage = item.stage;
-          lctIssueCode = item.code;
-          lctDepth = 4;
-          lctCauseOpen = true;
-          lctOpenCols = new Set([0, 1, 2, 3]);
-          renderLcTree({ mode: 'issue' });
-          setTimeout(() => {
-            document.getElementById('lc-tree-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 80);
+        const frame = document.getElementById('asean-flow-frame');
+        if (frame && frame.contentWindow) {
+          try { frame.contentWindow.postMessage({ type: 'selectIssue', code }, '*'); } catch (_) {}
+          frame.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
         return;
       }
@@ -8619,576 +8088,42 @@
     ];
 
     /* ================================================================
-       INTERACTIVE 5-LEVEL CLICK-TO-SHOOT FLOW TREE ENGINE (CU-v5 Style)
-       - Zero pre-drawn arrows: arrows shoot out ONLY when a box is clicked!
-       - Compact Icon + Title cards: click to inline-expand details + shoot arrow to L5!
+       EMBEDDED 5-LEVEL HORIZONTAL ASEAN FLOW CANVAS (asean-flow.html)
        ================================================================ */
-    const LC_TREE_STAGES = [
-      { id: 'before', icon: '🟡', num: '①', title: 'មុនពេលចុះបញ្ជី', cnt: '៥ បញ្ហា', sub: 'B01–B05', color: '#D97706' },
-      { id: 'during', icon: '🔵', num: '②', title: 'អំឡុងពេលចុះបញ្ជី', cnt: '៥ បញ្ហា', sub: 'D01–D05', color: '#2563EB' },
-      { id: 'after',  icon: '🟢', num: '③', title: 'ក្រោយពេលចុះបញ្ជី', cnt: '៦ បញ្ហា', sub: 'A01–A06', color: '#059669' }
-    ];
-
     let tab4Sub = 'issues';
     let lcStage = 'all';
     let lcView = 'flow';
     let allLcOpen = false;
-    let lctDepth = 1;           // 1=Root only (0 arrows!), 2=+3 Stages, 3=+Issues, 4=+4 Compact Solutions
-    let lctStage = null;        // null | 'all' | 'before' | 'during' | 'after'
-    let lctIssueCode = null;    // null | 'B01'..'A06'
-    let lctCauseOpen = false;   // click cause pill to inline-expand cause details
-    let lctOpenCols = new Set();// which Level 4 solution cards (0..3) are expanded + shooting arrow to L5
-    let lctDemoTimers = [];
-    let lctDemoPlaying = false;
-    let lctAnimIds = [];
-    let lctResizeObs = null;
 
-    function cancelLcTreeParticles() {
-      lctAnimIds.forEach(id => cancelAnimationFrame(id));
-      lctAnimIds = [];
-      const svg = document.getElementById('lct-svg');
-      if (svg) svg.querySelectorAll('.lct-mover').forEach(el => el.remove());
+    function openAseanFlowFullscreen() {
+      const wrap = document.getElementById('lcf-embed-wrap');
+      if (!wrap) return;
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else if (wrap.requestFullscreen) {
+        wrap.requestFullscreen().catch(() => {});
+      }
     }
 
-    function getLcTreeIssues() {
-      if (!lctStage || lctStage === 'all') return LC_ISSUES_DATA;
-      return LC_ISSUES_DATA.filter(x => x.stage === lctStage);
-    }
-
-    function getStageColor(stageId) {
-      return stageId === 'before' ? '#D97706' : (stageId === 'during' ? '#2563EB' : '#059669');
-    }
-
-    function renderLcTreeSrcCards(codes, cls) {
-      return (codes || []).map(code => {
-        const r = LC_REFS[code];
-        if (!r) return '';
-        const locHtml = r.loc ? `<div class="lct-src-loc">📍 ${escHtml(r.loc)}</div>` : '';
-        if (r.brief) {
-          return `<button type="button" class="lct-src-card brief" onclick="openRefBrief('${escHtml(code)}')" title="ចុចអានសង្ខេបផ្លូវការ + PDF/តំណជំនួស">
-            <div class="lct-src-top"><span>🔗 ${escHtml(code)} · ${escHtml(r.country)}</span><span>📄</span></div>
-            ${locHtml}
-            <div class="lct-src-title">${escHtml(r.title)}</div>
-            <div class="lct-src-cta">ចុចអានសង្ខេប + តំណជំនួស ▸</div>
-          </button>`;
-        }
-        return `<a class="lct-src-card ${cls}" href="${escHtml(r.url)}" target="_blank" rel="noopener" title="${escHtml(r.title)}">
-          <div class="lct-src-top"><span>🔗 ${escHtml(code)} · ${escHtml(r.country)}</span><span>↗</span></div>
-          ${locHtml}
-          <div class="lct-src-title">${escHtml(r.title)}</div>
-          <div class="lct-src-cta">ចុចបើកប្រភពផ្លូវការ ↗</div>
-        </a>`;
-      }).join('');
-    }
-
-    function renderLcTree(animSpec) {
+    function renderAseanFlowEmbed() {
       const container = document.getElementById('lc-container');
       if (!container) return;
-      const spec = animSpec || { mode: 'none' };
-      const list = lctDepth >= 3 ? getLcTreeIssues() : [];
-      const activeItem = (lctDepth >= 4 && lctIssueCode)
-        ? LC_ISSUES_DATA.find(x => x.code === lctIssueCode) || null
-        : null;
-
-      // Breadcrumb label
-      let crumbText = 'ចុចលើប្រអប់ «បញ្ហាទាំងអស់» ដើម្បីចាប់ផ្តើម';
-      if (lctDepth === 2) {
-        crumbText = 'បញ្ហាទាំងអស់ (១៦) ▸ ជ្រើសដំណាក់កាល';
-      } else if (lctDepth === 3) {
-        const stObj = LC_TREE_STAGES.find(s => s.id === lctStage);
-        crumbText = lctStage === 'all'
-          ? 'បញ្ហាទាំងអស់ (១៦ ប្រអប់) ▸ ជ្រើសបញ្ហា'
-          : `បញ្ហាទាំងអស់ ▸ ${stObj ? stObj.num + ' ' + stObj.title : ''} ▸ ជ្រើសបញ្ហា`;
-      } else if (lctDepth >= 4 && activeItem) {
-        const stObj = LC_TREE_STAGES.find(s => s.id === activeItem.stage);
-        crumbText = `បញ្ហាទាំងអស់ ▸ ${stObj ? stObj.num + ' ' + stObj.title : ''} ▸ ${activeItem.code}`;
-      }
-
-      const rootHint = lctDepth === 1
-        ? '👆 ចុចប្រអប់នេះ ដើម្បីបាញ់ព្រួញទៅ ៣ ដំណាក់កាល'
-        : (lctStage === 'all'
-            ? 'កំពុងបង្ហាញទាំង ១៦ បញ្ហា • ចុចលើដំណាក់កាលខាងក្រោមដើម្បីច្រោះ'
-            : 'ចុចប្រអប់នេះម្តងទៀត ដើម្បីបង្ហាញប្រអប់បញ្ហាទាំង ១៦ ព្រមគ្នា');
-
-      const colsCls = list.length === 16 ? 'cols-16' : (list.length === 6 ? 'cols-6' : 'cols-5');
-      const stObjL3 = LC_TREE_STAGES.find(s => s.id === lctStage);
-      const l3Label = lctStage === 'all'
-        ? 'បញ្ហាទាំងអស់ (១៦ ប្រអប់ — ចុចលើបញ្ហាណាមួយ)'
-        : `បញ្ហាក្នុង «${stObjL3 ? stObjL3.title : ''}» (${list.length} ប្រអប់ — ចុចលើបញ្ហាណាមួយ)`;
-
-      const all4Open = lctOpenCols.size === 4;
-      const wbPageNum = activeItem ? firstWbPageNum(activeItem.wbPage) : '23';
-
-      const solCards = activeItem ? [
-        {
-          idx: 0, cls: 'kh', icon: '🎯', title: '១. ដំណោះស្រាយសម្រាប់កម្ពុជា',
-          body: activeItem.khSol, extra: '',
-          l5Html: `<div class="lct-src-card kh-me">
-            <div class="lct-src-top"><span>📊 ទិន្នន័យត្រូវប្រមូល (M&amp;E)</span><span>🇰🇭</span></div>
-            <div class="lct-src-title">${escHtml(activeItem.meData)}</div>
-            <div class="lct-src-loc" style="margin-top:3px;">📄 យោងក្នុងស្រុក៖ ${escHtml(activeItem.localRef)}</div>
-          </div>`
-        },
-        {
-          idx: 1, cls: 'asean', icon: '🌏', title: '២. គំរូប្រទេសអាស៊ាន',
-          body: activeItem.asean, extra: '',
-          l5Html: renderLcTreeSrcCards(activeItem.aseanRefs, 'asean')
-        },
-        {
-          idx: 2, cls: 'wb', icon: '🏦', title: '៣. សំណើធនាគារពិភពលោក (WB01)',
-          body: activeItem.wb, extra: '',
-          l5Html: `<a class="lct-src-card wb" href="${escHtml(LC_REFS.WB01.url)}#page=${wbPageNum}" target="_blank" rel="noopener" title="បើក PDF WB01 ចំទំព័រ ${wbPageNum}">
-            <div class="lct-src-top"><span>🔗 WB01 · ធនាគារពិភពលោក</span><span>↗</span></div>
-            <div class="lct-src-loc">📍 ${escHtml(activeItem.wbPage)} (ធ្នូ ២០២៥)</div>
-            <div class="lct-src-title">${escHtml(LC_REFS.WB01.title)}</div>
-            <div class="lct-src-cta">ចុចបើក PDF ចំទំព័រ ${wbPageNum} ↗</div>
-          </a>`
-        },
-        {
-          idx: 3, cls: 'intl', icon: '🌐', title: '៤. គំរូអន្តរជាតិ និងស្ថាប័ន',
-          body: activeItem.intl,
-          extra: `<div class="lct-inst-pill">🏛️ ស្ថាប័នជួយ៖ ${escHtml(activeItem.inst)}</div>`,
-          l5Html: renderLcTreeSrcCards(activeItem.intlRefs, 'intl')
-        }
-      ] : [];
-
+      if (document.getElementById('asean-flow-frame')) return;
       container.innerHTML = `
-        <div class="lct-wrap" id="lc-tree-wrap">
-          <div class="lct-bar">
-            <div class="lct-bar-left">
-              <span class="lct-bar-title">🔀 លំហូរមែកធាងវិភាគបញ្ហា (ចុចដើម្បីបាញ់ព្រួញ • ៥ ថ្នាក់)</span>
-              <span class="lct-crumb ${lctDemoPlaying ? 'playing' : ''}" id="lct-crumb">
-                <span class="lct-dot"></span>
-                <span>${escHtml(crumbText)}</span>
-              </span>
+        <div class="lcf-embed-wrap" id="lcf-embed-wrap">
+          <div class="lcf-embed-bar no-print">
+            <div class="lcf-embed-hint">
+              <strong>🔀 លំហូរវិភាគបញ្ហា SME — អាស៊ាន ៧ ប្រទេស (៥ កម្រិត)</strong>
+              <span>• អូសផ្ទៃគំនូរ (Drag) / Zoom • ក្រាប WB ៧០ ជួរ • ករណីសិក្សា ២១ • ប្រភព ២២</span>
             </div>
-            <div class="lct-ctrl no-print">
-              <button type="button" class="lct-btn demo" id="lct-btn-demo" onclick="lctDemoStart()" ${lctDemoPlaying ? 'disabled' : ''}>▶ Demo</button>
-              <button type="button" class="lct-btn pause" id="lct-btn-pause" onclick="lctDemoPause()" ${!lctDemoPlaying ? 'disabled' : ''}>⏸ Pause</button>
-              <button type="button" class="lct-btn" onclick="lctStepIssue(-1)" ${lctDepth < 4 ? 'disabled' : ''} title="បញ្ហាមុន">⏮ មុន</button>
-              <button type="button" class="lct-btn" onclick="lctStepIssue(1)" ${lctDepth < 4 ? 'disabled' : ''} title="បញ្ហាបន្ទាប់">⏭ បន្ទាប់</button>
-              <button type="button" class="lct-btn" onclick="lctReset()" title="បង្រួមត្រឡប់ទៅប្រអប់ដើមវិញ">🔄 ឡើងវិញ</button>
+            <div class="lcf-embed-actions">
+              <button type="button" class="lcf-embed-btn primary" onclick="openAseanFlowFullscreen()" title="ពង្រីកពេញអេក្រង់">⛶ ពង្រីកពេញអេក្រង់</button>
+              <a class="lcf-embed-btn" href="asean-flow.html" target="_blank" rel="noopener" title="បើកលំហូរនេះក្នុងផ្ទាំងថ្មីដាច់ដោយឡែក">↗ បើកផ្ទាំងថ្មី</a>
             </div>
           </div>
-
-          <div class="lct-canvas" id="lct-canvas">
-            <svg class="lct-svg" id="lct-svg" aria-hidden="true"></svg>
-
-            <!-- ថ្នាក់ទី ១៖ ប្រអប់ដើម (តែ ១ ប្រអប់ គ្មានព្រួញមុនពេលចុច!) -->
-            <div class="lct-lvl">
-              <div class="lct-l1-wrap">
-                <button type="button" class="lct-root-box ${lctDepth >= 2 ? 'active' : ''}" id="lct-root" onclick="selectLcTreeRoot()">
-                  <span class="lct-root-title">📋 បញ្ហាវដ្តចុះបញ្ជី-អាជ្ញាបណ្ណទាំងអស់</span>
-                  <span class="lct-root-pill">១៦ បញ្ហា</span>
-                  <span class="lct-root-sub">${escHtml(rootHint)}</span>
-                </button>
-              </div>
-            </div>
-
-            ${lctDepth >= 2 ? `
-            <!-- ថ្នាក់ទី ២៖ ៣ ប្រអប់ដំណាក់កាល (Icon + ចំណងជើងខ្លី) -->
-            <div class="lct-lvl ${spec.mode === 'root' ? 'pop' : ''}">
-              <div class="lct-l2-grid">
-                ${LC_TREE_STAGES.map(st => {
-                  const isActive = (lctStage === st.id) || (lctStage === 'all' && activeItem && activeItem.stage === st.id);
-                  return `<button type="button" class="lct-stage-box ${st.id} ${isActive ? 'active' : ''}" id="lct-stage-${st.id}" onclick="selectLcTreeStage('${st.id}')">
-                    <div class="lct-stage-top">
-                      <span class="lct-stage-name">${st.icon} ${st.num} ${escHtml(st.title)}</span>
-                      <span class="lct-stage-cnt">${escHtml(st.cnt)}</span>
-                    </div>
-                    <div class="lct-stage-sub">${escHtml(st.sub)} • ចុចបង្ហាញបញ្ហា ▾</div>
-                  </button>`;
-                }).join('')}
-              </div>
-            </div>` : ''}
-
-            ${lctDepth >= 3 ? `
-            <!-- ថ្នាក់ទី ៣៖ ប្រអប់បញ្ហា (១ ប្រអប់ = កូដ + ចំណងជើងខ្លី) -->
-            <div class="lct-lvl ${spec.mode === 'stage' || spec.mode === 'all' ? 'pop' : ''}">
-              <div class="lct-lvl-tag"><span>ថ្នាក់ទី ៣</span> ${escHtml(l3Label)}</div>
-              <div class="lct-l3-grid ${colsCls}">
-                ${list.map(x => `
-                  <button type="button" class="lct-issue-box ${x.stage} ${activeItem && x.code === activeItem.code ? 'active' : ''}" id="lct-issue-${escHtml(x.code)}" onclick="selectLcTreeIssue('${escHtml(x.code)}')">
-                    <div class="lct-issue-head">
-                      <span class="lct-issue-code">${escHtml(x.code)}</span>
-                      ${lctStage === 'all' ? `<span class="lc-stage-chip ${x.stage}" style="font-size:9.8px;padding:1px 6px;">${escHtml(x.stageLabel)}</span>` : ''}
-                    </div>
-                    <div class="lct-issue-title">${escHtml(x.title)}</div>
-                  </button>
-                `).join('')}
-              </div>
-            </div>` : ''}
-
-            ${lctDepth >= 4 && activeItem ? `
-            <!-- ប្រអប់មូលហេតុសង្ខេប (ចុចដើម្បីលាតមើលមូលហេតុលម្អិត) -->
-            <div class="lct-lvl ${spec.mode === 'issue' ? 'pop' : ''}">
-              <div class="lct-cause-wrap">
-                <button type="button" class="lct-cause-box" id="lct-cause-box" onclick="toggleLcTreeCause()">
-                  <div class="lct-cause-head">
-                    <span class="lct-cause-head-l">
-                      <span class="lct-issue-code" style="background:${getStageColor(activeItem.stage)};">${escHtml(activeItem.code)}</span>
-                      <span>${escHtml(activeItem.title)}</span>
-                    </span>
-                    <span class="lct-cause-pill">⚠️ មូលហេតុ &amp; ផលប៉ះពាល់ ${lctCauseOpen ? '▴' : '▾'}</span>
-                  </div>
-                  ${lctCauseOpen ? `<div class="lct-cause-body"><strong>មូលហេតុ និងផលប៉ះពាល់៖</strong> ${escHtml(activeItem.cause)}</div>` : ''}
-                </button>
-              </div>
-            </div>
-
-            <!-- ថ្នាក់ទី ៤ (៤ ប្រអប់ Icon+ចំណងជើង) ➔ ចុចទើបលាតខ្លឹមសារ + បាញ់ព្រួញទៅថ្នាក់ទី ៥ (ប្រភពឯកសារ) -->
-            <div class="lct-lvl ${spec.mode === 'issue' ? 'pop' : ''}">
-              <div class="lct-l45-head">
-                <div class="lct-lvl-tag" style="margin-bottom:0;"><span>ថ្នាក់ទី ៤ ➔ ៥</span> ចុចលើប្រអប់ណាមួយក្នុងទាំង ៤ ដើម្បីលាតខ្លឹមសារ និងបាញ់ព្រួញទៅប្រភពឯកសារ</div>
-                <button type="button" class="lct-mini-toggle no-print" onclick="toggleAllLcTreeSols()">${all4Open ? '▴ បង្រួមទាំង ៤' : '✨ បើកលម្អិតទាំង ៤'}</button>
-              </div>
-              <div class="lct-l45-grid">
-                ${solCards.map(sc => {
-                  const isOpen = lctOpenCols.has(sc.idx);
-                  return `<div class="lct-col">
-                    <button type="button" class="lct-sol-box ${sc.cls} ${isOpen ? 'open' : ''}" id="lct-l4-${sc.idx}" onclick="toggleLcTreeSol(${sc.idx})">
-                      <div class="lct-sol-compact">
-                        <span class="lct-sol-icon">${sc.icon}</span>
-                        <div class="lct-sol-meta">
-                          <div class="lct-sol-head">${escHtml(sc.title)}</div>
-                          <div class="lct-sol-hint">${isOpen ? '▴ ចុចដើម្បីបង្រួម' : '▾ ចុចមើលលម្អិត & ប្រភព'}</div>
-                        </div>
-                      </div>
-                      ${isOpen ? `<div class="lct-sol-detail">
-                        <div class="lct-sol-text">${escHtml(sc.body)}</div>
-                        ${sc.extra}
-                      </div>` : ''}
-                    </button>
-                    ${isOpen ? `<div class="lct-src-stack pop" id="lct-l5-${sc.idx}">${sc.l5Html}</div>` : ''}
-                  </div>`;
-                }).join('')}
-              </div>
-            </div>` : ''}
-          </div>
+          <iframe class="lcf-embed-frame" id="asean-flow-frame" src="asean-flow.html" title="លំហូរវិភាគបញ្ហាការចុះបញ្ជី និងអាជ្ញាបណ្ណ SME — អាស៊ាន ៧ ប្រទេស" allowfullscreen loading="lazy"></iframe>
         </div>
       `;
-
-      if (lctResizeObs) { lctResizeObs.disconnect(); lctResizeObs = null; }
-      const canvasEl = document.getElementById('lct-canvas');
-      if (canvasEl && typeof ResizeObserver !== 'undefined') {
-        lctResizeObs = new ResizeObserver(() => scheduleLcTreeRedraw({ mode: 'none' }));
-        lctResizeObs.observe(canvasEl);
-      }
-      scheduleLcTreeRedraw(spec);
-    }
-
-    function computeVertCurve(fromRect, toRect, cRect) {
-      const sx = fromRect.left - cRect.left + fromRect.width * 0.5;
-      const sy = fromRect.top - cRect.top + fromRect.height;
-      const ex = toRect.left - cRect.left + toRect.width * 0.5;
-      const ey = toRect.top - cRect.top;
-      const midY = sy + (ey - sy) * 0.52;
-      return `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${sx.toFixed(1)} ${midY.toFixed(1)}, ${ex.toFixed(1)} ${midY.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`;
-    }
-
-    function animateLcTreePath(pathEl, durationMs, delayMs) {
-      if (!pathEl || typeof pathEl.getTotalLength !== 'function') return;
-      const svg = document.getElementById('lct-svg');
-      const len = pathEl.getTotalLength();
-      if (!len || !svg) return;
-
-      pathEl.style.transition = 'none';
-      pathEl.style.strokeDasharray = `${len}`;
-      pathEl.style.strokeDashoffset = `${len}`;
-      pathEl.getBoundingClientRect();
-
-      const run = () => {
-        if (!document.body.contains(pathEl)) return;
-        pathEl.style.transition = `stroke-dashoffset ${durationMs}ms cubic-bezier(0.22, 0.85, 0.36, 1)`;
-        pathEl.style.strokeDashoffset = '0';
-
-        const ns = 'http://www.w3.org/2000/svg';
-        const col = pathEl.getAttribute('stroke') || '#2563EB';
-        const mover = document.createElementNS(ns, 'g');
-        mover.setAttribute('class', 'lct-mover');
-        mover.innerHTML = `<circle r="6" fill="${col}" fill-opacity="0.26"></circle><circle r="3.4" fill="#FFFFFF" stroke="${col}" stroke-width="2"></circle>`;
-        svg.appendChild(mover);
-
-        const t0 = performance.now();
-        const tick = now => {
-          if (!document.body.contains(svg)) return;
-          const p = Math.min(1, (now - t0) / durationMs);
-          const ease = 1 - Math.pow(1 - p, 2.2);
-          const pt = pathEl.getPointAtLength(ease * len);
-          mover.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
-          if (p < 1) {
-            lctAnimIds.push(requestAnimationFrame(tick));
-          } else {
-            setTimeout(() => mover.remove(), 180);
-          }
-        };
-        lctAnimIds.push(requestAnimationFrame(tick));
-      };
-
-      if (delayMs > 0) setTimeout(run, delayMs);
-      else run();
-    }
-
-    function drawLcTreeLines(animSpec) {
-      if (lcView !== 'flow') return;
-      const spec = animSpec || { mode: 'none' };
-      const canvas = document.getElementById('lct-canvas');
-      const svg = document.getElementById('lct-svg');
-      if (!canvas || !svg) return;
-      const cRect = canvas.getBoundingClientRect();
-      if (cRect.width < 40 || cRect.height < 40) return;
-
-      cancelLcTreeParticles();
-      svg.setAttribute('viewBox', `0 0 ${cRect.width.toFixed(1)} ${cRect.height.toFixed(1)}`);
-      const ns = 'http://www.w3.org/2000/svg';
-      svg.innerHTML = `<defs>
-        <marker id="lct-arr-amber" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"></path></marker>
-        <marker id="lct-arr-blue" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563EB"></path></marker>
-        <marker id="lct-arr-green" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"></path></marker>
-        <marker id="lct-arr-teal" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0D9488"></path></marker>
-        <marker id="lct-arr-kh" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#15803D"></path></marker>
-      </defs>`;
-
-      // Depth 1: ZERO arrows shown before user clicks!
-      if (lctDepth < 2) return;
-
-      const shoot = (d, col, markerId, animate, delayMs) => {
-        const p = document.createElementNS(ns, 'path');
-        p.setAttribute('d', d);
-        p.setAttribute('class', 'lct-path-anim');
-        p.setAttribute('stroke', col);
-        p.setAttribute('marker-end', `url(#${markerId})`);
-        svg.appendChild(p);
-        if (animate) animateLcTreePath(p, 460, delayMs || 0);
-        return p;
-      };
-
-      const stageArrOf = id => id === 'before' ? 'lct-arr-amber' : (id === 'during' ? 'lct-arr-blue' : 'lct-arr-green');
-      const rootRect = document.getElementById('lct-root')?.getBoundingClientRect();
-      const stageRects = {};
-      LC_TREE_STAGES.forEach(st => {
-        const el = document.getElementById(`lct-stage-${st.id}`);
-        if (el) stageRects[st.id] = el.getBoundingClientRect();
-      });
-
-      const activeItem = (lctDepth >= 4 && lctIssueCode)
-        ? LC_ISSUES_DATA.find(x => x.code === lctIssueCode) || null
-        : null;
-
-      // 1) Level 1 -> Level 2 arrows (ONLY clicked/active branches!)
-      if (rootRect) {
-        if (lctDepth === 2 || lctStage === 'all') {
-          LC_TREE_STAGES.forEach((st, i) => {
-            const sr = stageRects[st.id];
-            if (!sr) return;
-            const d = computeVertCurve(rootRect, sr, cRect);
-            shoot(d, st.color, stageArrOf(st.id), spec.mode === 'root' || spec.mode === 'all', i * 70);
-          });
-        } else if (lctStage && stageRects[lctStage]) {
-          const st = LC_TREE_STAGES.find(s => s.id === lctStage);
-          const d = computeVertCurve(rootRect, stageRects[lctStage], cRect);
-          shoot(d, st.color, stageArrOf(lctStage), spec.mode === 'stage', 0);
-        }
-      }
-
-      if (lctDepth < 3) return;
-
-      // 2) Level 2 -> Level 3 arrows
-      if (lctDepth === 3) {
-        // When user clicked a specific Stage, shoot arrows to that stage's 5 or 6 Issue boxes
-        if (lctStage && lctStage !== 'all' && stageRects[lctStage]) {
-          const st = LC_TREE_STAGES.find(s => s.id === lctStage);
-          const list = getLcTreeIssues();
-          list.forEach((x, idx) => {
-            const ir = document.getElementById(`lct-issue-${x.code}`)?.getBoundingClientRect();
-            if (!ir) return;
-            const d = computeVertCurve(stageRects[lctStage], ir, cRect);
-            shoot(d, st.color, stageArrOf(lctStage), spec.mode === 'stage', 140 + idx * 55);
-          });
-        }
-        return;
-      }
-
-      // 3) Depth 4: Clean focused path Parent Stage -> Active Issue -> Cause -> 4 Compact Solution Cards
-      if (!activeItem) return;
-      const parentStageRect = stageRects[activeItem.stage];
-      const activeIssueRect = document.getElementById(`lct-issue-${activeItem.code}`)?.getBoundingClientRect();
-      const causeRect = document.getElementById('lct-cause-box')?.getBoundingClientRect();
-      const stCol = getStageColor(activeItem.stage);
-      const stArr = stageArrOf(activeItem.stage);
-
-      if (parentStageRect && activeIssueRect) {
-        const d = computeVertCurve(parentStageRect, activeIssueRect, cRect);
-        shoot(d, stCol, stArr, spec.mode === 'issue', 0);
-      }
-      if (activeIssueRect && causeRect) {
-        const d = computeVertCurve(activeIssueRect, causeRect, cRect);
-        shoot(d, stCol, stArr, spec.mode === 'issue', 120);
-      }
-
-      // 4) Cause -> 4 Level 4 Solution Cards + ONLY expanded Level 4 -> Level 5 Source Cards!
-      const colStyles = [
-        { col: '#15803D', arr: 'lct-arr-kh' },
-        { col: '#0D9488', arr: 'lct-arr-teal' },
-        { col: '#D97706', arr: 'lct-arr-amber' },
-        { col: '#2563EB', arr: 'lct-arr-blue' }
-      ];
-      for (let i = 0; i < 4; i++) {
-        const l4Rect = document.getElementById(`lct-l4-${i}`)?.getBoundingClientRect();
-        if (!l4Rect) continue;
-        if (causeRect) {
-          const d4 = computeVertCurve(causeRect, l4Rect, cRect);
-          shoot(d4, colStyles[i].col, colStyles[i].arr, spec.mode === 'issue', 240 + i * 55);
-        }
-        // Shoot L4 -> L5 arrow ONLY if this Solution Box was clicked open!
-        if (lctOpenCols.has(i)) {
-          const l5Rect = document.getElementById(`lct-l5-${i}`)?.getBoundingClientRect();
-          if (l5Rect) {
-            const d5 = computeVertCurve(l4Rect, l5Rect, cRect);
-            const animateL5 = (spec.mode === 'sol' && spec.col === i) || (spec.mode === 'allSols') || (spec.mode === 'issue');
-            const delayL5 = spec.mode === 'allSols' ? i * 85 : (spec.mode === 'issue' ? 480 + i * 55 : 0);
-            shoot(d5, colStyles[i].col, colStyles[i].arr, animateL5, delayL5);
-          }
-        }
-      }
-    }
-
-    function scheduleLcTreeRedraw(animSpec) {
-      requestAnimationFrame(() => setTimeout(() => drawLcTreeLines(animSpec || { mode: 'none' }), 40));
-    }
-
-    function selectLcTreeRoot() {
-      lctDemoPause();
-      if (lctDepth === 1) {
-        lctDepth = 2;
-        lctStage = null;
-        lctIssueCode = null;
-        lctOpenCols = new Set();
-        renderLcTree({ mode: 'root' });
-      } else {
-        // Clicking Root again opens ALL 16 issues at once
-        lctStage = 'all';
-        lctDepth = 3;
-        lctIssueCode = null;
-        lctCauseOpen = false;
-        lctOpenCols = new Set();
-        renderLcTree({ mode: 'all' });
-      }
-    }
-
-    function selectLcTreeStage(stageId) {
-      lctDemoPause();
-      lctStage = stageId;
-      lctDepth = 3;
-      lctIssueCode = null;
-      lctCauseOpen = false;
-      lctOpenCols = new Set();
-      renderLcTree({ mode: 'stage' });
-    }
-
-    function selectLcTreeIssue(code) {
-      lctDemoPause();
-      const keepAllOpen = lctOpenCols.size === 4;
-      lctIssueCode = code;
-      lctDepth = 4;
-      lctCauseOpen = false;
-      lctOpenCols = keepAllOpen ? new Set([0, 1, 2, 3]) : new Set();
-      renderLcTree({ mode: 'issue' });
-    }
-
-    function toggleLcTreeCause() {
-      lctCauseOpen = !lctCauseOpen;
-      renderLcTree({ mode: 'none' });
-    }
-
-    function toggleLcTreeSol(colIdx) {
-      lctDemoPause();
-      const opening = !lctOpenCols.has(colIdx);
-      if (opening) lctOpenCols.add(colIdx);
-      else lctOpenCols.delete(colIdx);
-      renderLcTree(opening ? { mode: 'sol', col: colIdx } : { mode: 'none' });
-    }
-
-    function toggleAllLcTreeSols() {
-      lctDemoPause();
-      if (lctOpenCols.size === 4) {
-        lctOpenCols = new Set();
-        renderLcTree({ mode: 'none' });
-      } else {
-        lctOpenCols = new Set([0, 1, 2, 3]);
-        renderLcTree({ mode: 'allSols' });
-      }
-    }
-
-    function lctStepIssue(dir) {
-      lctDemoPause();
-      if (lctDepth < 4) return;
-      const list = getLcTreeIssues();
-      if (!list.length) return;
-      const idx = list.findIndex(x => x.code === lctIssueCode);
-      const nextIdx = (idx + dir + list.length) % list.length;
-      const keepAllOpen = lctOpenCols.size === 4;
-      lctIssueCode = list[nextIdx].code;
-      lctCauseOpen = false;
-      lctOpenCols = keepAllOpen ? new Set([0, 1, 2, 3]) : new Set();
-      renderLcTree({ mode: 'issue' });
-    }
-
-    function lctDemoStart() {
-      if (lctDemoPlaying) return;
-      lctDemoPlaying = true;
-      lctDemoTimers.forEach(t => clearTimeout(t));
-      lctDemoTimers = [];
-
-      // Reset cleanly to Level 1 then animate CU-v5 style step-by-step cascade L1 -> L2 -> L3 -> L4 -> L5!
-      const targetStage = (lctStage && lctStage !== 'all') ? lctStage : 'before';
-      const targetItem = (lctIssueCode && LC_ISSUES_DATA.find(x => x.code === lctIssueCode))
-        || LC_ISSUES_DATA.find(x => x.stage === targetStage)
-        || LC_ISSUES_DATA[0];
-
-      lctDepth = 1; lctStage = null; lctIssueCode = null; lctCauseOpen = false; lctOpenCols = new Set();
-      renderLcTree({ mode: 'none' });
-
-      const steps = [
-        { ms: 650,  fn: () => { lctDepth = 2; renderLcTree({ mode: 'root' }); } },
-        { ms: 1800, fn: () => { lctStage = targetItem.stage; lctDepth = 3; renderLcTree({ mode: 'stage' }); } },
-        { ms: 3100, fn: () => { lctIssueCode = targetItem.code; lctDepth = 4; lctCauseOpen = true; renderLcTree({ mode: 'issue' }); } },
-        { ms: 4450, fn: () => { lctOpenCols.add(0); renderLcTree({ mode: 'sol', col: 0 }); } },
-        { ms: 5600, fn: () => { lctOpenCols.add(1); renderLcTree({ mode: 'sol', col: 1 }); } },
-        { ms: 6750, fn: () => { lctOpenCols.add(2); renderLcTree({ mode: 'sol', col: 2 }); } },
-        { ms: 7900, fn: () => { lctOpenCols.add(3); renderLcTree({ mode: 'sol', col: 3 }); } },
-        { ms: 9000, fn: () => { lctDemoPause(); } }
-      ];
-      steps.forEach(s => {
-        lctDemoTimers.push(setTimeout(() => {
-          if (!lctDemoPlaying || lcView !== 'flow') return;
-          s.fn();
-        }, s.ms));
-      });
-    }
-
-    function lctDemoPause() {
-      lctDemoTimers.forEach(t => clearTimeout(t));
-      lctDemoTimers = [];
-      if (lctDemoPlaying) {
-        lctDemoPlaying = false;
-        const b1 = document.getElementById('lct-btn-demo');
-        const b2 = document.getElementById('lct-btn-pause');
-        const cr = document.getElementById('lct-crumb');
-        if (b1) b1.disabled = false;
-        if (b2) b2.disabled = true;
-        if (cr) cr.classList.remove('playing');
-      }
-    }
-
-    function lctReset() {
-      lctDemoPause();
-      lctDepth = 1;
-      lctStage = null;
-      lctIssueCode = null;
-      lctCauseOpen = false;
-      lctOpenCols = new Set();
-      renderLcTree({ mode: 'none' });
     }
 
     function switchTab4Sub(which) {
@@ -9200,9 +8135,7 @@
       document.getElementById('tab4-panel-lifecycle')?.classList.toggle('active', tab4Sub === 'lifecycle');
       document.getElementById('tab4-panel-inst')?.classList.toggle('active', tab4Sub === 'inst');
       if (tab4Sub === 'lifecycle' && lcView === 'flow') {
-        scheduleLcTreeRedraw({ mode: 'none' });
-      } else if (lctDemoPlaying) {
-        lctDemoPause();
+        renderAseanFlowEmbed();
       }
     }
 
@@ -9215,7 +8148,6 @@
     }
 
     function setLcView(view) {
-      if (view !== 'flow' && lctDemoPlaying) lctDemoPause();
       lcView = (view === 'cards' || view === 'table') ? view : 'flow';
       document.getElementById('lcview-flow')?.classList.toggle('active', lcView === 'flow');
       document.getElementById('lcview-cards')?.classList.toggle('active', lcView === 'cards');
@@ -9312,7 +8244,7 @@
 
     function renderLifecycle() {
       if (lcView === 'flow') {
-        renderLcTree({ mode: 'none' });
+        renderAseanFlowEmbed();
         return;
       }
       const filtered = getFilteredLifecycle();
@@ -9432,12 +8364,6 @@
     function initLifecycle() {
       setLcView('flow');
       renderLcRefsInTab7();
-      window.addEventListener('resize', () => {
-        if (tab4Sub === 'lifecycle' && lcView === 'flow') scheduleLcTreeRedraw({ mode: 'none' });
-      });
-      window.addEventListener('beforeprint', () => {
-        if (lcView === 'flow') drawLcTreeLines({ mode: 'none' });
-      });
     }
 
     /* INIT */
